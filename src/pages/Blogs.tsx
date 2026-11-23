@@ -75,7 +75,7 @@ const Blogs = ({ entries = blogSummaries }: { entries?: BlogSummary[] } = {}) =>
       <main className="flex-grow" aria-labelledby="blogs-title">
         <div className="section-container page-content blog-shell">
           <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Blogs' }]} />
-          <header className="blog-intro">
+          <header className="blog-intro" data-analytics-section="hero">
             <p className="ui-label mb-4">WareOnGo Knowledge Base</p>
             <h1 id="blogs-title" className="ui-page-title">Everything to Know About a Warehouse</h1>
             <p className="blog-intro__description">All we've learned from leasing warehouses across India,<br className="blog-intro__break" />{' '}so you can sign with your eyes open.</p>
@@ -99,9 +99,9 @@ const Blogs = ({ entries = blogSummaries }: { entries?: BlogSummary[] } = {}) =>
             </div>
           </div>
 
-          {!filtering && featured && <section aria-label="Featured article"><BlogCard blog={featured} featured /></section>}
+          {!filtering && featured && <section aria-label="Featured article" data-analytics-section="featured_article"><BlogCard blog={featured} featured /></section>}
 
-          {!filtering && starters.length > 0 && <section className="blog-section blog-section--starters" aria-labelledby="blog-starters-title">
+          {!filtering && starters.length > 0 && <section className="blog-section blog-section--starters" aria-labelledby="blog-starters-title" data-analytics-section="starter_guides">
             <div className="blog-section__heading"><h2 id="blog-starters-title" className="ui-section-title">New to Warehousing? Start Here</h2></div>
             <ul className="blog-starters">
               {starters.map(({ slug, label, blog }) => <li key={slug}>
@@ -110,7 +110,7 @@ const Blogs = ({ entries = blogSummaries }: { entries?: BlogSummary[] } = {}) =>
             </ul>
           </section>}
 
-          <section className="blog-section" aria-labelledby="blog-results-title" id="blog-results">
+          <section className="blog-section" aria-labelledby="blog-results-title" id="blog-results" data-analytics-section="blog_list">
             <div className="blog-section__heading">
               <h2 id="blog-results-title" className="ui-section-title">{filtering ? 'Search Results' : 'All Blogs'}</h2>
               <p className="text-xs" role="status">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'} · Most recently updated</p>
@@ -124,7 +124,7 @@ const Blogs = ({ entries = blogSummaries }: { entries?: BlogSummary[] } = {}) =>
             </div>}
           </section>
 
-          <div className="blog-section"><BlogEnquiry placement="blogs_footer" /></div>
+          <div className="blog-section" data-analytics-section="request_cta"><BlogEnquiry placement="blogs_footer" /></div>
         </div>
       </main>
       <Footer />

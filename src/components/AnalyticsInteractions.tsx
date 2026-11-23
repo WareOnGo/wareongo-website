@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import { beginAnalyticsClick, pageType, safeUrl, trackEvent, wasAnalyticsClickHandled } from '@/lib/analytics';
+import { startSectionViews } from '@/lib/sectionViews';
 
-/** Covers public links, including CMS-rendered content; explicit handlers take precedence. */
+/**
+ * Covers public links, including CMS-rendered content; explicit handlers take precedence.
+ * Also owns section reach for every route: see lib/sectionViews.
+ */
 export default function AnalyticsInteractions() {
   useEffect(() => {
     const capture = () => beginAnalyticsClick();
@@ -42,5 +46,7 @@ export default function AnalyticsInteractions() {
       document.removeEventListener('auxclick', capture, true); document.removeEventListener('auxclick', click);
     };
   }, []);
+  // Analytics must never take the app down; RootLayout sits outside the route error boundary.
+  useEffect(() => { try { return startSectionViews(); } catch { return undefined; } }, []);
   return null;
 }

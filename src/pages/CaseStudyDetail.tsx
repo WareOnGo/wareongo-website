@@ -177,7 +177,7 @@ const CaseStudyDetail: React.FC = () => {
           {view === 'card' && (
             <>
               {/* Header (navy) */}
-              <div className="border border-ui-outline rounded-t-2xl bg-wareongo-blue overflow-hidden">
+              <div className="border border-ui-outline rounded-t-2xl bg-wareongo-blue overflow-hidden" data-analytics-section="hero">
                 <div className="px-6 sm:px-9 pt-7 sm:pt-9 pb-6">
                   <span className="inline-block text-xs sm:text-xs font-medium tracking-[0.18em] uppercase text-ui-line mb-3">
                     {c.badge}
@@ -207,7 +207,7 @@ const CaseStudyDetail: React.FC = () => {
               </div>
 
               {/* Body — 4 columns */}
-              <div className="border border-ui-outline border-t-0 rounded-b-2xl bg-transparent grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
+              <div data-analytics-section="deal_card" className="border border-ui-outline border-t-0 rounded-b-2xl bg-transparent grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
                 {[
                   { label: 'The Brief', content: <BulletList items={c.brief} /> },
                   { label: 'The Challenge', content: <BulletList items={c.challenge} /> },
@@ -259,7 +259,7 @@ const CaseStudyDetail: React.FC = () => {
 
           {/* FAQs — rendered in both views so the FAQPage JSON-LD always matches
               the page, and kept in the DOM when collapsed. */}
-          <section aria-labelledby="case-study-faq" className="mt-12">
+          <section aria-labelledby="case-study-faq" data-analytics-section="faq" className="mt-12">
             <h2
               id="case-study-faq"
               className="ui-section-title text-wareongo-blue mb-4"
@@ -270,7 +270,7 @@ const CaseStudyDetail: React.FC = () => {
           </section>
 
           {/* Prev / Next navigation */}
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-3" data-analytics-section="case_study_nav">
             {prev ? (
               <Link
                 to={`/casestudies/${prev.slug}`}
@@ -310,7 +310,7 @@ const CaseStudyDetail: React.FC = () => {
           </div>
 
           {/* Internal links — city listings, related blogs, adjacent case studies */}
-          <section aria-label="Related links" className="mt-8">
+          <section aria-label="Related links" data-analytics-section="related_links" className="mt-8">
             <h2 className="ui-section-title text-wareongo-charcoal mb-3">Internal Links</h2>
             <ul className="space-y-2">
               {cs.story.internalLinks.map((l) => (
@@ -329,7 +329,7 @@ const CaseStudyDetail: React.FC = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="container mx-auto max-w-6xl mt-16">
+        <div className="container mx-auto max-w-6xl mt-16" data-analytics-section="request_cta">
           <div className="border border-ui-outline rounded-xl bg-wareongo-blue px-6 sm:px-10 py-10 sm:py-14 text-center">
             <h2 className="ui-section-title text-ui-surface mb-3">
               The Hard Ones Are<br />

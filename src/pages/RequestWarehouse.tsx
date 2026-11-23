@@ -124,7 +124,7 @@ const RequestWarehouse = () => {
             </h1>
 
             {/* Direct contact row at top */}
-            <div className="space-y-3">
+            <div className="space-y-3" data-analytics-section="direct_contact">
               <p className="text-sm text-wareongo-slate">Prefer to reach out directly? Contact us at:</p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
@@ -153,7 +153,7 @@ const RequestWarehouse = () => {
             </div>
 
             {/* Form */}
-            <div className="bg-ui-surface border border-ui-outline rounded-xl p-5 sm:p-6 md:p-8">
+            <div className="bg-ui-surface border border-ui-outline rounded-xl p-5 sm:p-6 md:p-8" data-analytics-section="request_form">
               {submitted ? (
                 <div className="text-center py-8">
                   <h2 className="ui-section-title text-wareongo-blue mb-4">Thank You!</h2>

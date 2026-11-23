@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 
 const UserDashboard = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col" data-analytics-sections="off">
       <PageHead title="Dashboard | WareOnGo" description="Your WareOnGo dashboard." path="/user-dashboard" noindex />
       <Navbar />
       

@@ -50,17 +50,17 @@ export default function ServiceDetail({ content }: { content?: ServicePage } = {
       <div className="section-container page-content pb-6 sm:pb-10">
         <div className="max-w-3xl mx-auto break-words">
           <Breadcrumbs className="mb-4 sm:mb-6" items={[{ label: 'Home', path: '/' }, { label: page.title }]} />
-          <header className="mb-8">
+          <header className="mb-8" data-analytics-section="hero">
             <span className="ui-eyebrow text-wareongo-slate block mb-3">Our services</span>
             <h1 id="service-title" className="ui-page-title text-wareongo-blue mb-4">{page.title}</h1>
             <p className="text-base text-wareongo-slate leading-relaxed"><InlineText text={page.summary} /></p>
           </header>
-          {page.blocks.map((block, i) => <ContentBlock key={i} block={block} />)}
-          {page.faqs.length > 0 && <section aria-labelledby="service-faq" className="mt-10">
+          <div data-analytics-section="article_body">{page.blocks.map((block, i) => <ContentBlock key={i} block={block} />)}</div>
+          {page.faqs.length > 0 && <section aria-labelledby="service-faq" data-analytics-section="faq" className="mt-10">
             <h2 id="service-faq" className="ui-section-title text-wareongo-blue mb-4">Frequently Asked Questions</h2>
             <FAQAccordion items={page.faqs} />
           </section>}
-          <div className="mt-10 border border-ui-line rounded-xl p-6 text-center">
+          <div className="mt-10 border border-ui-line rounded-xl p-6 text-center" data-analytics-section="request_cta">
             <p className="text-wareongo-charcoal font-semibold mb-4">Tell us what you need</p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link data-analytics-placement="service_footer" to="/request-warehouse"

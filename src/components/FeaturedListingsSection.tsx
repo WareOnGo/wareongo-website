@@ -53,7 +53,7 @@ const FeaturedListingsSection = () => {
   useListingResults({ list_id: 'featured', placement: 'featured_listings', page: 1, page_size: 3, result_count: 3, total_count: 3, result_status: 'success' });
 
   return (
-    <section className="bg-wareongo-ivory py-16 md:py-24 border-t border-black/5">
+    <section className="bg-wareongo-ivory py-16 md:py-24 border-t border-black/5" data-analytics-section="featured_listings">
       <div className="container mx-auto max-w-6xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-12 gap-6">
           <div className="max-w-2xl">

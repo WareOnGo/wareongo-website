@@ -4,7 +4,7 @@ import InlineText from '@/components/InlineText';
 
 export default function BangaloreAreaGuide({ scope, content, cards }: { scope: BangaloreMapScope; content: AdPageContent; cards?: { title: string; body: string }[] }) {
   return (
-    <section id="bangalore-area-fit" className="bangalore-landing__area-fit bangalore-landing__container" aria-labelledby="bangalore-area-fit-title">
+    <section id="bangalore-area-fit" data-analytics-section="area_guide" className="bangalore-landing__area-fit bangalore-landing__container" aria-labelledby="bangalore-area-fit-title">
       <div className="bangalore-landing__section-heading">
         <h2 id="bangalore-area-fit-title" className="bangalore-landing__section-title">{content.copy.areaHeading}</h2>
       </div>

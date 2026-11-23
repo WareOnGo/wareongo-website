@@ -49,7 +49,7 @@ const RouteErrorBoundary = () => {
         noindex
       />
       <Navbar />
-      <div className="flex-grow flex flex-col items-center justify-center text-center px-4 py-12">
+      <div className="flex-grow flex flex-col items-center justify-center text-center px-4 py-12" data-analytics-section="error">
         <h1 className="ui-page-title text-wareongo-blue mb-4">
           {status === 404 ? '404' : 'Something Went Wrong'}
         </h1>

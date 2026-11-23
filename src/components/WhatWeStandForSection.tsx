@@ -28,7 +28,7 @@ const VALUES = [
 
 const WhatWeStandForSection = () => {
   return (
-    <section className="bg-wareongo-ivory pt-16 pb-0 md:pt-24 md:pb-0">
+    <section className="bg-wareongo-ivory pt-16 pb-0 md:pt-24 md:pb-0" data-analytics-section="what_we_stand_for">
       <div className="container mx-auto">
         {/* Social proof: trust line + full-bleed logo carousel + stats */}
         <div className="max-w-3xl mx-auto mb-8 md:mb-10 text-center">

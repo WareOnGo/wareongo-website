@@ -60,6 +60,7 @@ const InventoryBand = ({ stats, heading, excludedLabel = 'land or build-to-suit'
   return (
     <section
       aria-labelledby="inventory-band"
+      data-analytics-section="inventory_band"
       className="rounded-xl bg-wareongo-blue px-5 py-6 text-wareongo-ivory sm:px-7 sm:py-7"
     >
       <div className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-wareongo-ivory/15 pb-4">

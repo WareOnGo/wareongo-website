@@ -16,7 +16,7 @@ const RequestCTASection = ({ className = '', content = DEFAULT_COPY }: { classNa
   // Keep authored separators so desktop copy retains its original spacing.
   const details = content.details.split(/(\s*·\s*)/);
   return (
-    <section className={`bg-wareongo-blue text-ui-surface py-12 md:py-16 text-center relative overflow-hidden ${className}`}>
+    <section className={`bg-wareongo-blue text-ui-surface py-12 md:py-16 text-center relative overflow-hidden ${className}`} data-analytics-section="request_cta">
       {/* Subtle background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-ui-surface opacity-5 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-ui-surface opacity-5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3"></div>

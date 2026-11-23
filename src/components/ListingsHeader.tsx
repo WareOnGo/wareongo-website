@@ -14,7 +14,7 @@ export default function ListingsHeader({
   heading?: ReactNode;
 }) {
   return <>
-    {heading ?? <div className="max-w-2xl mb-8 md:mb-12">
+    {heading ?? <div className="max-w-2xl mb-8 md:mb-12" data-analytics-section="hero">
       <span className="ui-eyebrow text-wareongo-slate block mb-3">Inventory</span>
       <h1 className="ui-page-title text-wareongo-blue mb-3">Warehouse Listings</h1>
       <p className="text-wareongo-slate text-sm sm:text-base md:text-lg">

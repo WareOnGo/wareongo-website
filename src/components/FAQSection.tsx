@@ -101,7 +101,7 @@ const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-wareongo-ivory pt-16 pb-16 md:pt-24 md:pb-24">
+    <section className="bg-wareongo-ivory pt-16 pb-16 md:pt-24 md:pb-24" data-analytics-section="faq">
       <Head>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
       </Head>

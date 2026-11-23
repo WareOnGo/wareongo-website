@@ -36,7 +36,7 @@ const EdgeSection = () => {
   const [showCardsMobile, setShowCardsMobile] = useState(false);
 
   return (
-    <section id="edge-section">
+    <section id="edge-section" data-analytics-section="edge">
       <SpotlightCard
         className="edge-spotlight"
         spotlightColor="rgba(56, 140, 224, 0.25)"

@@ -76,7 +76,7 @@ export default function BangaloreEnquiryForm({ copy, previewSubmitted = false, m
   }
 
   return (
-    <section id="bangalore-enquiry" className="bangalore-landing__enquiry" aria-labelledby="bangalore-enquiry-title" tabIndex={-1}>
+    <section id="bangalore-enquiry" data-analytics-section="enquiry_form" className="bangalore-landing__enquiry" aria-labelledby="bangalore-enquiry-title" tabIndex={-1}>
       <h2 id="bangalore-enquiry-title">{copy.enquiryHeading}</h2>
       <p className="bangalore-landing__enquiry-intro" data-compact={compactIntro ? true : undefined}>
         <span className="bangalore-landing__note-full">{copy.enquiryDescription}</span>

@@ -21,7 +21,7 @@
     "test:build-cache": "node tests/build-cache.test.mjs",
     "test:warehouse-cutoff": "node tests/warehouse-cutoff.test.mjs",
     "test:legal": "node --test tests/legal-content.test.mjs",
-    "test:analytics": "node --test tests/analytics.test.mjs tests/analytics-bootstrap.test.mjs",
+    "test:analytics": "node --test tests/analytics.test.mjs tests/analytics-bootstrap.test.mjs tests/section-views.test.mjs",
     "test:lead-submissions": "node --test tests/lead-submissions.test.mjs tests/analytics.test.mjs tests/analytics-bootstrap.test.mjs",
     "test:services": "node --test tests/service-content.test.mjs",
     "test:card-links": "node tests/warehouse-card-links.test.mjs",

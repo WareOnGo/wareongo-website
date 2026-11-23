@@ -48,7 +48,7 @@ export default function BangaloreAvailableListings({ onContact, totalListings, c
   useListingResults({ ...listContext, result_count: listings.length, total_count: inventory?.length ?? BANGALORE_AVAILABLE_WAREHOUSES.length, result_status: 'success' });
 
   return (
-    <section className="bangalore-landing__available bangalore-landing__container" aria-labelledby="bangalore-available-title">
+    <section className="bangalore-landing__available bangalore-landing__container" aria-labelledby="bangalore-available-title" data-analytics-section="available_listings">
       <div className="bangalore-landing__section-heading">
         <h2 id="bangalore-available-title" className="bangalore-landing__section-title">{heading}</h2>
       </div>

@@ -14,7 +14,7 @@ import './HeroSection.css';
 const imagePriority = { fetchpriority: 'high' };
 
 const HeroSection = () => (
-  <section className="wog-hero" aria-labelledby="hero-heading" data-analytics-placement="hero">
+  <section className="wog-hero" aria-labelledby="hero-heading" data-analytics-placement="hero" data-analytics-section="hero">
     <picture>
       <source media="(max-width: 767px)" type="image/avif" srcSet={heroAvifMobile} />
       <source media="(max-width: 767px)" srcSet={heroImageMobile} />

@@ -46,7 +46,7 @@ const StoryView: React.FC<{ story: Story }> = ({ story }) => {
   return (
     <div className="space-y-6">
       {/* Story Header */}
-      <div className="border border-ui-outline rounded-xl bg-wareongo-blue overflow-hidden">
+      <div data-analytics-section="hero" className="border border-ui-outline rounded-xl bg-wareongo-blue overflow-hidden">
         <div className="px-6 sm:px-9 py-7 sm:py-9">
           <span className="text-xs font-medium tracking-[0.18em] uppercase text-ui-line mb-3 block">
             {story.badge}
@@ -79,6 +79,7 @@ const StoryView: React.FC<{ story: Story }> = ({ story }) => {
           referenced by the Article LD's speakable cssSelector. */}
       <div
         id="case-study-summary"
+        data-analytics-section="summary"
         className="border-l-4 border-ui-outline bg-ui-tint rounded-r-xl px-5 py-4"
       >
         <p className="text-sm font-semibold text-wareongo-charcoal mb-1">In short</p>
@@ -86,7 +87,7 @@ const StoryView: React.FC<{ story: Story }> = ({ story }) => {
       </div>
 
       {/* Story Body */}
-      <div className="border border-ui-outline rounded-xl bg-transparent overflow-hidden">
+      <div data-analytics-section="article_body" className="border border-ui-outline rounded-xl bg-transparent overflow-hidden">
         {story.sections.map((sec, si) => (
           <div
             key={si}

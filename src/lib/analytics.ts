@@ -10,7 +10,7 @@ export type AnalyticsEvent = 'page_view' | 'nav_click' | 'cta_click' | 'contact_
   | 'form_open' | 'lead_form_start' | 'form_attempt' | 'form_validation_error' | 'form_error'
   | 'form_close' | 'generate_lead' | 'listing_gallery_interaction' | 'faq_open'
   | 'select_content' | 'content_view_change' | 'content_load_error' | 'content_retry'
-  | 'menu_toggle' | 'login' | 'login_error' | 'logout';
+  | 'menu_toggle' | 'login' | 'login_error' | 'logout' | 'section_view';
 export interface AnalyticsParams {
   placement?: string; cta_id?: string; label?: string; destination?: string; action?: string; section_id?: string;
   page_type?: string; page_path?: string; page_location?: string; page_title?: string; page_referrer?: string;
@@ -24,6 +24,7 @@ export interface AnalyticsParams {
   error_code?: string; field_id?: string; started?: boolean; submitted?: boolean;
   contact_method?: string; contact_target?: string; image_index?: number; question_id?: string;
   content_type?: string; content_id?: string; view_mode?: string; expanded?: boolean; method?: string;
+  section_position?: number;
   origin_cta_id?: string; origin_placement?: string; origin_page_path?: string;
   // Source-only compatibility fields: normalized before transport, never emitted as-is.
   position?: string | number; cta_location?: string; location?: string; source?: string;
@@ -65,7 +66,7 @@ export function safeUrl(raw: string, query = true): string {
       if (!query || !queryKeys.has(key) || value.length > 100 || /@|%40|\b\d{10,}\b/i.test(value)) u.searchParams.delete(key);
     }
     // Unknown paths can contain private values. Keep only known public path shapes.
-    if (!isServicePath(u.pathname) && !isMicromarketAdPath(u.pathname) && !/^\/(?:$|(?:warehouse|listings|overview|blogs|casestudies)(?:\/[a-z0-9-]+)*\/?$|(?:bangalore|request-warehouse|about-us|privacy-policy|terms-of-service|login|unauthorized|404)\/?$)/i.test(u.pathname)) u.pathname = '/other';
+    if (!isServicePath(u.pathname) && !isMicromarketAdPath(u.pathname) && !/^\/(?:$|(?:warehouse|listings|overview|blogs|casestudies)(?:\/[a-z0-9-]+)*\/?$|(?:bangalore|request-warehouse|about-us|careers|privacy-policy|terms-of-service|login|unauthorized|404)\/?$)/i.test(u.pathname)) u.pathname = '/other';
     return u.toString();
   } catch { return ''; }
 }
@@ -75,6 +76,8 @@ const slug = (s: string) => s.toLowerCase().replace(/bangalore/g, 'bengaluru').r
 const pageState = () => window.__WAREONGO_ANALYTICS__ ||= {
   context: {}, lastUrl: '', initialized: false,
 };
+/** Fired on window after a new page's context is recorded; section views use it as their page-view boundary. */
+export const ANALYTICS_PAGE_EVENT = 'wareongo:analytics-page';
 let clickHandled = false;
 export const beginAnalyticsClick = () => { clickHandled = false; };
 export const wasAnalyticsClickHandled = () => clickHandled;
@@ -129,8 +132,9 @@ export function recordAnalyticsPage(title: string, updateDocumentTitle = true) {
     }
   }
   // Subsequent page_view events belong exclusively to Enhanced Measurement.
+  try { window.dispatchEvent(new window.Event(ANALYTICS_PAGE_EVENT)); } catch { /* listeners are optional */ }
 }
-const allowed = new Set(('placement cta_id label destination action section_id page_type page_path page_location page_title page_referrer navigation_variant form_id lead_type lead_source warehouse_id origin_warehouse_id lead_id list_id list_position page page_size result_count total_count result_status trigger filter_count warehouse_city warehouse_state market_slug warehouse_type fire_noc min_sqft max_sqft size_sqft price_per_sqft from_page to_page direction from_page_size error_code field_id started submitted contact_method contact_target image_index question_id content_type content_id view_mode expanded method origin_cta_id origin_placement origin_page_path').split(' '));
+const allowed = new Set(('placement cta_id label destination action section_id page_type page_path page_location page_title page_referrer navigation_variant form_id lead_type lead_source warehouse_id origin_warehouse_id lead_id list_id list_position page page_size result_count total_count result_status trigger filter_count warehouse_city warehouse_state market_slug warehouse_type fire_noc min_sqft max_sqft size_sqft price_per_sqft from_page to_page direction from_page_size error_code field_id started submitted contact_method contact_target image_index question_id content_type content_id view_mode expanded method section_position origin_cta_id origin_placement origin_page_path').split(' '));
 export function normalizeAnalytics(params: AnalyticsParams): AnalyticsParams {
   const p = { ...params };
   p.placement ||= p.cta_location || (typeof p.position === 'string' ? p.position : undefined);

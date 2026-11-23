@@ -192,7 +192,7 @@ export default function BangaloreMicromarkets({ locations, onContact, content, s
   }
 
   return (
-    <section id="locations" className="bangalore-landing__locations bangalore-landing__container" aria-labelledby="bangalore-locations-title">
+    <section id="locations" data-analytics-section="locations" className="bangalore-landing__locations bangalore-landing__container" aria-labelledby="bangalore-locations-title">
       <div className="bangalore-landing__section-heading bangalore-landing__map-heading">
         <h2 id="bangalore-locations-title" className="bangalore-landing__section-title">
           {mobileHeading ? <>

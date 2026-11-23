@@ -132,7 +132,7 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
 
       <main className="bangalore-landing__main" aria-labelledby="bangalore-title">
         <section className="bangalore-landing__hero bangalore-landing__container" aria-labelledby="bangalore-title">
-          <div className="bangalore-landing__hero-copy">
+          <div className="bangalore-landing__hero-copy" data-analytics-section="hero">
             <h1 id="bangalore-title" className="bangalore-landing__headline">{copy.heroHeading} <span>{copy.heroAccent}</span></h1>
             {heroSummary && <p className="bangalore-landing__hero-summary" data-compact={heroSummary.compact ? true : undefined}>
               <span className="bangalore-landing__note-full">{heroSummary.full}</span>
@@ -158,7 +158,7 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
 
         <RequestCTASection className="bangalore-landing__request" content={{ heading: copy.requestHeading, description: copy.requestDescription, details: copy.requestDetails, primaryLabel: copy.requestCta, phoneLabel: copy.requestPhoneCta }} />
 
-        <section className="bangalore-landing__services bangalore-landing__container" aria-labelledby="bangalore-services-title">
+        <section className="bangalore-landing__services bangalore-landing__container" aria-labelledby="bangalore-services-title" data-analytics-section="services">
           <div className="bangalore-landing__section-heading"><h2 id="bangalore-services-title" className="bangalore-landing__section-title">{copy.servicesHeading}</h2></div>
           <div className="bangalore-landing__services-grid">
             <div className="bangalore-landing__service-copy">
@@ -189,7 +189,7 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
           </div>
         </section>
 
-        <section className="bangalore-landing__audiences bangalore-landing__container" aria-labelledby="bangalore-audiences-title">
+        <section className="bangalore-landing__audiences bangalore-landing__container" aria-labelledby="bangalore-audiences-title" data-analytics-section="audiences">
           <div className="bangalore-landing__section-heading">
             <h2 id="bangalore-audiences-title" className="bangalore-landing__section-title">{copy.audiencesHeading}</h2>
           </div>

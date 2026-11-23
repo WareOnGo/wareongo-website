@@ -25,7 +25,7 @@ export default function BangaloreBenefits({ content }: { content: AdPageContent 
   const heading = content.copy.whyHeading;
 
   return (
-    <section className="bangalore-landing__why bangalore-landing__container" aria-labelledby="bangalore-why-title">
+    <section className="bangalore-landing__why bangalore-landing__container" aria-labelledby="bangalore-why-title" data-analytics-section="benefits">
       <div className="bangalore-landing__section-heading bangalore-landing__why-heading">
         <h2 id="bangalore-why-title" className="bangalore-landing__section-title">{heading}</h2>
       </div>

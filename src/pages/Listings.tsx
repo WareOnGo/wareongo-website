@@ -307,7 +307,8 @@ export function ListingsView({ initialData, preset = DEFAULT_FILTERS, header, he
             {/* Warehouse Grid */}
             {!loadingResults && !isLoadingError && warehouses.length > 0 && (
               <ListingBreaksProvider key={filterKey} filters={appliedFilters} listId={listId}>
-                <div className="space-y-6 mb-8">
+                {/* Only loaded cards count as seen results, never the skeleton, error or empty state. */}
+                <div className="space-y-6 mb-8" data-analytics-section="results">
                   {chunks.map(chunk => (
                     <div key={chunk.pagination.currentPage} data-listing-page={chunk.pagination.currentPage}
                       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -62,7 +62,7 @@ export default function CareersInterestSection({ content }: { content: CareersCo
   const fieldError = (key: keyof CareerApplicationDetails) => errors[key] && <p id={`career-interest-${key}-error`} className="career-interest__field-error">{errors[key]}</p>;
 
   return <Dialog open={open} onOpenChange={next => { if (!busy.current) setOpen(next); }}>
-    <section className="careers-interest" aria-labelledby="career-interest-title" data-analytics-ignore>
+    <section className="careers-interest" aria-labelledby="career-interest-title" data-analytics-ignore data-analytics-section="career_interest">
       <header className="careers-interest__intro">
         <h2 id="career-interest-title" className="ui-panel-title">{content.interestTitle}</h2>
         <p>{description}</p>

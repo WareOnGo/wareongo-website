@@ -67,7 +67,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
 
   // Defined here because a state renders them ahead of the listings.
   const marketSection = hasMarket && (
-    <section id="market" className={SECTION_RULE}>
+    <section id="market" data-analytics-section="market" className={SECTION_RULE}>
       <SectionHeading index={indexOf('market')} eyebrow="Market">
         {content.marketHeading ?? (isState ? `Why ${name} for Warehousing` : `Warehouse Space in ${name}: Where the Stock Sits`)}
       </SectionHeading>
@@ -86,7 +86,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
 
   // State only: its chosen cities, as a table and as photo cards.
   const citiesSection = hasCities && (
-    <section id="cities" className={SECTION_RULE}>
+    <section id="cities" data-analytics-section="cities" className={SECTION_RULE}>
       <SectionHeading index={indexOf('cities')} eyebrow="Cities">
         {content.citiesHeading ?? `Where Warehouse Stock Sits in ${name}`}
       </SectionHeading>
@@ -98,7 +98,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
 
   return (
     <>
-      <section id={embedded ? "listing-overview-intro" : "overview"}>
+      <section id={embedded ? "listing-overview-intro" : "overview"} data-analytics-section={embedded ? "overview_intro" : "hero"}>
         <MicromarketHero content={content} imageVariants={heroVariants} stats={stats} place={place}
           headingAs={embedded ? 'h2' : 'h1'}
           headingId={embedded ? 'listing-overview-title' : 'editorial-title'}
@@ -113,7 +113,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
         {!isState && marketSection}
 
         {hasCorridors && (
-          <section id="corridors" className={SECTION_RULE}>
+          <section id="corridors" data-analytics-section="corridors" className={SECTION_RULE}>
             <SectionHeading index={indexOf('corridors')} eyebrow="Locations">
               {content.corridorHeading ?? `Where to Rent in ${name}`}
             </SectionHeading>
@@ -125,7 +125,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
         )}
 
         {hasRents && (
-          <section id="rents" className={SECTION_RULE}>
+          <section id="rents" data-analytics-section="rents" className={SECTION_RULE}>
             <SectionHeading index={indexOf('rents')} eyebrow="Pricing">
               {content.rentsHeading ?? `Warehouse Rent in ${name}`}
             </SectionHeading>
@@ -146,7 +146,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
         </div>
 
         {hasSpec && (
-          <section id="specification" className={SECTION_RULE}>
+          <section id="specification" data-analytics-section="specifications" className={SECTION_RULE}>
             <SectionHeading index={indexOf('specification')} eyebrow="Specification">
               {content.specHeading ?? `Typical Specification in ${name}`}
             </SectionHeading>
@@ -166,7 +166,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
         )}
 
         {hasCompliance && (
-          <section id="compliance" className={SECTION_RULE}>
+          <section id="compliance" data-analytics-section="compliance" className={SECTION_RULE}>
             <SectionHeading index={indexOf('compliance')} eyebrow="Compliance">
               {content.complianceHeading ?? `Warehouse Compliance in ${name}`}
             </SectionHeading>
@@ -175,7 +175,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
         )}
 
         {hasFaqs && (
-          <section id="faq" className={SECTION_RULE}>
+          <section id="faq" data-analytics-section="faq" className={SECTION_RULE}>
             <SectionHeading index={indexOf('faq')} eyebrow="FAQ">
               Frequently Asked Questions
             </SectionHeading>
@@ -184,7 +184,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
         )}
 
         {/* Link block: siblings across, city up, editorial out. */}
-        <section aria-label="Related pages" className={SECTION_RULE}>
+        <section aria-label="Related pages" data-analytics-section="related_pages" className={SECTION_RULE}>
           <dl className="space-y-5 text-sm">
             <div className="sm:flex sm:gap-6">
               <dt className={`mb-2 min-w-[9rem] ${EYEBROW} text-wareongo-slate sm:mb-0`}>All listings</dt>
@@ -274,7 +274,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
           </dl>
         </section>
 
-        <div className={`${SECTION_GAP} ${PANEL} p-6 text-center`}>
+        <div className={`${SECTION_GAP} ${PANEL} p-6 text-center`} data-analytics-section="request_cta">
           <p className="mb-1 font-semibold text-wareongo-charcoal">
             Looking for space in {name}?
           </p>

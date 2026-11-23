@@ -361,7 +361,7 @@ const WarehouseDetail = () => {
           {/* Main Content - Responsive Grid Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8">
             {/* Image Carousel - Mobile: order-1, Desktop: spans 2 rows */}
-            <div className="space-y-4 order-1 lg:row-span-2">
+            <div className="space-y-4 order-1 lg:row-span-2" data-analytics-section="gallery">
               <WarehouseImageCarousel
                 images={warehouseData.images}
                 imageFallbacks={warehouseData.imageFallbacks}
@@ -375,7 +375,7 @@ const WarehouseDetail = () => {
             {/* Warehouse Information - Mobile: order-2, Desktop: top right */}
             <div className="space-y-4 sm:space-y-6 order-2 lg:order-2">
               {/* Header */}
-              <header>
+              <header data-analytics-section="hero">
                 <div className="flex justify-end mb-2">
                   <span
                     className="bg-wareongo-ivory border border-ui-line text-wareongo-blue px-2.5 py-1 rounded-md text-xs font-semibold"
@@ -402,7 +402,7 @@ const WarehouseDetail = () => {
               </header>
 
               {/* Quick Stats */}
-              <section aria-labelledby="quick-stats-title">
+              <section aria-labelledby="quick-stats-title" data-analytics-section="quick_stats">
                 <h2 id="quick-stats-title" className="sr-only">Quick Statistics</h2>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="border border-ui-outline rounded-xl p-4 sm:p-5">
@@ -433,7 +433,7 @@ const WarehouseDetail = () => {
               </section>
 
               {/* Contact Button */}
-              <section aria-labelledby="contact-actions-title">
+              <section aria-labelledby="contact-actions-title" data-analytics-section="contact_actions">
                 <h2 id="contact-actions-title" className="sr-only">Contact Actions</h2>
                 <button
                   onClick={handleRequestCallback}
@@ -450,7 +450,7 @@ const WarehouseDetail = () => {
 
             {/* Location Map - Mobile: order-3 (below info), Desktop: bottom right */}
             <div className="order-3 lg:order-3 lg:self-end">
-              <section aria-labelledby="location-map-title">
+              <section aria-labelledby="location-map-title" data-analytics-section="location_map">
                 <span className="ui-eyebrow text-wareongo-slate block mb-2">
                   Location
                 </span>
@@ -474,13 +474,13 @@ const WarehouseDetail = () => {
           </div>
 
           {/* Detailed Information */}
-          <section aria-labelledby="detailed-info-title">
+          <section aria-labelledby="detailed-info-title" data-analytics-section="specifications">
             <h2 id="detailed-info-title" className="sr-only">Detailed Warehouse Information</h2>
             <WarehouseInfo specifications={warehouseData.specifications} specs={warehouseData.specs} />
           </section>
 
           {/* Auto-generated descriptive paragraph — boosts thin-content signals for crawlers. */}
-          <section aria-labelledby="about-this-warehouse-title" className="mt-10 sm:mt-12 max-w-3xl">
+          <section aria-labelledby="about-this-warehouse-title" data-analytics-section="about_warehouse" className="mt-10 sm:mt-12 max-w-3xl">
             <h2
               id="about-this-warehouse-title"
               className="ui-section-title text-wareongo-blue mb-4"
@@ -511,7 +511,7 @@ const WarehouseDetail = () => {
 
           {/* Per-listing FAQs — accordion answers stay in the DOM when collapsed
               (see FAQAccordion), so the SSG HTML matches the FAQPage JSON-LD. */}
-          <section aria-labelledby="warehouse-faq-title" className="mt-10 sm:mt-12 max-w-3xl">
+          <section aria-labelledby="warehouse-faq-title" data-analytics-section="faq" className="mt-10 sm:mt-12 max-w-3xl">
             <h2
               id="warehouse-faq-title"
               className="ui-section-title text-wareongo-blue mb-4"
@@ -523,7 +523,7 @@ const WarehouseDetail = () => {
 
           {/* Related warehouses in the same city — internal linking for crawl + bounce reduction. */}
           {warehouseData.related && warehouseData.related.length > 0 && (
-            <section aria-labelledby="related-warehouses-title" className="mt-12 sm:mt-16">
+            <section aria-labelledby="related-warehouses-title" data-analytics-section="related_warehouses" className="mt-12 sm:mt-16">
               <h2
                 id="related-warehouses-title"
                 className="ui-section-title text-wareongo-blue mb-2"

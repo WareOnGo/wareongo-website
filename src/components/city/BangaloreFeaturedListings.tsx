@@ -79,7 +79,7 @@ export default function BangaloreFeaturedListings({ onContact, content, listings
   }
 
   return (
-    <section className="bangalore-landing__featured" aria-labelledby="bangalore-featured-title">
+    <section className="bangalore-landing__featured" aria-labelledby="bangalore-featured-title" data-analytics-section="featured_listings">
       <div className="bangalore-landing__featured-heading">
         <h2 id="bangalore-featured-title">{content.copy.featuredHeading}</h2>
         <div className="bangalore-landing__featured-controls">

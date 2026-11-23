@@ -48,7 +48,7 @@ export function LegalBody({ content }: { content: LegalContent }) {
     if (block.kind === 'h2' || !groups.length) groups.push([]);
     groups[groups.length - 1].push(block);
   }
-  return <div className={`${privacy ? 'prose prose-gray max-w-none space-y-6' : 'prose max-w-none'} break-words`} data-legal-body>
+  return <div className={`${privacy ? 'prose prose-gray max-w-none space-y-6' : 'prose max-w-none'} break-words`} data-legal-body data-analytics-section="article_body">
     {privacy ? groups.map((group, i) => group[0]?.kind === 'h2'
       ? <section key={i}>{group.map((block, j) => <Block key={j} block={block} privacy last={j === group.length - 1} />)}</section>
       : <Fragment key={i}>{group.map((block, j) => <Block key={j} block={block} privacy last />)}</Fragment>)

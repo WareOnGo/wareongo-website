@@ -23,12 +23,12 @@ export default function Careers({ content = careers }: { content?: CareersConten
     <Navbar />
     <main className="flex-grow" aria-labelledby="careers-title">
       <div className="section-container page-content careers-content">
-        <header className="careers-intro">
+        <header className="careers-intro" data-analytics-section="hero">
           <h1 id="careers-title" className="ui-page-title">{page.title}</h1>
           <p className="ui-prose careers-intro__copy">{page.intro}</p>
         </header>
 
-        <section aria-labelledby="careers-roles-title" className="careers-openings">
+        <section aria-labelledby="careers-roles-title" data-analytics-section="open_positions" className="careers-openings">
           <h2 id="careers-roles-title" className="sr-only">Open Positions</h2>
           {departments.length > 0 && <div role="group" aria-label="Filter roles by department" className="careers-filters">
             {[null, ...departments].map(value => <Button key={value ?? 'all'} type="button" size="sm"
@@ -52,7 +52,7 @@ export default function Careers({ content = careers }: { content?: CareersConten
         </section>
 
         <div className="careers-bottom">
-          <section className="careers-culture" aria-labelledby="careers-culture-title">
+          <section className="careers-culture" aria-labelledby="careers-culture-title" data-analytics-section="culture">
             <h2 id="careers-culture-title" className="ui-section-title">{page.cultureTitle}</h2>
             <p className="ui-prose">{cultureDescription}</p>
             <Button asChild variant="link" size="sm" className="careers-culture__link"><Link to="/about-us">Get to know us <ArrowRight aria-hidden="true" /></Link></Button>

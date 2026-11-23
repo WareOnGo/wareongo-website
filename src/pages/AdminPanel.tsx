@@ -56,7 +56,7 @@ const AdminPanel = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col" data-analytics-sections="off">
       <PageHead title="Admin Panel | WareOnGo" description="WareOnGo admin tools." path="/admin-panel" noindex />
       <Navbar />
 

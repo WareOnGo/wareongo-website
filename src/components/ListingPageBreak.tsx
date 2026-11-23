@@ -119,7 +119,7 @@ function ListingLeadBreak({ kind }: { kind: ListingEnquiryKind }) {
     </div>;
   }
 
-  return <section ref={panelRef} className={`ui-panel listing-break listing-break--${kind}`} aria-labelledby={`${id}-title`}>
+  return <section ref={panelRef} className={`ui-panel listing-break listing-break--${kind}`} aria-labelledby={`${id}-title`} data-analytics-section={`listing_break_${kind}`}>
     <div className="listing-break__intro">
       <div className="listing-break__heading">
         {callback && <span className="listing-break__phone-icon"><Phone size={20} aria-hidden="true" /></span>}
@@ -160,7 +160,7 @@ function MicromarketBreak({ filters, search, pageSize }: { filters: WarehouseFil
   const markets = listingBreakMarkets(data || [], filters);
   const place = filters.city || filters.state;
 
-  return <section className="listing-break listing-break--markets" aria-labelledby="listing-markets-title">
+  return <section className="listing-break listing-break--markets" aria-labelledby="listing-markets-title" data-analytics-section="listing_break_micromarkets">
     <div className="listing-break__market-heading">
       <h2 id="listing-markets-title" className="ui-card-title">{place ? 'Explore Nearby' : 'Explore Micromarkets'}</h2>
       <p>{place ? `All listings in ${place}` : 'All listings by location'}</p>

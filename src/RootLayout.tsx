@@ -96,7 +96,7 @@ const NavigationContent = () => {
         </div>
       )}
       {pending && (
-        <div className="fixed inset-0 z-[60] bg-wareongo-ivory overflow-y-auto" aria-busy="true">
+        <div className="fixed inset-0 z-[60] bg-wareongo-ivory overflow-y-auto" aria-busy="true" data-analytics-sections="off">
           <span role="status" aria-label={label} className="sr-only">
             {label}…
           </span>

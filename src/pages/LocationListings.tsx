@@ -133,7 +133,7 @@ export default function LocationListings() {
         <EditorialLocationContent data={data.overview} embedded />
       </section>
     ) : data.overviewFaqs?.length ? (
-      <section aria-labelledby="listing-faq-title" className="mt-16 sm:mt-20 border-t border-ui-line pt-10 sm:pt-12">
+      <section aria-labelledby="listing-faq-title" data-analytics-section="faq" className="mt-16 sm:mt-20 border-t border-ui-line pt-10 sm:pt-12">
         <div className="max-w-4xl mx-auto">
           <p className="ui-eyebrow text-wareongo-slate mb-3">About warehousing in {titlePlace}</p>
           <h2 id="listing-faq-title" className="ui-section-title text-wareongo-blue mb-6">Frequently Asked Questions</h2>
@@ -167,7 +167,7 @@ export default function LocationListings() {
             }
           />
 
-          <header className="mb-8 sm:mb-10 max-w-5xl">
+          <header className="mb-8 sm:mb-10 max-w-5xl" data-analytics-section="hero">
             <h1
               id="location-title"
               className="ui-page-title text-wareongo-blue mb-3"

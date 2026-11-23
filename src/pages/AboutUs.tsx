@@ -99,7 +99,7 @@ const AboutUs = () => {
       <main className="flex-grow bg-wareongo-ivory" role="main" aria-labelledby="about-title">
         <div className="section-container page-content">
           {/* Hero — centered, like the homepage section headers */}
-          <header className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <header className="text-center max-w-2xl mx-auto mb-14 sm:mb-16" data-analytics-section="hero">
             <span className="ui-eyebrow text-wareongo-slate block mb-3">
               Company
             </span>
@@ -130,7 +130,7 @@ const AboutUs = () => {
             <TrustedBySection />
           </section>
 
-          <section aria-labelledby="what-we-do" className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <section aria-labelledby="what-we-do" data-analytics-section="what_we_do" className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
             <h2 id="what-we-do" className="ui-section-title text-wareongo-blue mb-5">
               What We Do
             </h2>
@@ -150,7 +150,7 @@ const AboutUs = () => {
             </p>
           </section>
 
-          <section aria-labelledby="founders" className="text-center mb-14 sm:mb-16">
+          <section aria-labelledby="founders" data-analytics-section="founders" className="text-center mb-14 sm:mb-16">
             <h2 id="founders" className="ui-section-title text-wareongo-blue mb-3">
               Meet the Founders
             </h2>
@@ -202,7 +202,7 @@ const AboutUs = () => {
             </p>
           </section>
 
-          <section aria-labelledby="built-so-far" className="text-center mb-14 sm:mb-16">
+          <section aria-labelledby="built-so-far" data-analytics-section="built_so_far" className="text-center mb-14 sm:mb-16">
             <h2
               id="built-so-far"
               className="ui-eyebrow text-wareongo-slate mb-6"
@@ -219,7 +219,7 @@ const AboutUs = () => {
             </div>
           </section>
 
-          <section aria-labelledby="lets-talk" className="max-w-3xl mx-auto">
+          <section aria-labelledby="lets-talk" data-analytics-section="request_cta" className="max-w-3xl mx-auto">
             <div className="bg-wareongo-blue text-ui-surface rounded-xl px-6 py-10 sm:px-10 sm:py-12 text-center relative overflow-hidden">
               {/* Subtle background decoration — matches RequestCTASection */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-ui-surface opacity-5 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3"></div>

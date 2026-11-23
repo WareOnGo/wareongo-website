@@ -94,6 +94,8 @@ test('safe URL drops secrets, unknown query keys, fragments, credentials and unk
   const a = await analytics();
   assert.equal(a.safeUrl('https://user:pass@wareongo.com/listings?city=Bangalore&token=secret&email=a%40b.com&utm_source=google#email'), 'https://wareongo.com/listings?city=Bangalore&utm_source=google');
   assert.equal(a.safeUrl('https://wareongo.com/reset/sensitive-token'), 'https://wareongo.com/other');
+  assert.equal(a.safeUrl('https://wareongo.com/careers?gclid=careers-click'), 'https://wareongo.com/careers?gclid=careers-click');
+  assert.equal(a.pageType('/careers'), 'careers');
   assert.equal(a.safeUrl('mailto:a@b.com'), '');
 });
 

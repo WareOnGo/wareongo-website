@@ -5,7 +5,7 @@ import type { AdPageContent } from '@/data/adPages';
 export default function BangaloreMarketGuide({ content }: { content: AdPageContent }) {
   return (
     <>
-      <section className="bangalore-landing__rent-guide bangalore-landing__container" aria-labelledby="bangalore-rent-guide-title">
+      <section className="bangalore-landing__rent-guide bangalore-landing__container" aria-labelledby="bangalore-rent-guide-title" data-analytics-section="rent_guide">
         <div className="bangalore-landing__section-heading">
           <h2 id="bangalore-rent-guide-title" className="bangalore-landing__section-title">{content.copy.rentHeading}</h2>
         </div>
@@ -34,7 +34,7 @@ export default function BangaloreMarketGuide({ content }: { content: AdPageConte
         </div>
       </section>
 
-      <section className="bangalore-landing__faq bangalore-landing__container" aria-labelledby="bangalore-faq-title">
+      <section className="bangalore-landing__faq bangalore-landing__container" aria-labelledby="bangalore-faq-title" data-analytics-section="faq">
         <div className="bangalore-landing__section-heading">
           <h2 id="bangalore-faq-title" className="bangalore-landing__section-title">{content.copy.faqHeading}</h2>
         </div>

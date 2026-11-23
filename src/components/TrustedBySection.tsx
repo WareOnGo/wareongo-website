@@ -71,7 +71,7 @@ const TrustedBySection = () => {
   );
 
   return (
-    <div>
+    <div data-analytics-section="trusted_by">
       <div className="trusted-strip group">
         <div className="trusted-fade trusted-fade-left" />
         <div className="trusted-fade trusted-fade-right" />

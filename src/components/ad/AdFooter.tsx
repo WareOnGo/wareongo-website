@@ -11,7 +11,7 @@ const LINKS = [
 /** Compact footer shared by city and micromarket ad pages. */
 export default function AdFooter() {
   return (
-    <footer className="ad-footer">
+    <footer className="ad-footer" data-analytics-section="footer">
       <div className="ad-footer__inner">
         <div className="ad-footer__brand">
           <p className="ad-footer__name">WareOnGo</p>

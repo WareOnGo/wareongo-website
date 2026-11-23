@@ -118,6 +118,7 @@ const EditorialLocationPage = ({ data }: { data: EditorialPageData }) => {
           <EditorialLocationContent data={data} inventory={index => (
             <section
               id="listings"
+              data-analytics-section="results"
               ref={listingsRef as React.RefObject<HTMLElement>}
               className={`scroll-mt-24 ${SECTION_RULE}`}
             >

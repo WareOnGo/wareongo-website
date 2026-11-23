@@ -74,7 +74,7 @@ const BlogDetail = ({ content }: { content?: Blog } = {}) => {
         <div className="section-container page-content blog-shell">
           <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Blogs', path: '/blogs' }, { label: blog.title }]} />
           <article>
-            <header className="blog-article__header">
+            <header className="blog-article__header" data-analytics-section="hero">
               <span className="blog-tag">{blogTopic(blog.slug)}</span>
               <h1 id="blog-title" className="ui-page-title" tabIndex={-1}>{blog.title}</h1>
               <p className="blog-article__description">{blog.description}</p>
@@ -97,17 +97,17 @@ const BlogDetail = ({ content }: { content?: Blog } = {}) => {
                 <BlogContents key={blog.slug} headings={headings} hasFaq={blog.faqs.length > 0} />
                 <BlogEnquiry placement="blog_sidebar" compact />
               </aside>
-              <div className="blog-article__body">
-                <div id="blog-summary" className="ui-panel blog-summary mb-8" tabIndex={-1}>
+              <div className="blog-article__body" data-analytics-section="article_body">
+                <div id="blog-summary" data-analytics-section="summary" className="ui-panel blog-summary mb-8" tabIndex={-1}>
                   <p className="ui-label">In Short</p>
                   <p><InlineText text={blog.summary} /></p>
                 </div>
                 {blog.blocks.map((block, index) => index === 0 && openingImages ? null : <Block key={index} block={block} headingId={headingIds.get(index)} />)}
-                <div className="blog-article__end">
+                <div className="blog-article__end" data-analytics-section="article_end">
                   <p>Written by {author}{date && <> · Updated <time dateTime={blog.updated}>{date}</time></>}</p>
                   <a href="#blog-title" className="underline underline-offset-4">Back to top</a>
                 </div>
-                {blog.faqs.length > 0 && <section aria-labelledby="blog-faq" className="blog-section">
+                {blog.faqs.length > 0 && <section aria-labelledby="blog-faq" data-analytics-section="faq" className="blog-section">
                   <h2 id="blog-faq" className="ui-section-title mb-6" tabIndex={-1}>Frequently Asked Questions</h2>
                   <FAQAccordion items={blog.faqs} />
                 </section>}
@@ -115,7 +115,7 @@ const BlogDetail = ({ content }: { content?: Blog } = {}) => {
             </div>
           </article>
 
-          {relatedBlogs.length > 0 && <section aria-label="Related blogs" className="blog-section">
+          {relatedBlogs.length > 0 && <section aria-label="Related blogs" data-analytics-section="related_blogs" className="blog-section">
             <div className="blog-section__heading">
               <h2 className="ui-section-title">More Blogs</h2>
               <Link to="/blogs">View all blogs <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -126,7 +126,7 @@ const BlogDetail = ({ content }: { content?: Blog } = {}) => {
               </li>)}
             </ul>
           </section>}
-          <div className="blog-section"><BlogEnquiry placement="blog_footer" /></div>
+          <div className="blog-section" data-analytics-section="request_cta"><BlogEnquiry placement="blog_footer" /></div>
         </div>
       </main>
       <Footer />

@@ -23,7 +23,7 @@ const CaseStudies = () => {
       <main className="page-content flex-1 pb-16">
         <div className="container mx-auto max-w-6xl">
           {/* Page hero */}
-          <div className="text-center mb-8 md:mb-12">
+          <div className="text-center mb-8 md:mb-12" data-analytics-section="hero">
             <span className="ui-eyebrow text-wareongo-slate block mb-3">
               Case Studies
             </span>
@@ -37,7 +37,7 @@ const CaseStudies = () => {
           </div>
 
           {/* Hero stats */}
-          <div className="flex justify-center mb-10 md:mb-14">
+          <div className="flex justify-center mb-10 md:mb-14" data-analytics-section="stats">
             <div className="grid grid-cols-2 md:grid-cols-4 border border-ui-outline rounded-xl bg-ui-surface overflow-hidden">
               {[
                 { n: '5', l: 'Closed deals' },
@@ -58,7 +58,7 @@ const CaseStudies = () => {
           </div>
 
           {/* Case study grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6" data-analytics-section="case_study_list">
             {caseStudies.map((cs) => (
               <Link
                 key={cs.slug}
@@ -112,7 +112,7 @@ const CaseStudies = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="container mx-auto max-w-6xl mt-16">
+        <div className="container mx-auto max-w-6xl mt-16" data-analytics-section="request_cta">
           <div className="border border-ui-outline rounded-xl bg-wareongo-blue px-6 sm:px-10 py-10 sm:py-14 text-center">
             <h2 className="ui-section-title text-ui-surface mb-3">
               The Hard Ones Are<br />

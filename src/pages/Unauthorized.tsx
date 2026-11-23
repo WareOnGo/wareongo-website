@@ -14,7 +14,7 @@ const Unauthorized = () => {
       
       <main className="flex-grow bg-wareongo-ivory bg-opacity-50 flex items-center justify-center py-12">
         <div className="container mx-auto max-w-2xl text-center">
-          <div className="bg-ui-surface rounded-lg shadow-none p-12">
+          <div className="bg-ui-surface rounded-lg shadow-none p-12" data-analytics-section="unauthorized">
             <ShieldX className="h-20 w-20 text-red-500 mx-auto mb-6" />
             <h1 className="ui-page-title text-wareongo-blue mb-4">
               Access Denied
