@@ -20,7 +20,6 @@ export default function LocationListings() {
   const { type, canonical, slug, warehouseType, typeCounts, parentCity } = data;
   const total = data.pagination.totalItems;
   const isMicromarket = type === 'micromarket';
-  const noun = type === 'state' ? `${canonical} state` : canonical;
   // Micromarkets nest under their parent city: /listings/city/{city}/{locality}.
   const basePath =
     isMicromarket && parentCity
@@ -35,15 +34,19 @@ export default function LocationListings() {
     isMicromarket && parentCity && parentCity.canonical !== canonical
       ? `${canonical}, ${parentCity.canonical}`
       : canonical;
+  // Published CMS fields own base hub metadata. Construction-type variants
+  // keep their specific copy rather than inheriting the broader city's text.
+  const cmsContent = warehouseType ? undefined : (data.cmsMetadata ?? data.overview?.content);
+  const generatedHeading = `${headingPrefix} for Rent in ${titlePlace}`;
+  const heading = cmsContent?.h1?.trim() || generatedHeading;
   // "Godowns" on base pages only — Search Console shows "godown for rent in {city}"
   // queries; type pages keep tighter titles (those queries say "PEB"/"RCC warehouse").
-  const seoTitle = warehouseType
+  const seoTitle = cmsContent?.seoTitle?.trim() || (warehouseType
     ? `${headingPrefix} for Rent in ${titlePlace} | WareOnGo`
-    : `Warehouses & Godowns for Rent in ${titlePlace} | WareOnGo`;
-  const heading = `${headingPrefix} for Rent in ${titlePlace}`;
+    : `Warehouses & Godowns for Rent in ${titlePlace} | WareOnGo`);
   const descSubject = warehouseType ? `${typeLabel} warehouses` : 'Warehouses';
 
-  // Build-time stats baked into the meta description + lead copy — concrete,
+  // Build-time stats baked into the fallback description + overview summary — concrete,
   // extractable numbers (count, size range) anchored to the location name.
   // Rates are deliberately excluded: missing ratePerSqft defaults to 35 in
   // transformWarehouseData, so a computed range would be unreliable.
@@ -69,9 +72,9 @@ export default function LocationListings() {
   // "godown" synonym on base pages only — exact-match for "godown for rent in {city}"
   // queries (Search Console shows them); Google bolds the matching phrase in the snippet.
   const godownClause = warehouseType ? '' : ` Also listed as godowns for rent in ${canonical}.`;
-  const seoDescription = showStats
+  const seoDescription = cmsContent?.metaDescription?.trim() || (showStats
     ? `${countNoun} for rent in ${titlePlace}${sizeRange ? `, ${sizeRange}` : ''}. Transparent pricing, curated shortlist in 4 hours.${godownClause}`
-    : `${descSubject} for rent in ${titlePlace}. Verified listings with transparent pricing. Get custom options, expert guidance & site visit within 48 hours.${godownClause}`;
+    : `${descSubject} for rent in ${titlePlace}. Verified listings with transparent pricing. Get custom options, expert guidance & site visit within 48 hours.${godownClause}`);
 
   // Machine-readable synonyms + micro-markets. "Godown" matches North-Indian query
   // phrasing; hub localities (curated in cityHubs.ts / stateHubs.ts) associate
@@ -128,27 +131,46 @@ export default function LocationListings() {
 
   return <ListingsView key={path} initialData={data} preset={data.filters}
     listId={`location:${type}:${slug}:${warehouseType || 'all'}`}
-    content={data.overview ? (
-      <section id="listing-overview" aria-labelledby="listing-overview-title" className="mt-16 sm:mt-20 border-t border-ui-line pt-10 sm:pt-12 scroll-mt-24">
-        <EditorialLocationContent data={data.overview} embedded />
-      </section>
-    ) : data.overviewFaqs?.length ? (
-      <section aria-labelledby="listing-faq-title" data-analytics-section="faq" className="mt-16 sm:mt-20 border-t border-ui-line pt-10 sm:pt-12">
-        <div className="max-w-4xl mx-auto">
-          <p className="ui-eyebrow text-wareongo-slate mb-3">About warehousing in {titlePlace}</p>
-          <h2 id="listing-faq-title" className="ui-section-title text-wareongo-blue mb-6">Frequently Asked Questions</h2>
-          <FAQAccordion items={data.overviewFaqs} defaultOpenIndex={null} />
-          {data.overviewPath && <Link to={data.overviewPath} className="inline-flex min-h-11 items-center mt-4 text-sm text-wareongo-blue hover:underline">Read the {canonical} overview →</Link>}
-        </div>
-      </section>
-    ) : undefined}
+    content={<div className="mt-12 sm:mt-20 border-t border-ui-line pt-8 sm:pt-12">
+      <p id="listing-summary" className="max-w-3xl text-sm leading-normal text-wareongo-slate">
+        {showStats ? (
+          <>
+            {countNoun} available for rent in {canonical}
+            {sizeLead}
+            {!warehouseType && typeCounts && typeCounts.PEB > 0 && typeCounts.RCC > 0
+              ? ` including ${typeCounts.PEB} PEB and ${typeCounts.RCC} RCC options`
+              : ''}
+            . Transparent pricing and expert guidance.
+          </>
+        ) : (
+          <>
+            Verified {warehouseType ? `${typeLabel} ` : ''}warehouses for rent in {canonical}.
+            Transparent pricing and expert guidance.
+          </>
+        )}
+      </p>
+      {data.overview ? (
+        <section id="listing-overview" aria-labelledby="listing-overview-title" className="mt-8 sm:mt-10 scroll-mt-24">
+          <EditorialLocationContent data={data.overview} embedded />
+        </section>
+      ) : data.overviewFaqs?.length ? (
+        <section aria-labelledby="listing-faq-title" data-analytics-section="faq" className="mt-8 sm:mt-10">
+          <div className="max-w-4xl mx-auto">
+            <p className="ui-eyebrow text-wareongo-slate mb-3">About warehousing in {titlePlace}</p>
+            <h2 id="listing-faq-title" className="ui-section-title text-wareongo-blue mb-6">Frequently Asked Questions</h2>
+            <FAQAccordion items={data.overviewFaqs} defaultOpenIndex={null} />
+            {data.overviewPath && <Link to={data.overviewPath} className="inline-flex min-h-11 items-center mt-4 text-sm text-wareongo-blue hover:underline">Read the {canonical} overview →</Link>}
+          </div>
+        </section>
+      ) : null}
+    </div>}
     head={results => <PageHead title={seoTitle} description={seoDescription} path={path}>
       <script type="application/ld+json">{serializeEditorialLd(collectionLd(results))}</script>
       {faqs && faqs.length > 0 && <script type="application/ld+json">{serializeEditorialLd(editorialFaqLd(faqs))}</script>}
     </PageHead>}
     header={<>
           <Breadcrumbs
-            className="mb-4 sm:mb-6"
+            className="mb-3 md:mb-6"
             items={
               warehouseType
                 ? ([
@@ -167,35 +189,20 @@ export default function LocationListings() {
             }
           />
 
-          <header className="mb-8 sm:mb-10 max-w-5xl" data-analytics-section="hero">
+          <header className="mb-5 md:mb-10 max-w-5xl" data-analytics-section="hero">
             <h1
               id="location-title"
-              className="ui-page-title text-wareongo-blue mb-3"
+              className="ui-page-title max-md:text-[clamp(24px,7vw,28px)] text-wareongo-blue"
             >
-              {headingPrefix} for Rent{' '}
-              <span className="block">in {titlePlace}</span>
+              {heading === generatedHeading ? <>
+                {headingPrefix} for Rent{' '}
+                <span className="md:block">in {titlePlace}</span>
+              </> : heading}
             </h1>
-            <p className="max-w-3xl text-sm leading-normal text-wareongo-slate">
-              {showStats ? (
-                <>
-                  {countNoun} available for rent in {canonical}
-                  {sizeLead}
-                  {!warehouseType && typeCounts && typeCounts.PEB > 0 && typeCounts.RCC > 0
-                    ? ` including ${typeCounts.PEB} PEB and ${typeCounts.RCC} RCC options`
-                    : ''}
-                  . Transparent pricing and expert guidance.
-                </>
-              ) : (
-                <>
-                  Verified {warehouseType ? `${typeLabel} ` : ''}warehouses for rent in {canonical}.
-                  Transparent pricing and expert guidance.
-                </>
-              )}
-            </p>
 
             {/* Micromarkets have no PEB/RCC variants — they link up to their city instead. */}
             {isMicromarket && parentCity && parentCity.canonical !== canonical && (
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-3 md:mt-5 flex flex-wrap gap-2">
                 <Link
                   to={`/listings/city/${parentCity.slug}`}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-ui-outline text-sm text-wareongo-blue hover:bg-ui-tint transition-colors"
@@ -207,11 +214,12 @@ export default function LocationListings() {
 
             {/* Type filter chips on base location pages — internal linking to PEB / RCC variants */}
             {!warehouseType && !isMicromarket && typeCounts && (typeCounts.PEB > 0 || typeCounts.RCC > 0) && (
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div role="group" aria-label="Warehouse types"
+                className="-mx-1.5 mt-3 flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain scroll-px-1.5 px-1.5 py-1.5 [scrollbar-width:thin] md:mt-5">
                 {typeCounts.PEB > 0 && (
                   <Link
                     to={`${basePath}/peb`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-ui-outline text-sm text-wareongo-blue hover:bg-ui-tint transition-colors"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-full border border-ui-outline text-sm text-wareongo-blue hover:bg-ui-tint transition-colors"
                   >
                     PEB warehouses
                     <span className="text-wareongo-slate">({typeCounts.PEB})</span>
@@ -220,7 +228,7 @@ export default function LocationListings() {
                 {typeCounts.RCC > 0 && (
                   <Link
                     to={`${basePath}/rcc`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-ui-outline text-sm text-wareongo-blue hover:bg-ui-tint transition-colors"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-full border border-ui-outline text-sm text-wareongo-blue hover:bg-ui-tint transition-colors"
                   >
                     RCC warehouses
                     <span className="text-wareongo-slate">({typeCounts.RCC})</span>

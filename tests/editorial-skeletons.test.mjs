@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import { JSDOM } from 'jsdom';
 import { editorialSkeletonContent } from '../scripts/lib/editorial-skeletons.mjs';
 
 const hero = { h1: 'Warehouses for Rent', heroEyebrow: 'Local warehouse market', heroProse: 'Published introduction with **emphasis**.', heroImage: { url: '/warehouse.webp', alt: 'Warehouse', width: 1200, height: 900 }, inventoryHeading: 'Available Warehouses' };
@@ -50,7 +51,16 @@ test('compact editorial data preserves loading-screen markup without bundling fu
     renderers.push((await import(pathToFileURL(file))).render);
   }
   for (const pathname of ['/listings/state/karnataka', '/listings/city/bengaluru', '/listings/city/bengaluru/nelamangala', '/listings/city/bengaluru/peb', '/overview/karnataka', '/overview/karnataka/bengaluru', '/overview/karnataka/bengaluru/nelamangala', '/overview/unknown']) {
-    assert.equal(renderers[1](pathname), renderers[0](pathname), pathname);
+    const html = renderers[1](pathname);
+    assert.equal(html, renderers[0](pathname), pathname);
+    if (pathname.startsWith('/listings/')) {
+      const dom = new JSDOM(html);
+      try {
+        assert.equal(dom.window.document.querySelectorAll('h1').length, 1);
+        assert.equal(dom.window.document.querySelector('h1').textContent,
+          pathname.endsWith('/peb') ? 'PEB Warehouses for Rent in Bengaluru' : hero.h1, pathname);
+      } finally { dom.window.close(); }
+    }
   }
 });
 

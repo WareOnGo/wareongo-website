@@ -29,15 +29,15 @@ export default function ListingFilterChips({ filters, onRemove, onClear }: {
 
   if (!activeChips.length) return null;
   return (
-    <div role="group" aria-label="Active filters" className="mb-6 flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-sm text-wareongo-slate">Filtering by</span>
+    <div role="group" aria-label="Active filters" className="-mx-1.5 mb-5 flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain scroll-px-1.5 px-1.5 py-1.5 [scrollbar-width:thin]">
+      <span className="mr-1 shrink-0 whitespace-nowrap text-sm text-wareongo-slate">Filtering by</span>
       {activeChips.map(chip => <button key={chip.id} type="button" disabled={!onRemove} onClick={() => onRemove?.(chip.reset)}
         aria-label={`Remove ${chip.label} filter`}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ui-outline bg-transparent px-3 text-sm text-wareongo-blue hover:border-ui-outline hover:bg-ui-tint">
+        className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-ui-outline bg-transparent px-3 text-sm text-wareongo-blue hover:border-ui-outline hover:bg-ui-tint">
         {chip.label}<X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       </button>)}
       <button type="button" onClick={onClear} disabled={!onClear}
-        className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm text-wareongo-slate transition-colors hover:text-wareongo-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wareongo-blue">
+        className="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 text-sm text-wareongo-slate transition-colors hover:text-wareongo-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wareongo-blue">
         <X className="w-4 h-4" aria-hidden="true" />Clear all
       </button>
     </div>

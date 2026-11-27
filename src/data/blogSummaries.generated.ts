@@ -40,13 +40,85 @@ export const blogSummaries: Pick<Blog, 'slug' | 'title' | 'description' | 'updat
     }
   },
   {
+    "slug": "coca-cola-thums-up-1993-bottlers-distribution",
+    "title": "Coca-Cola Did Not Buy Thums Up. It Bought the Bottlers.",
+    "description": "In 1993 Parle held 85% of India's cola market and sold out. Not because the brand lost, but because Coca-Cola bought the bottling network underneath it.",
+    "updated": "2026-10-08",
+    "thumbnail": {
+      "url": "https://media.wareongo.com/webp/images/141744fd9e45723033f531d8ddf33cdd95a951b4a9bd69cb40b7a4a508967ef0/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Sonipat: Concrete loading yard beside an industrial building with roller shutters, blue columns, ladders, pipes and raised dock platforms.",
+      "width": 1280,
+      "height": 960
+    }
+  },
+  {
+    "slug": "compare-warehouse-rent-quotes",
+    "title": "How to Compare Warehouse Rent Quotes: A Worked 5-Year Cost Example",
+    "description": "Turn any warehouse rent quote into one comparable number. A worked 5-year example with CAM, escalation, rent-free months and the real cost of the deposit.",
+    "updated": "2026-10-08",
+    "thumbnail": {
+      "url": "https://media.wareongo.com/webp/images/4407adbc50808645ba134653324a722f6b758132ab5fd3393c9242ddd246c763/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Patna: Empty warehouse interior with concrete floor, corrugated metal walls and roof, steel columns, skylights, and fire equipment.",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  {
+    "slug": "forever-didnt-last-abandoned-factory",
+    "title": "Forever Didn't Last: What an Abandoned Factory Taught Me on Day One",
+    "description": "A first site visit to an abandoned factory that once employed 800 people, and what a \"distressed asset\" really means. A day-one essay from WareOnGo.",
+    "updated": "2026-10-08",
+    "thumbnail": {
+      "url": "https://media.wareongo.com/webp/images/7e53d971d3deb16fb3d780ba5f52c2ea33cb4a5524ea12d36580a3a49805f321/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Rajpura: Empty warehouse interior with concrete floor, steel columns, roof trusses, overhead lights, mezzanine office area and staircase.",
+      "width": 1280,
+      "height": 960
+    }
+  },
+  {
+    "slug": "hoskote-warehousing-expressway-strr",
+    "title": "Hoskote Warehousing: What the Expressway, the STRR and the Malur ICD Change",
+    "description": "Hoskote, Bengaluru's busiest warehouse belt: which parts of the Chennai expressway, the STRR and ICD Malur are open today, and what it means for tenants.",
+    "updated": "2026-10-08",
+    "thumbnail": {
+      "url": "https://media.wareongo.com/webp/images/c518a8fe10bf96c64d7e9ade976aa344fcdfa50ad88e0ee3f15f4da14d1b467a/sharp-w1280-q75-v1.webp",
+      "alt": "RCC warehouse in Bangalore: Large empty interior hall with concrete floor, rows of painted support columns, low ceiling beams, windows, and one person walking.",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  {
+    "slug": "logistics-won-the-second-world-war",
+    "title": "Logistics Won the Second World War",
+    "description": "The US Navy ran ice cream barges while Japan starved on Guadalcanal. Four campaigns showing that supply lines, not battles, decide who wins a long war.",
+    "updated": "2026-10-08",
+    "thumbnail": {
+      "url": "https://media.wareongo.com/webp/images/65bb3533a01d8939e5c5ce3531b2a86a5852d4f061a9093e5f58255f20ec3d10/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Bangalore: Empty warehouse interior with concrete floor, steel columns, corrugated roof, wall-mounted ventilation openings, and a few tables and equipment.",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  {
+    "slug": "warehouse-inspection-checklist",
+    "title": "Warehouse Inspection Checklist: What to Check on Site Before You Lease",
+    "description": "A site-visit checklist for leasing a warehouse in India: approach road, docks, clear height, floor, roof, drainage, power, fire systems and labour catchment.",
+    "updated": "2026-10-08",
+    "thumbnail": {
+      "url": "https://media.wareongo.com/webp/6809a40cf057d06e749accc6a1449903.webp",
+      "alt": "PEB warehouse in Kochi: Empty warehouse interior with polished concrete floor, steel columns, roof trusses, wall windows, and fire piping.",
+      "width": 1280,
+      "height": 725
+    }
+  },
+  {
     "slug": "grade-a-warehouse-india",
     "title": "What Is a Grade A Warehouse in India? Grade A vs B vs C Explained",
     "description": "What qualifies as a Grade A warehouse in India: clear height, FM2 flooring, docks, fire systems. Grade A vs Grade B vs Grade C compared, with typical rent impact.",
     "updated": "2026-06-05",
     "thumbnail": {
-      "url": "https://media.wareongo.com/webp/images/141744fd9e45723033f531d8ddf33cdd95a951b4a9bd69cb40b7a4a508967ef0/sharp-w1280-q75-v1.webp",
-      "alt": "PEB warehouse in Sonipat: Concrete loading yard beside an industrial building with roller shutters, blue columns, ladders, pipes and raised dock platforms.",
+      "url": "https://media.wareongo.com/webp/images/823c5558ae5e6c5635420e1ca86900b49940e7e88aa1133df0a8a56f8a0817e1/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Guwahati: Empty warehouse interior with concrete floor, blue steel columns and roof trusses, corrugated walls, and shuttered openings.",
       "width": 1280,
       "height": 960
     }
@@ -57,8 +129,8 @@ export const blogSummaries: Pick<Blog, 'slug' | 'title' | 'description' | 'updat
     "description": "The documents to check before leasing a warehouse in India: title, land use, fire NOC, GST, FSSAI and other licences, lease registration, and state rules.",
     "updated": "2026-10-08",
     "thumbnail": {
-      "url": "https://media.wareongo.com/webp/images/4407adbc50808645ba134653324a722f6b758132ab5fd3393c9242ddd246c763/sharp-w1280-q75-v1.webp",
-      "alt": "PEB warehouse in Patna: Empty warehouse interior with concrete floor, corrugated metal walls and roof, steel columns, skylights, and fire equipment.",
+      "url": "https://media.wareongo.com/webp/images/8adc5ddd2fc7958a9a3e1250e73c4a89801b62bf6081342e5c694807d23df76c/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Bangalore: Empty warehouse interior with concrete floor, steel columns, corrugated metal roof, wall panels, and small rectangular windows.",
       "width": 1280,
       "height": 720
     }
@@ -69,10 +141,10 @@ export const blogSummaries: Pick<Blog, 'slug' | 'title' | 'description' | 'updat
     "description": "Warehouse rent in India by city for 2026, from Rs 19 in Kolkata to Rs 28.5 in Pune, plus what drives the rate, standard lease terms, GST and TDS on rent.",
     "updated": "2026-10-08",
     "thumbnail": {
-      "url": "https://media.wareongo.com/webp/images/7e53d971d3deb16fb3d780ba5f52c2ea33cb4a5524ea12d36580a3a49805f321/sharp-w1280-q75-v1.webp",
-      "alt": "PEB warehouse in Rajpura: Empty warehouse interior with concrete floor, steel columns, roof trusses, overhead lights, mezzanine office area and staircase.",
+      "url": "https://media.wareongo.com/webp/images/a1870a8a94309e5c3b8703e29b608a2f2697b38358430ff1696e1d1225adf1c9/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Nashik: View beneath a steel-framed warehouse structure with roof sheets, columns, dirt floor, puddles, and construction equipment.",
       "width": 1280,
-      "height": 960
+      "height": 720
     }
   },
   {
@@ -81,10 +153,10 @@ export const blogSummaries: Pick<Blog, 'slug' | 'title' | 'description' | 'updat
     "description": "Carpet, built-up and super built-up area in warehouse leases: what each includes, the loading factor, why RERA's carpet-area rule doesn't apply, and how to compare quotes on effective rate per usable sqft.",
     "updated": "2026-10-08",
     "thumbnail": {
-      "url": "https://media.wareongo.com/webp/images/c518a8fe10bf96c64d7e9ade976aa344fcdfa50ad88e0ee3f15f4da14d1b467a/sharp-w1280-q75-v1.webp",
-      "alt": "RCC warehouse in Bangalore: Large empty interior hall with concrete floor, rows of painted support columns, low ceiling beams, windows, and one person walking.",
+      "url": "https://media.wareongo.com/webp/images/141744fd9e45723033f531d8ddf33cdd95a951b4a9bd69cb40b7a4a508967ef0/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Sonipat: Concrete loading yard beside an industrial building with roller shutters, blue columns, ladders, pipes and raised dock platforms.",
       "width": 1280,
-      "height": 720
+      "height": 960
     }
   },
   {
@@ -105,10 +177,10 @@ export const blogSummaries: Pick<Blog, 'slug' | 'title' | 'description' | 'updat
     "description": "Vizhinjam started EXIM cargo on 18 August 2026. No CFS means FCL-only and a 48-hour clock. Who should take warehouse space near the port, and who should wait.",
     "updated": "2026-10-08",
     "thumbnail": {
-      "url": "https://media.wareongo.com/webp/6809a40cf057d06e749accc6a1449903.webp",
-      "alt": "PEB warehouse in Kochi: Empty warehouse interior with polished concrete floor, steel columns, roof trusses, wall windows, and fire piping.",
+      "url": "https://media.wareongo.com/webp/images/7e53d971d3deb16fb3d780ba5f52c2ea33cb4a5524ea12d36580a3a49805f321/sharp-w1280-q75-v1.webp",
+      "alt": "PEB warehouse in Rajpura: Empty warehouse interior with concrete floor, steel columns, roof trusses, overhead lights, mezzanine office area and staircase.",
       "width": 1280,
-      "height": 725
+      "height": 960
     }
   }
 ]);

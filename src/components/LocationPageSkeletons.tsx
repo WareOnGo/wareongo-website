@@ -35,39 +35,33 @@ export function LocationListingsSkeleton({ pathname }: { pathname: string }) {
   const parent = cityName(slug);
   const place = isMicro && canonical !== parent ? `${canonical}, ${parent}` : canonical;
   const chips = warehouseType || isMicro ? [] : (['PEB', 'RCC'] as const).filter(t => types[t].some(p => p.slug === slug));
-  const hasStats = (summary?.count ?? 5) >= 5;
-  const hasMix = !warehouseType && (isMicro || chips.length === 2);
-  const mobileLines = hasStats ? hasMix ? 5 : 4 : 3;
-  const desktopLines = 2;
-  const hasOverview = !warehouseType && (isMicro
+  const content = warehouseType ? undefined : isMicro
     ? getMicromarketSkeletonContent(slug, variant)
-    : getLocationSkeletonContent(kind === 'state' ? 'STATE' : 'CITY', slug));
+    : getLocationSkeletonContent(kind === 'state' ? 'STATE' : 'CITY', slug);
+  const headingPrefix = warehouseType ? `${warehouseType} Warehouses` : 'Warehouses';
+  const generatedHeading = `${headingPrefix} for Rent in ${place}`;
+  const heading = content?.h1?.trim() || generatedHeading;
 
   return <main className="flex-grow" data-testid="location-listings-skeleton">
     <div className="section-container page-content">
-      <BreadcrumbTrail className="mb-4 sm:mb-6" pendingAncestorAt={kind === 'city' ? 2 : undefined} items={[
+      <BreadcrumbTrail className="mb-3 md:mb-6" pendingAncestorAt={kind === 'city' ? 2 : undefined} items={[
         ...trailStart,
         ...(isMicro && canonical !== parent ? [{ label: parent }] : []),
         { label: canonical },
         ...(warehouseType ? [{ label: `${warehouseType} warehouses` }] : []),
       ]} />
-      <header className="mb-8 sm:mb-10 max-w-5xl">
-        <h1 className="ui-page-title text-wareongo-blue mb-3">
-          {warehouseType ? `${warehouseType} Warehouses` : 'Warehouses'} for Rent{' '}
-          <span className="block">in {place}</span>
+      <header className="mb-5 md:mb-10 max-w-5xl">
+        <h1 className="ui-page-title max-md:text-[clamp(24px,7vw,28px)] text-wareongo-blue">
+          {heading === generatedHeading ? <>
+            {headingPrefix} for Rent{' '}
+            <span className="md:block">in {place}</span>
+          </> : heading}
         </h1>
-        {/* The inventory-dependent lead is unknown until the loader completes.
-            Reserve text lines at the actual paragraph's responsive line height. */}
-        <div className="max-w-3xl">
-          {Array.from({ length: mobileLines }, (_, i) => <div key={i}
-            className={`h-[21px] flex items-center ${i >= desktopLines ? 'sm:hidden' : ''}`}>
-            <Skeleton className={`h-4 ${i === mobileLines - 1 ? 'w-2/3' : 'w-full'}`} />
-          </div>)}
-        </div>
-        {hasOverview && <span className="mt-4 inline-block text-sm text-wareongo-blue">Read the {canonical} overview →</span>}
-        {(chips.length > 0 || (isMicro && canonical !== parent)) && <div className="mt-5 flex flex-wrap gap-2">
+        {(chips.length > 0 || (isMicro && canonical !== parent)) && <div className={isMicro
+          ? 'mt-3 md:mt-5 flex flex-wrap gap-2'
+          : '-mx-1.5 mt-3 flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain scroll-px-1.5 px-1.5 py-1.5 [scrollbar-width:thin] md:mt-5'}>
           {isMicro ? <span className="inline-flex px-3 py-1.5 rounded-full border border-ui-outline text-sm">All warehouses in {parent}</span>
-            : chips.map(t => <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-ui-outline text-sm text-wareongo-blue">
+            : chips.map(t => <span key={t} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-full border border-ui-outline text-sm text-wareongo-blue">
               {t} warehouses <Skeleton className="h-3 w-6" />
             </span>)}
         </div>}

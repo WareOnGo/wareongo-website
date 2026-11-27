@@ -44,6 +44,9 @@ test('micromarket grid counts and size summary stay inside its city; overview me
   assert.ok(grid.overviewFaqs.length > 0);
   assert.deepEqual(grid.overviewFaqs, overview.content.faqs);
   assert.deepEqual(grid.overview.content, overview.content);
+  assert.deepEqual(grid.cmsMetadata, {
+    seoTitle: overview.content.seoTitle, h1: overview.content.h1, metaDescription: overview.content.metaDescription,
+  });
   assert.deepEqual(grid.overview.stats, overview.stats);
   assert.deepEqual(grid.overview.peers, overview.peers);
   assert.deepEqual(grid.overview.editorial, overview.editorial);
@@ -67,11 +70,34 @@ test('city and state grids include their complete published editorial data; type
     const overview = await loader[scope + 'OverviewLoader']({ params });
     const grid = await loader[scope + 'ListingsLoader']({ params });
     assert.deepEqual(grid.overview.content, overview.content, scope);
+    assert.deepEqual(grid.cmsMetadata, {
+      seoTitle: overview.content.seoTitle, h1: overview.content.h1, metaDescription: overview.content.metaDescription,
+    }, scope);
     assert.deepEqual(grid.overview.stats, overview.stats, scope);
     assert.deepEqual(grid.overview.stateOverview, overview.stateOverview, scope);
     assert.equal(grid.overview.warehouses, undefined);
     const typed = await loader[scope + 'TypeListingsLoader']({ params: { ...params, type: 'peb' } });
     assert.equal(typed.overview, undefined, 'general market copy belongs to the base location page');
+    assert.equal(typed.cmsMetadata, undefined, 'type pages keep their construction-specific metadata');
+  }
+});
+
+test('published city and state metadata survives the editorial inventory threshold', async t => {
+  const inventory = [row(1, 'Bengaluru', 'PEB')];
+  const stats = { listings: 1, listingIds: [1], hasPage: false, peers: [], measured: 1,
+    construction: [], flooring: [], rent: null, size: null, clearHeight: null, docksMedian: null,
+    fireNoc: 0, commercialClu: 0 };
+  mockInventory(t, inventory, inventory, [], {
+    states: [{ ...stats, kind: 'STATE', slug: 'karnataka', name: 'Karnataka', parentState: null, stateSlug: null }],
+    cities: [{ ...stats, kind: 'CITY', slug: 'bengaluru', name: 'Bengaluru', parentState: 'Karnataka', stateSlug: 'karnataka' }],
+  });
+  const loader = await freshLoader();
+  for (const scope of ['city', 'state']) {
+    const grid = await loader[scope + 'ListingsLoader']({ params: { state: 'karnataka', city: 'bengaluru' } });
+    assert.equal(grid.overviewPath, undefined);
+    assert.equal(grid.overview, undefined);
+    assert.deepEqual(Object.keys(grid.cmsMetadata).sort(), ['h1', 'metaDescription', 'seoTitle']);
+    for (const value of Object.values(grid.cmsMetadata)) assert.ok(typeof value === 'string' && value.trim());
   }
 });
 
@@ -82,6 +108,7 @@ test('type links and static routes include hybrid stock and normalized location 
   const grid = await loader.cityListingsLoader({ params: { city: 'new-town' } });
   assert.deepEqual(grid.typeCounts, { PEB: 1, RCC: 1 });
   assert.equal(grid.overview, undefined, 'a place with no published overview keeps its listing grid');
+  assert.equal(grid.cmsMetadata, undefined, 'unpublished locations use generated metadata');
   assert.deepEqual(await loader.cityTypeStaticPaths(), ['/listings/city/new-town/peb', '/listings/city/new-town/rcc']);
   const typed = await loader.cityTypeListingsLoader({ params: { city: 'new-town', type: 'peb' } });
   assert.equal(typed.pagination.totalItems, 1);

@@ -10,9 +10,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "ahmedabad",
     "slug": "aslali",
-    "seoTitle": "Aslali Warehousing, Ahmedabad: Rents and Specification",
-    "metaDescription": "Warehousing in Aslali on NH-48 south of Ahmedabad, where the bypass meets the highway. See live rents and specs from verified listings.",
-    "h1": "Aslali Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Aslali, Ahmedabad | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Aslali, Ahmedabad. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Aslali, Ahmedabad",
     "heroProse": "Aslali is the first industrial stop south of Ahmedabad on NH-48, the highway to Vadodara and Mumbai, and it sits at the point where the city bypass meets it. That junction is why the belt exists. Occupiers here are staging goods for the Gujarat corridor rather than serving Ahmedabad retail, and rates are among the lowest of the cities we cover.",
     "heroImage": {
       "alt": "Warehouse exterior in Aslali, Ahmedabad",
@@ -62,9 +62,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "ahmedabad",
     "slug": "kheda",
-    "seoTitle": "Kheda Warehousing, Ahmedabad: Rents and Specification",
-    "metaDescription": "Warehousing in Kheda on the Kheda Dholka highway near Ahmedabad, built for regional distribution. See live rents and specs from verified listings.",
-    "h1": "Kheda Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Kheda, Ahmedabad | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Kheda, Ahmedabad. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Kheda, Ahmedabad",
     "heroProse": "Kheda sits south east of Ahmedabad where the Dholka highway meets the road towards Nadiad, far enough out that land is cheap and close enough that a truck reaches the city inside an hour. It is a large-format belt: the buildings here are new, pre-engineered and big, and they were put up for regional distribution rather than for local trade.",
     "heroImage": {
       "alt": "Warehouse exterior in Kheda, Ahmedabad",
@@ -114,9 +114,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "ahmedabad",
     "slug": "pirana",
-    "seoTitle": "Pirana Warehousing, Ahmedabad: Rents and Specification",
-    "metaDescription": "Warehousing in Pirana, south Ahmedabad: low rents on recent pre-engineered stock. See live rents and specifications from verified listings.",
-    "h1": "Pirana Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Pirana, Ahmedabad | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Pirana, Ahmedabad. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Pirana, Ahmedabad",
     "heroProse": "Pirana sits on the southern edge of Ahmedabad between the city and the Aslali junction, on land that was industrial long before the ring road reached it. It is some of the most affordable storage we list anywhere in India, and the buildings are better than that suggests: mostly recent, pre-engineered, and often with finished floors already down.",
     "heroImage": {
       "alt": "Warehouse exterior in Pirana, Ahmedabad",
@@ -166,9 +166,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "attibele",
-    "seoTitle": "Attibele Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Attibele on NH-44 at the Karnataka and Tamil Nadu border, near Hosur. See live rents and specs from verified listings.",
-    "h1": "Attibele Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Attibele, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Attibele, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Attibele, Bengaluru",
     "heroProse": "Attibele sits on NH-44 at the point where Karnataka ends and Tamil Nadu begins, just short of Hosur. That border position is the whole proposition: goods staged here can be moved into either state without a second leg, which is why it draws distributors serving both Bangalore and the Hosur industrial belt. It is the cheaper end of the Hosur Road corridor and the last stop before Tamil Nadu.",
     "heroImage": {
       "alt": "Warehouse exterior in Attibele, Bengaluru",
@@ -218,9 +218,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "bannerghatta",
-    "seoTitle": "Bannerghatta Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing on Bannerghatta Road, south Bangalore, close to the city. See live rents, unit sizes and specifications from verified listings.",
-    "h1": "Bannerghatta Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Bannerghatta, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Bannerghatta, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Bannerghatta, Bengaluru",
     "heroProse": "Bannerghatta Road runs south from the city towards Jigani and Anekal, and warehousing on it starts where the residential belt stops. This is city-edge space rather than a distribution corridor: the buildings are smaller than the outer belts offer, the occupiers are serving south Bangalore rather than the state, and the value on offer is drive time into the city rather than throughput.",
     "heroImage": {
       "alt": "Warehouse exterior in Bannerghatta, Bengaluru",
@@ -270,9 +270,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "begur",
-    "seoTitle": "Begur, Bommanahalli, HSR, Kudlu Gate Warehousing, Bangalore",
-    "metaDescription": "Warehousing in Begur, Bommanahalli, HSR and Kudlu Gate, south Bangalore off Hosur Road. See live rents, sizes and specs from verified listings.",
-    "h1": "Begur, Bommanahalli, HSR and Kudlu Gate Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Begur, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Begur, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Begur, Bengaluru",
     "heroProse": "This page covers four neighbouring pockets of south Bangalore on the city side of Hosur Road: Begur, Bommanahalli, HSR Layout and Kudlu Gate. It is in-city space rather than a warehousing belt. Most of it is RCC ground-floor and multi-floor space inside residential and commercial neighbourhoods, and it suits last-mile delivery, quick commerce and trade storage that has to sit within reach of Koramangala, Electronic City and the Outer Ring Road.",
     "heroImage": {
       "alt": "Warehouse exterior in Begur, Bengaluru",
@@ -322,9 +322,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "bidadi",
-    "seoTitle": "Bidadi Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Bidadi on Mysore Road (NH-275), the KIADB and automotive town past Kumbalgodu. See live rents and specifications from verified listings.",
-    "h1": "Bidadi Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Bidadi, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Bidadi, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Bidadi, Bengaluru",
     "heroProse": "Bidadi is the industrial town on NH-275 between Bangalore and Ramanagara, built around the KIADB estate and the automotive plants that anchor it. It is the far end of the western arc, past Kumbalgodu, and the trade here is manufacturing supply rather than city distribution. Space is scarce and rarely cheap, because most of the land is held by occupiers who use it rather than by landlords who let it.",
     "heroImage": {
       "alt": "Warehouse exterior in Bidadi, Bengaluru",
@@ -374,9 +374,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "bidrahalli",
-    "seoTitle": "Bidrahalli, Budigere, Cheemasandra, Rampura Warehousing",
-    "metaDescription": "Warehousing in Bidrahalli, Budigere, Cheemasandra and Rampura, north-east Bangalore off Old Madras Road. See live rents and specs from verified listings.",
-    "h1": "Bidrahalli, Budigere, Cheemasandra and Rampura Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Bidrahalli, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Bidrahalli, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Bidrahalli, Bengaluru",
     "heroProse": "This page covers the villages of Bidarahalli hobli in Bangalore East taluk, on the north-east edge of the city: Bidrahalli, Budigere, Cheemasandra and Rampura. It is a belt of converted farmland and village roads rather than a planned estate, and its advantage is position. Old Madras Road and the Hoskote side lie to the south, the roads to the airport lie to the north, and the belt sits between the two.",
     "heroImage": {
       "alt": "Warehouse exterior in Bidrahalli, Bengaluru",
@@ -426,9 +426,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "bommasandra",
-    "seoTitle": "Bommasandra Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Bommasandra KIADB Industrial Area on Hosur Road, Bangalore. See live rents, sizes and specifications from verified listings.",
-    "h1": "Bommasandra Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Bommasandra, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Bommasandra, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Bommasandra, Bengaluru",
     "heroProse": "Bommasandra is the KIADB estate on Hosur Road where south Bangalore's pharmaceutical and electronics manufacturing concentrates, and it connects to Jigani by the link road that carries both names. The estate is fully built out, which is why so much of what becomes available here is either a small unit inside an existing compound or a build-to-suit parcel rather than a ready large box.",
     "heroImage": {
       "alt": "Warehouse exterior in Bommasandra, Bengaluru",
@@ -478,9 +478,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "budihal",
-    "seoTitle": "Budihal Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Budihal on Tumkur Road near the Nelamangala toll, northwest Bangalore. See live rents, sizes and specs from verified listings.",
-    "h1": "Budihal Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Budihal, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Budihal, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Budihal, Bengaluru",
     "heroProse": "Budihal is a village in Nelamangala taluk on Tumkur Road, near the Nelamangala toll plaza, at the city end of the stretch that runs out towards T Begur and Dobbaspet. It is among the closest points on Tumkur Road where large modern distribution buildings sit on open land, which is what occupiers come here for.",
     "heroImage": {
       "alt": "Warehouse exterior in Budihal, Bengaluru",
@@ -530,9 +530,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "chokkahalli",
-    "seoTitle": "Chokkahalli Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Chokkahalli, home of the KIADB Hoskote Industrial Area on the Chintamani road. See live rents and specs from verified listings.",
-    "h1": "Chokkahalli Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Chokkahalli, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Chokkahalli, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Chokkahalli, Bengaluru",
     "heroProse": "Chokkahalli is the village outside Hoskote where the KIADB laid out the Hoskote Industrial Area, on the road that leaves the town for Chintamani. The estate holds food, pharma and wind-energy units alongside warehousing, and it sits a short run from Old Madras Road and the Satellite Town Ring Road junction that has made Hoskote one of Bangalore's main warehousing nodes.",
     "heroImage": {
       "alt": "Warehouse exterior in Chokkahalli, Bengaluru",
@@ -582,9 +582,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "dasanapura",
-    "seoTitle": "Dasanapura and Doddaballapura Warehousing, Bangalore",
-    "metaDescription": "Warehousing in Dasanapura and the KIADB Doddaballapura estates, north Bangalore. See live rents, sizes and specs from verified listings.",
-    "h1": "Dasanapura and Doddaballapura Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Dasanapura, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Dasanapura, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Dasanapura, Bengaluru",
     "heroProse": "This page covers Dasanapura and Doddaballapura in Bangalore's north. Dasanapura is a hobli of Bangalore North taluk along Tumkur Road, taking in Madavara, where the Bangalore International Exhibition Centre stands, and the Machohalli industrial area. Doddaballapura, further north, is the headquarters of Bengaluru North district, a silk-weaving town where the KIADB has built one of the region's larger industrial estates, with an apparel park and several later phases.",
     "heroImage": {
       "alt": "Warehouse exterior in Dasanapura, Bengaluru",
@@ -634,9 +634,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "devanahalli",
-    "seoTitle": "Devanahalli Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Devanahalli near Bangalore airport, in the KIADB aerospace and hardware parks. See live rents, sizes and specs from verified listings.",
-    "h1": "Devanahalli Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Devanahalli, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Devanahalli, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Devanahalli, Bengaluru",
     "heroProse": "Devanahalli is the airport belt. Kempegowda International Airport sits inside it, NH-44 runs through it towards Hyderabad, and the KIADB has laid out aerospace, hardware and defence parks on the land around both. That mix makes it one of Bangalore's most expensive warehousing markets and its most specialised one. Occupiers here are paying for air cargo access and for industrial parks, not for cheap storage.",
     "heroImage": {
       "alt": "Warehouse exterior in Devanahalli, Bengaluru",
@@ -691,9 +691,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "dobbaspet",
-    "seoTitle": "Dobbaspet Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Dobbaspet KIADB on NH-48 past Nelamangala, near the planned logistics park. See live rents and specs from verified listings.",
-    "h1": "Dobbaspet Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Dobbaspet, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Dobbaspet, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Dobbaspet, Bengaluru",
     "heroProse": "Dobbaspet is the far end of the NH-48 corridor, past Nelamangala on the road to Tumakuru and Mumbai. It is a large block of allotted KIADB industrial land on Bangalore's northwest side, laid out in numbered phases, and it is where the big-box stock sits. A multi modal logistics park is planned on this stretch, which is a big part of why occupiers take long leases here rather than closer in.",
     "heroImage": {
       "alt": "Warehouse exterior in Dobbaspet, Bengaluru",
@@ -743,9 +743,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "ekarajapura",
-    "seoTitle": "Ekarajapura and Sidlaghatta Road Warehousing, Bangalore",
-    "metaDescription": "Warehousing in Ekarajapura and on Sidlaghatta Road, north of Hoskote in east Bangalore: large modern boxes. See live rents and specs from verified listings.",
-    "h1": "Ekarajapura and Sidlaghatta Road Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Ekarajapura, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Ekarajapura, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Ekarajapura, Bengaluru",
     "heroProse": "This page covers Ekarajapura and the Sidlaghatta Road, north of Hoskote, where the state highway to Sidlaghatta runs out from Old Madras Road. Hoskote has grown into one of Bangalore's main warehousing nodes where Old Madras Road meets the Satellite Town Ring Road, and the roads running north out of the town, to Sidlaghatta and to Chintamani, are where much of its newer large-format stock sits.",
     "heroImage": {
       "alt": "Warehouse exterior in Ekarajapura, Bengaluru",
@@ -795,9 +795,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "harohalli",
-    "seoTitle": "Harohalli and Kanakapura Road Warehousing, Bangalore",
-    "metaDescription": "Warehousing at Harohalli KIADB Industrial Area on Kanakapura Road, Bangalore: recent large boxes. See live rents and specs from verified listings.",
-    "h1": "Harohalli and Kanakapura Road Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Harohalli, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Harohalli, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Harohalli, Bengaluru",
     "heroProse": "Harohalli is the KIADB industrial area on Kanakapura Road, south west of the city, and it is one of the newest of Bangalore's peripheral industrial belts. It has been laid out in phases and is still filling in, which is why so much of what is available here is either a recent large box or land waiting for a build-to-suit occupier. Rates reflect the distance rather than the specification.",
     "heroImage": {
       "alt": "Warehouse exterior in Harohalli, Bengaluru",
@@ -847,9 +847,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "hoskote",
-    "seoTitle": "Hoskote Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Hoskote on NH-75 (Old Madras Road), Bangalore's main eastern belt of large boxes. See live rents, sizes and specs from verified listings.",
-    "h1": "Hoskote Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Hoskote, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Hoskote, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Hoskote, Bengaluru",
     "heroProse": "Hoskote sits on NH-75 where the Old Madras Road leaves Bangalore for Kolar and Chennai, and where the road to Malur branches off it. It is the city's principal eastern warehousing belt, built out in large pre-engineered boxes on land that was agricultural a decade ago. Occupiers here run regional distribution into Andhra Pradesh and Tamil Nadu, and increasingly automotive supply into the plants further east at Narsapura and Malur.",
     "heroImage": {
       "alt": "Warehouse exterior in Hoskote, Bengaluru",
@@ -904,9 +904,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "hosur-road",
-    "seoTitle": "Hosur Road Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing on Hosur Road (NH-44), Bangalore, from Electronic City to Attibele. See live rents, sizes and specs from verified listings.",
-    "h1": "Hosur Road Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Hosur Road, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Hosur Road, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Hosur Road, Bengaluru",
     "heroProse": "Hosur Road is NH-44 running south out of Bangalore towards Hosur, Salem and Chennai, and it is the one corridor that carries the city's manufacturing belt from end to end. The run starts at Electronic City, passes the KIADB estates at Bommasandra and Jigani, and finishes at Attibele on the Tamil Nadu border. Space along it serves electronics, pharma and auto supply chains far more than it serves retail distribution.",
     "heroImage": {
       "alt": "Warehouse exterior in Hosur Road, Bengaluru",
@@ -956,9 +956,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "jakkur",
-    "seoTitle": "Jakkur and Yelahanka Warehousing, Bangalore",
-    "metaDescription": "Warehousing in Jakkur and Yelahanka, north Bangalore, on Bellary Road towards the airport. See live rents, sizes and specs from verified listings.",
-    "h1": "Jakkur and Yelahanka Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Jakkur, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Jakkur, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Jakkur, Bengaluru",
     "heroProse": "This page covers Jakkur and Yelahanka on Bangalore's north side, along Bellary Road between Hebbal and the airport. Jakkur is a residential suburb around its lake and the city's general-aviation aerodrome. Yelahanka, beyond it, is an old town with a planned new town, the Air Force Station that hosts Aero India and the Rail Wheel Factory. Space here serves the north of the city and the run to the airport, with the Thanisandra and Hennur roads linking it east towards Bagalur.",
     "heroImage": {
       "alt": "Warehouse exterior in Jakkur, Bengaluru",
@@ -1008,9 +1008,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "jigani",
-    "seoTitle": "Jigani Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Jigani KIADB Industrial Area, south Bangalore, near Hosur Road. See live rents, sizes and specs from verified listings.",
-    "h1": "Jigani Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Jigani, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Jigani, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Jigani, Bengaluru",
     "heroProse": "Jigani is a KIADB industrial estate on the south side of Bangalore, connected to Hosur Road by the Bommasandra link road and to Anekal on the other side. It grew up around pharmaceutical, engineering and electronics manufacturing rather than around distribution, and the warehousing here is mostly ancillary to that: raw material stores, finished goods holding and third-party space taken by the firms already operating in the estate.",
     "heroImage": {
       "alt": "Warehouse exterior in Jigani, Bengaluru",
@@ -1060,9 +1060,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "kumbalgodu",
-    "seoTitle": "Kumbalgodu Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Kumbalgodu on Mysore Road (NH-275), past the NICE Road junction. See live rents, sizes and specs from verified listings.",
-    "h1": "Kumbalgodu Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Kumbalgodu, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Kumbalgodu, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Kumbalgodu, Bengaluru",
     "heroProse": "Kumbalgodu is the first industrial pocket on Mysore Road once you clear the NICE Road junction, and it is the western arc's answer to the Tumkur Road belt. The KIADB laid out an industrial area here and the rest grew around it. Units are small, the buildings are plain, and the trade is city distribution towards Kengeri and Rajarajeshwari Nagar rather than long-haul movement towards Mysuru.",
     "heroImage": {
       "alt": "Warehouse exterior in Kumbalgodu, Bengaluru",
@@ -1112,9 +1112,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "makali",
-    "seoTitle": "Makali Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Makali on Tumkur Road (NH-48), between Peenya and Nelamangala. See live rents, sizes and specs from verified listings.",
-    "h1": "Makali Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Makali, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Makali, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Makali, Bengaluru",
     "heroProse": "Makali is the inner end of the Tumkur Road corridor, the stretch of NH-48 between Peenya and Nelamangala. It is where the northwest belt stops being peripheral and starts being city. Units are smaller than they are further out, the buildings are older and more of them are RCC, and the trade is city distribution rather than regional hubbing. For an occupier who needs Peenya access without Peenya rent, this is the compromise.",
     "heroImage": {
       "alt": "Warehouse exterior in Makali, Bengaluru",
@@ -1164,9 +1164,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "marathalli",
-    "seoTitle": "Marathalli, Sarjapura and Varthur Warehousing, Bangalore",
-    "metaDescription": "Warehousing in Marathalli, Sarjapura and Varthur, east Bangalore, off the Outer Ring Road and Sarjapur Road. See live rents and specs from verified listings.",
-    "h1": "Marathalli, Sarjapura and Varthur Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Marathalli, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Marathalli, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Marathalli, Bengaluru",
     "heroProse": "This page covers the east Bangalore stretch from Marathalli on the Outer Ring Road, out along Varthur Road to Varthur and down the state highway to Sarjapura. It is a built-up residential and IT district, with the Whitefield tech parks to the north and the Sarjapur Road IT corridor to the south. Warehousing here means small in-city space for last-mile delivery, service stock and trade storage rather than distribution boxes.",
     "heroImage": {
       "alt": "Warehouse exterior in Marathalli, Bengaluru",
@@ -1215,10 +1215,62 @@ export const micromarkets: MicromarketContent[] = [
   },
   {
     "citySlug": "bengaluru",
+    "slug": "narsapura",
+    "seoTitle": "Warehouses & Godowns for Rent in Narsapura, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Narsapura, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Narsapura, Bengaluru",
+    "heroProse": "Narsapura is the KIADB industrial area on NH-75 beyond Hoskote, in Kolar district but firmly inside Bangalore's eastern manufacturing orbit. Automotive and heavy engineering plants anchor it, and the warehousing that has followed is built to serve them: tall, large and dock-heavy. This is the furthest point east where Bangalore rates still apply, and the specification on offer is better than the distance suggests.",
+    "heroImage": {
+      "alt": "Warehouse exterior in Narsapura, Kolar",
+      "url": "https://media.wareongo.com/webp/bb1fc4fdcea28e061f1a0685405aec7d.webp",
+      "width": 496,
+      "height": 229
+    },
+    "marketHeading": "Warehouse Space in Narsapura: Where the Stock Sits",
+    "marketProse": "The stock sits inside three named estates rather than along a road. **Narsapura Industrial Area**, the main KIADB block, is the core. **Jakkasandra Industrial Area** next to it, where the largest boxes sit, prices slightly higher. **Mindahalli Industrial Area**, its second phase, is the value end. **Jodikrishnapura**, off the Narsapura industrial road, holds the top of the local range. The Malur and Hoskote stretch back towards the city is covered on the Hoskote page.",
+    "marketImage": {
+      "alt": "Map of Narsapura, Kolar, showing where WareOnGo's warehouse listings sit around Narsapura Industrial Area and Jakkasandra and Mindahalli Industrial Areas",
+      "url": "https://media.wareongo.com/locations/maps/micromarket/kolar/narsapura.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "rentsHeading": "Warehouse Rent in Narsapura",
+    "rentsProse": "Narsapura prices a little above Hoskote despite being considerably further from the city, and that premium is a specification premium rather than a location one. This is some of the tallest and largest stock we list in Bangalore, and it prices as such. Both ends of the rent range are single sites, so plan against the working band across the estates. Older independent buildings around Kolar make up the floor.",
+    "specHeading": "Typical Specification in Narsapura",
+    "specProse": "Narsapura combines generous docking, high clear heights and large units, which makes it regional hub space built for automotive supply chains. It is not a market for a small requirement. Clear height is on record for nearly every listing here, so you can shortlist on it before a visit.",
+    "inventoryHeading": "Featured Listings in Narsapura",
+    "faqs": [
+      {
+        "a": "Current asking rents in Narsapura are shown in the rent section of this page, taken from our live listings. Both ends of the range are single sites. The main KIADB block is the core of the market and Mindahalli the value end.",
+        "q": "What is the rent for a warehouse in Narsapura?"
+      },
+      {
+        "a": "Jakkasandra Industrial Area for the largest and best specified boxes. Narsapura Industrial Area for similar product a little cheaper. Mindahalli Industrial Area if rent is the constraint. Move back towards Malur and Hoskote if you need to be closer to the city.",
+        "q": "Which parts of Narsapura are best for a warehouse?"
+      },
+      {
+        "a": "Narsapura is large-format regional hub space; small units exist but are incidental. The size range and median unit for this page are shown in the specification section, updated from our live listings.",
+        "q": "What sizes are available in Narsapura?"
+      },
+      {
+        "a": "The Fire NOC and CLU counts in the inventory section of this page are the approvals owners have recorded on our listings. Land use is the other question: confirm whether the plot is converted or allotted for industrial use, which on estate land means the KIADB allotment and elsewhere the conversion order. Ask to see the Fire NOC and the land-use approval for the specific building, and get both in writing before you sign. Fire NOC is on record for close to half the listings here, well above the pattern we see nationally.",
+        "q": "Do Narsapura warehouses have Fire NOC and CLU?"
+      },
+      {
+        "a": "Automotive suppliers, manufacturers and regional distribution hubs that need large, tall, well-docked buildings east of Bangalore. Narsapura's estates carry some of the largest and best-specified pre-engineered stock we list, so it suits operations that rack high and run heavy truck volumes, more than a small requirement.",
+        "q": "Who should consider a warehouse in Narsapura?"
+      }
+    ],
+    "relatedBlogs": [
+      "carpet-area-vs-built-up-area-warehouse"
+    ]
+  },
+  {
+    "citySlug": "bengaluru",
     "slug": "nelamangala",
-    "seoTitle": "Nelamangala Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Nelamangala on NH-48 (Tumkur Road), Bangalore's northwest belt. See live rents, sizes and specs from verified listings.",
-    "h1": "Nelamangala Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Nelamangala, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Nelamangala, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Nelamangala, Bengaluru",
     "heroProse": "Nelamangala sits where NH-48 leaves Bangalore for Tumakuru and Mumbai, and where NH-75 branches west towards Hassan and Mangaluru. That junction is the whole reason the belt exists. It is the city's established northwest warehousing corridor, built out in large pre-engineered boxes on cheap peripheral land rather than in converted godowns, and it serves outbound distribution for Karnataka and the west coast rather than last-mile delivery into Bangalore.",
     "heroImage": {
       "alt": "Warehouse exterior in Nelamangala, Bengaluru",
@@ -1268,9 +1320,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "peenya",
-    "seoTitle": "Peenya Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Peenya Industrial Area on Tumkur Road, northwest Bangalore, and the belt beyond it. See live rents, sizes and specs from verified listings.",
-    "h1": "Peenya Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Peenya, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Peenya, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Peenya, Bengaluru",
     "heroProse": "Peenya is Bangalore's original industrial estate, on Tumkur Road in the city's northwest, and one of the largest industrial areas in the country. It is home to engineering, machine tool, electrical, packaging and garment units, and is served by Tumkur Road and the Green Line metro. Warehousing here is less about big boxes than about sitting next to that supplier base, with the larger modern stock further out along the same road.",
     "heroImage": {
       "alt": "Warehouse exterior in Peenya, Bengaluru",
@@ -1320,9 +1372,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "soukya-road",
-    "seoTitle": "Soukya Road Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing on Soukya Road between Whitefield and Hoskote, east Bangalore: modern pre-engineered stock. See live rents and specs from verified listings.",
-    "h1": "Soukya Road Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Soukya Road, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Soukya Road, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Soukya Road, Bengaluru",
     "heroProse": "Soukya Road is the link between Whitefield and Hoskote, and it has become the compromise address for occupiers who need to serve east Bangalore without paying Whitefield rates or accepting Hoskote's distance. The stock on it is predominantly modern pre-engineered space built in the last decade, and Fire NOC is on record here more often than on most Bangalore pages.",
     "heroImage": {
       "alt": "Warehouse exterior in Soukya Road, Bengaluru",
@@ -1377,9 +1429,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "t-begur",
-    "seoTitle": "T Begur Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in T Begur on Tumkur Road past Nelamangala, towards Dobbaspet: large pre-engineered sheds. See live rents and specs from verified listings.",
-    "h1": "T Begur Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in T Begur, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in T Begur, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in T Begur, Bengaluru",
     "heroProse": "T Begur is a village on Tumkur Road beyond Nelamangala, in the stretch where Bangalore's northwest warehousing belt runs on towards Dobbaspet. Nelamangala sits where Tumkur Road meets the road to Mangalore, and the highway beyond it has filled with large pre-engineered distribution buildings. T Begur is where that stretch is at its most uniform: modern boxes on open land, a short run from the city's edge.",
     "heroImage": {
       "alt": "Warehouse exterior in T Begur, Bengaluru",
@@ -1429,9 +1481,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "bengaluru",
     "slug": "whitefield",
-    "seoTitle": "Whitefield Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing in Whitefield, east Bangalore, close to the tech belt. See live rents, unit sizes and specifications from verified listings.",
-    "h1": "Whitefield Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Whitefield, Bengaluru | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Whitefield, Bengaluru. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Whitefield, Bengaluru",
     "heroProse": "Whitefield is east Bangalore's technology district, and warehousing here is a fringe business rather than the main event. The usable stock sits outside the built-up tech belt, on the roads running towards Hoskote and Soukya Road, where the land is still industrial. What Whitefield offers that the outer belts cannot is proximity: it is the closest storage to a dense employment and consumption catchment, which is why last-mile and e-commerce occupiers pay for it.",
     "heroImage": {
       "alt": "Warehouse exterior in Whitefield, Bengaluru",
@@ -1484,63 +1536,11 @@ export const micromarkets: MicromarketContent[] = [
     }
   },
   {
-    "citySlug": "dadri",
-    "slug": "dadri",
-    "seoTitle": "Dadri Warehousing, Greater Noida: Rents and Specification",
-    "metaDescription": "Warehousing in Dadri, Greater Noida, at the Dedicated Freight Corridor junction. Recent stock. See live rents and specifications from verified listings.",
-    "h1": "Dadri Warehousing: Rents, Unit Sizes and Specification",
-    "heroProse": "Dadri is where the Eastern and Western Dedicated Freight Corridors meet, in Gautam Buddha Nagar east of Noida. That junction is the reason the location matters: rail-linked freight terminating here can reach both the Mumbai and the Kolkata routes without a road leg. Warehousing around it is still thin and mostly recent, built in anticipation of the corridor rather than in response to existing demand.",
-    "heroImage": {
-      "alt": "Warehouse exterior in Dadri, Dadri",
-      "url": "https://media.wareongo.com/webp/media_1762870922265.webp",
-      "width": 1003,
-      "height": 518
-    },
-    "marketHeading": "Warehouse Space in Dadri: Where the Stock Sits",
-    "marketProse": "The stock sits in villages around the town rather than in an estate. **Dhoom Kheda** and **Bairanagpur** hold recently built pre-engineered space at the top of the local market. **Dhoom Manikpur**, on the Ghaziabad side, has RCC stock. **Dadri** town itself sits in the middle. **Bisnuli**, on NH-91, is the lower end and is shed space. The spread across the market reflects how little is available rather than how uniform it is.",
-    "marketImage": {
-      "alt": "Map of Dadri, Dadri, showing where WareOnGo's warehouse listings sit around Dhoom Manikpur and Dadri",
-      "url": "https://media.wareongo.com/locations/maps/micromarket/dadri/dadri.webp",
-      "width": 1600,
-      "height": 1200
-    },
-    "rentsHeading": "Warehouse Rent in Dadri",
-    "rentsProse": "With only a handful of buildings on the market, read Dadri's rent range as a reflection of scarce supply rather than a settled rate. What you are paying for is the freight corridor junction. If rail access is not part of your requirement, similar money buys considerably more building on the Gurugram side.",
-    "specHeading": "Typical Specification in Dadri",
-    "specProse": "Clear heights here are strong, which reflects how recently this stock was built. Docking is the weak point, which is what you would expect where the buildings went up ahead of the demand. Units are mid-size, and large single boxes are scarce so far. Clear height is on record for nearly every listing here, so you can shortlist on it before a visit.",
-    "inventoryHeading": "Featured Listings in Dadri",
-    "faqs": [
-      {
-        "a": "Current asking rents in Dadri are shown in the rent section of this page, taken from our live listings. Dhoom Kheda and Bairanagpur hold the newer pre-engineered stock at the top and a shed at Bisnuli on NH-91 sits at the lower end. With this little supply, treat the range as indicative.",
-        "q": "What is the rent for a warehouse in Dadri?"
-      },
-      {
-        "a": "Dhoom Kheda and Bairanagpur for recently built pre-engineered space. Dadri town in the middle of the market. Dhoom Manikpur on the Ghaziabad side if an RCC building suits your use. All of them are within a short run of the freight corridor junction.",
-        "q": "Which parts of Dadri are best for a warehouse?"
-      },
-      {
-        "a": "Dadri is mid-size space. For a large single box in this direction, the market is not yet built out and a build-to-suit conversation is often the faster route. The size range and median unit for this page are shown in the specification section, updated from our live listings.",
-        "q": "What sizes are available in Dadri?"
-      },
-      {
-        "a": "The Fire NOC and CLU counts in the inventory section of this page are the approvals owners have recorded on our listings. Confirm the permitted use with the development authority that covers the plot. Ask to see the Fire NOC and the land-use approval for the specific building, and get both in writing before you sign. Fire NOC is on record for a majority of listings here, well above the pattern we see nationally.",
-        "q": "Do Dadri warehouses have Fire NOC and CLU?"
-      },
-      {
-        "a": "Occupiers whose freight uses the rail corridors, since Dadri sits where the Eastern and Western Dedicated Freight Corridors meet. Its buildings are recent, mostly mid-size and pre-engineered with high clear heights, so it suits rail-linked distribution and storage on the eastern side of NCR. Docking is lighter, and the supply is still small.",
-        "q": "Who should consider a warehouse in Dadri?"
-      }
-    ],
-    "relatedBlogs": [
-      "carpet-area-vs-built-up-area-warehouse"
-    ]
-  },
-  {
     "citySlug": "delhi",
     "slug": "bamnoli",
-    "seoTitle": "Bamnoli and Bharthal Warehousing, Delhi",
-    "metaDescription": "Warehousing in Bamnoli and Bharthal near Dwarka, Delhi, close to the airport. See live rents and specifications from verified listings.",
-    "h1": "Bamnoli and Bharthal Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Bamnoli, Delhi | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Bamnoli, Delhi. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Bamnoli, Delhi",
     "heroProse": "Bamnoli and Bharthal are the village pockets on the edge of Dwarka, in south west Delhi, and they hold the closest usable storage to the airport and the Gurugram border on the Delhi side. This is urban godown space rather than warehousing: buildings are small, plots are tight, and the price reflects an address inside Delhi rather than a specification. Occupiers here are serving the city, not stocking for the region.",
     "heroImage": {
       "alt": "Warehouse exterior in Bamnoli, Delhi",
@@ -1590,9 +1590,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "ernakulam",
     "slug": "vazhakkulam",
-    "seoTitle": "Vazhakkulam Warehousing, Kochi: Rents and Specification",
-    "metaDescription": "Warehousing in Vazhakkulam on the Aluva Perumbavoor road near Kochi airport. See live rents, sizes and specifications from verified listings.",
-    "h1": "Vazhakkulam Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Vazhakkulam, Ernakulam | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Vazhakkulam, Ernakulam. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Vazhakkulam, Ernakulam",
     "heroProse": "Vazhakkulam sits on the Aluva to Perumbavoor road north east of Kochi, in the belt that serves the plywood and food processing industries of central Ernakulam. It is one of the closest concentrations of usable warehouse space to the airport and to the industrial estates along that corridor. Land here is tight and held in small parcels, which is why the buildings are modest and the rates are not.",
     "heroImage": {
       "alt": "Warehouse exterior in Vazhakkulam, Ernakulam",
@@ -1642,9 +1642,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "gurugram",
     "slug": "farukh-nagar",
-    "seoTitle": "Farukh Nagar Warehousing, Gurugram: Rents and Specification",
-    "metaDescription": "Warehousing in Farukh Nagar between Gurugram and Jhajjar, where Fire NOC is often on record. See live rents, sizes and specifications from verified listings.",
-    "h1": "Farukh Nagar Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Farukh Nagar, Gurugram | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Farukh Nagar, Gurugram. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Farukh Nagar, Gurugram",
     "heroProse": "Farukh Nagar sits between Gurugram and Jhajjar, on the road network that connects the Pataudi belt to the Delhi border. It is a working warehousing town rather than a planned estate, and what distinguishes it is paperwork: Fire NOC is recorded here far more often than on most of the micromarkets we cover. For an occupier who has been burned on compliance, that is the reason to start here.",
     "heroImage": {
       "alt": "Warehouse exterior in Farukh Nagar, Gurugram",
@@ -1694,9 +1694,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "gurugram",
     "slug": "manesar",
-    "seoTitle": "Manesar Warehousing, Gurugram: Rents and Specification",
-    "metaDescription": "Warehousing in Manesar IMT on NH-48, Gurugram. Mid-size pre-engineered space. See live rents, sizes and specifications from verified listings.",
-    "h1": "Manesar Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Manesar, Gurugram | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Manesar, Gurugram. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Manesar, Gurugram",
     "heroProse": "Manesar is the industrial half of Gurugram, laid out as an IMT on NH-48 where the highway runs south west towards Jaipur. Automotive manufacturing anchors it and everything else has grown around that: component suppliers, contract logistics operators and the third-party space that serves both. It is the closest genuine industrial address to Delhi that still prices like a peripheral market.",
     "heroImage": {
       "alt": "Warehouse exterior in Manesar, Gurugram",
@@ -1746,9 +1746,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "gurugram",
     "slug": "pataudi-road",
-    "seoTitle": "Pataudi Road Warehousing, Gurugram: Rents and Specification",
-    "metaDescription": "Warehousing on Pataudi Road, Gurugram: large grade-A boxes with high dock counts. See live rents, unit sizes and specifications from verified listings.",
-    "h1": "Pataudi Road Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Pataudi Road, Gurugram | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Pataudi Road, Gurugram. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Pataudi Road, Gurugram",
     "heroProse": "Pataudi Road runs south west out of Gurugram towards Pataudi and Hailey Mandi, and it is where NCR's genuinely large warehouses are. Land is cheap enough here to build at scale and the highway network is close enough to make it work, which is why the grade-A developers came. If your requirement is a single box above one lakh square feet with docks to match, this is the first place to look in the region.",
     "heroImage": {
       "alt": "Warehouse exterior in Pataudi Road, Gurugram",
@@ -1798,9 +1798,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "gurugram",
     "slug": "sohna-road",
-    "seoTitle": "Sohna Road Warehousing, Gurugram: Rents and Specification",
-    "metaDescription": "Warehousing on Sohna Road, Gurugram, from Badshahpur to the city sectors. See live rents, unit sizes and specifications from verified listings.",
-    "h1": "Sohna Road Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Sohna Road, Gurugram | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Sohna Road, Gurugram. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Sohna Road, Gurugram",
     "heroProse": "Sohna Road runs south from Gurugram towards Sohna and Alwar, and unlike the belts west of the city it has stayed urban. Warehousing here shares the road with offices, showrooms and residential towers, which is why it is among the priciest storage in Gurugram and why so much of it is RCC rather than shed. Occupiers take it for the drive time, not for the building.",
     "heroImage": {
       "alt": "Warehouse exterior in Sohna Road, Gurugram",
@@ -1850,9 +1850,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "gurugram",
     "slug": "tauru-road",
-    "seoTitle": "Tauru Road Warehousing, Gurugram: Rents and Specification",
-    "metaDescription": "Warehousing on Tauru Road from Bilaspur Chowk, Gurugram. Large floorplates for storage-led occupiers. See live rents and specs from verified listings.",
-    "h1": "Tauru Road Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Tauru Road, Gurugram | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Tauru Road, Gurugram. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Tauru Road, Gurugram",
     "heroProse": "Tauru Road leaves NH-48 at Bilaspur Chowk and runs south into Nuh district, and the warehousing on it is some of the most affordable large-format space within reach of Gurugram. This is a corridor built for storage rather than for manufacturing: big floorplates, generous docking and very little else. Occupiers take it when the requirement is volume and the run into the city is a secondary concern.",
     "heroImage": {
       "alt": "Warehouse exterior in Tauru Road, Gurugram",
@@ -1902,9 +1902,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "hosur",
     "slug": "kelamangalam",
-    "seoTitle": "Kelamangalam and Uddanapalli Warehousing, Hosur",
-    "metaDescription": "Warehousing in Kelamangalam and Uddanapalli, south of Hosur in Tamil Nadu: large pre-engineered buildings. See live rents and specs from verified listings.",
-    "h1": "Kelamangalam and Uddanapalli Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Kelamangalam, Hosur | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Kelamangalam, Hosur. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Kelamangalam, Hosur",
     "heroProse": "Kelamangalam and Uddanapalli lie south of Hosur in Krishnagiri district, Tamil Nadu, on the roads that run out of Hosur towards Denkanikottai and Rayakottai. Both sit inside the planning area of the Hosur New Town Development Authority. The pull here is Hosur's industrial base: the SIPCOT estates nearer the town, and the Tata Electronics campus on the Rayakottai road side at Uddanapalli.",
     "heroImage": {
       "alt": "Warehouse exterior in Kelamangalam, Hosur",
@@ -1954,9 +1954,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "hyderabad",
     "slug": "devaryamjal",
-    "seoTitle": "Devaryamjal Warehousing, Hyderabad: Rents and Specification",
-    "metaDescription": "Warehousing in Devaryamjal on Hyderabad's northern belt, between Kompally and Medchal. See live rents and specifications from verified listings.",
-    "h1": "Devaryamjal Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Devaryamjal, Hyderabad | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Devaryamjal, Hyderabad. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Devaryamjal, Hyderabad",
     "heroProse": "Devaryamjal is the middle of Hyderabad's northern belt, on the road running between Kompally and Medchal just outside the Outer Ring Road. There is no industrial estate here and no planned layout. What there is instead is a run of independently developed pre-engineered warehouses put up on agricultural land over the last decade, built to one broad pattern and let to third-party logistics operators serving the city.",
     "heroImage": {
       "alt": "Warehouse exterior in Devaryamjal, Hyderabad",
@@ -2006,9 +2006,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "hyderabad",
     "slug": "kompally",
-    "seoTitle": "Kompally Warehousing, Hyderabad: Rents and Specification",
-    "metaDescription": "Warehousing in Kompally on NH-44, just north of the Hyderabad ORR. Compare live rents, unit sizes and specifications from verified listings.",
-    "h1": "Kompally Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Kompally, Hyderabad | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Kompally, Hyderabad. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Kompally, Hyderabad",
     "heroProse": "Kompally is the start of Hyderabad's northern warehousing belt, on NH-44 where the road leaves the city for Nagpur. It sits just beyond the Outer Ring Road, which is what makes it work: trucks reach it without entering the city, and city vans reach it without a long run out. The belt continues north through Devaryamjal to Medchal, and most of what is available carries more than one of those names.",
     "heroImage": {
       "alt": "Warehouse exterior in Kompally, Hyderabad",
@@ -2058,9 +2058,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "hyderabad",
     "slug": "medchal",
-    "seoTitle": "Medchal Warehousing, Hyderabad: Rents and Specification",
-    "metaDescription": "Warehousing in Medchal on NH-44, the far end of Hyderabad's northern belt. Large boxes for regional hubs. See live rents and specs from verified listings.",
-    "h1": "Medchal Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Medchal, Hyderabad | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Medchal, Hyderabad. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Medchal, Hyderabad",
     "heroProse": "Medchal is the far end of Hyderabad's northern belt, where NH-44 has left the city behind and the land is cheap enough to build big. It is the point on this corridor where warehouses stop being city godowns and start being regional hubs. The trade off is straightforward: large boxes with generous docking, in exchange for a longer run back into Hyderabad.",
     "heroImage": {
       "alt": "Warehouse exterior in Medchal, Hyderabad",
@@ -2110,9 +2110,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "hyderabad",
     "slug": "shamshabad",
-    "seoTitle": "Shamshabad Warehousing, Hyderabad: Rents and Specification",
-    "metaDescription": "Warehousing in Shamshabad, the airport belt south of Hyderabad on NH-44. See live rents, unit sizes and specifications from verified listings.",
-    "h1": "Shamshabad Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Shamshabad, Hyderabad | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Shamshabad, Hyderabad. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Shamshabad, Hyderabad",
     "heroProse": "Shamshabad is the airport belt on the south side of Hyderabad, built around Rajiv Gandhi International Airport and the NH-44 run towards Bangalore. It is the mirror image of the northern belt: a similar rate, the opposite side of the city and different traffic. Occupiers here are moving air cargo, pharmaceutical consignments and southbound freight rather than serving city retail, and the specification reflects that.",
     "heroImage": {
       "alt": "Warehouse exterior in Shamshabad, Hyderabad",
@@ -2160,63 +2160,11 @@ export const micromarkets: MicromarketContent[] = [
     ]
   },
   {
-    "citySlug": "kolar",
-    "slug": "narsapura",
-    "seoTitle": "Narsapura Warehousing, Bangalore: Rents and Specification",
-    "metaDescription": "Warehousing at Narsapura KIADB Industrial Area on NH-75 near Kolar, built for automotive supply. See live rents and specs from verified listings.",
-    "h1": "Narsapura Warehousing: Rents, Unit Sizes and Specification",
-    "heroProse": "Narsapura is the KIADB industrial area on NH-75 beyond Hoskote, in Kolar district but firmly inside Bangalore's eastern manufacturing orbit. Automotive and heavy engineering plants anchor it, and the warehousing that has followed is built to serve them: tall, large and dock-heavy. This is the furthest point east where Bangalore rates still apply, and the specification on offer is better than the distance suggests.",
-    "heroImage": {
-      "alt": "Warehouse exterior in Narsapura, Kolar",
-      "url": "https://media.wareongo.com/webp/bb1fc4fdcea28e061f1a0685405aec7d.webp",
-      "width": 496,
-      "height": 229
-    },
-    "marketHeading": "Warehouse Space in Narsapura: Where the Stock Sits",
-    "marketProse": "The stock sits inside three named estates rather than along a road. **Narsapura Industrial Area**, the main KIADB block, is the core. **Jakkasandra Industrial Area** next to it, where the largest boxes sit, prices slightly higher. **Mindahalli Industrial Area**, its second phase, is the value end. **Jodikrishnapura**, off the Narsapura industrial road, holds the top of the local range. The Malur and Hoskote stretch back towards the city is covered on the Hoskote page.",
-    "marketImage": {
-      "alt": "Map of Narsapura, Kolar, showing where WareOnGo's warehouse listings sit around Narsapura Industrial Area and Jakkasandra and Mindahalli Industrial Areas",
-      "url": "https://media.wareongo.com/locations/maps/micromarket/kolar/narsapura.webp",
-      "width": 1600,
-      "height": 1200
-    },
-    "rentsHeading": "Warehouse Rent in Narsapura",
-    "rentsProse": "Narsapura prices a little above Hoskote despite being considerably further from the city, and that premium is a specification premium rather than a location one. This is some of the tallest and largest stock we list in Bangalore, and it prices as such. Both ends of the rent range are single sites, so plan against the working band across the estates. Older independent buildings around Kolar make up the floor.",
-    "specHeading": "Typical Specification in Narsapura",
-    "specProse": "Narsapura combines generous docking, high clear heights and large units, which makes it regional hub space built for automotive supply chains. It is not a market for a small requirement. Clear height is on record for nearly every listing here, so you can shortlist on it before a visit.",
-    "inventoryHeading": "Featured Listings in Narsapura",
-    "faqs": [
-      {
-        "a": "Current asking rents in Narsapura are shown in the rent section of this page, taken from our live listings. Both ends of the range are single sites. The main KIADB block is the core of the market and Mindahalli the value end.",
-        "q": "What is the rent for a warehouse in Narsapura?"
-      },
-      {
-        "a": "Jakkasandra Industrial Area for the largest and best specified boxes. Narsapura Industrial Area for similar product a little cheaper. Mindahalli Industrial Area if rent is the constraint. Move back towards Malur and Hoskote if you need to be closer to the city.",
-        "q": "Which parts of Narsapura are best for a warehouse?"
-      },
-      {
-        "a": "Narsapura is large-format regional hub space; small units exist but are incidental. The size range and median unit for this page are shown in the specification section, updated from our live listings.",
-        "q": "What sizes are available in Narsapura?"
-      },
-      {
-        "a": "The Fire NOC and CLU counts in the inventory section of this page are the approvals owners have recorded on our listings. Land use is the other question: confirm whether the plot is converted or allotted for industrial use, which on estate land means the KIADB allotment and elsewhere the conversion order. Ask to see the Fire NOC and the land-use approval for the specific building, and get both in writing before you sign. Fire NOC is on record for close to half the listings here, well above the pattern we see nationally.",
-        "q": "Do Narsapura warehouses have Fire NOC and CLU?"
-      },
-      {
-        "a": "Automotive suppliers, manufacturers and regional distribution hubs that need large, tall, well-docked buildings east of Bangalore. Narsapura's estates carry some of the largest and best-specified pre-engineered stock we list, so it suits operations that rack high and run heavy truck volumes, more than a small requirement.",
-        "q": "Who should consider a warehouse in Narsapura?"
-      }
-    ],
-    "relatedBlogs": [
-      "carpet-area-vs-built-up-area-warehouse"
-    ]
-  },
-  {
     "citySlug": "kolkata",
     "slug": "dankuni",
-    "seoTitle": "Dankuni Warehousing, Kolkata: Rents and Specification",
-    "metaDescription": "Warehousing in Dankuni, Hooghly, where the Durgapur Expressway and Old Delhi Road meet, north-west of Kolkata. See live rents and specs from verified listings.",
-    "h1": "Dankuni Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Dankuni, Kolkata | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Dankuni, Kolkata. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Dankuni, Kolkata",
     "heroProse": "Dankuni, in Hooghly district across the river north-west of Kolkata, is where the city's main freight routes meet. The Durgapur Expressway and the national highway south to Chennai both begin here, Old Delhi Road runs up through it, and it is the planned eastern end of the Eastern Dedicated Freight Corridor. That has made it the warehousing gateway for goods moving between Kolkata and north India, with steel, coal, cement and manufacturing stock lining the roads out of it.",
     "heroImage": {
       "alt": "Warehouse exterior in Dankuni, Kolkata",
@@ -2266,9 +2214,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "kolkata",
     "slug": "dhulagori",
-    "seoTitle": "Dhulagori Warehousing, Kolkata: Rents and Specification",
-    "metaDescription": "Warehousing in Dhulagori (Dhulagarh), Howrah, by the truck terminal on the Mumbai road, south-west of Kolkata. See live rents and specs from verified listings.",
-    "h1": "Dhulagori Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Dhulagori, Kolkata | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Dhulagori, Kolkata. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Dhulagori, Kolkata",
     "heroProse": "Dhulagori, also written Dhulagarh, sits on the Mumbai road in Howrah district, south-west of Kolkata, beside the Sankrail food parks. Its truck terminal was the first of a chain the state planned on the city's outskirts to keep freight traffic out of Kolkata, and the area around it has grown into a warehousing, transport and cold-store belt serving traffic towards Kharagpur and Odisha.",
     "heroImage": {
       "alt": "Warehouse exterior in Dhulagori, Kolkata",
@@ -2318,9 +2266,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "kolkata",
     "slug": "ranihati",
-    "seoTitle": "Ranihati Warehousing, Kolkata: Rents and Specification",
-    "metaDescription": "Warehousing in Ranihati, Howrah, on the Amta road where it leaves the Mumbai road, west of Kolkata. See live rents and specs from verified listings.",
-    "h1": "Ranihati Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Ranihati, Kolkata | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Ranihati, Kolkata. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Ranihati, Kolkata",
     "heroProse": "Ranihati is a village in Panchla block, Howrah district, where the Amta road leaves the Mumbai road west of Kolkata. The Amta road has grown into a warehousing street of its own, with fulfilment centres and warehouse complexes around Mallik Bagan, and the state-backed Foundry Park sits further along it.",
     "heroImage": {
       "alt": "Warehouse exterior in Ranihati, Kolkata",
@@ -2370,9 +2318,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "kolkata",
     "slug": "sankrail",
-    "seoTitle": "Sankrail Warehousing, Kolkata: Rents and Specification",
-    "metaDescription": "Warehousing in Sankrail, Howrah, on the Mumbai road beside the state's food parks, south-west of Kolkata. See live rents and specs from verified listings.",
-    "h1": "Sankrail Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Sankrail, Kolkata | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Sankrail, Kolkata. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Sankrail, Kolkata",
     "heroProse": "Sankrail, in Howrah district south-west of the city, is one of Kolkata's main industrial and warehousing belts on the Mumbai road. The state's industrial development corporation has built a cluster of parks here, including the Sudha Ras and Kandua food parks and a polymer park, and the warehousing around them serves food processing, consumer goods and the traffic heading west towards Odisha and Mumbai.",
     "heroImage": {
       "alt": "Warehouse exterior in Sankrail, Kolkata",
@@ -2422,9 +2370,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "lucknow",
     "slug": "transport-nagar",
-    "seoTitle": "Transport Nagar Warehousing, Lucknow",
-    "metaDescription": "Warehousing in Transport Nagar on Kanpur Road, south Lucknow, the city's goods-transport district. See live rents and specs from verified listings.",
-    "h1": "Transport Nagar Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Transport Nagar, Lucknow | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Transport Nagar, Lucknow. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Transport Nagar, Lucknow",
     "heroProse": "Transport Nagar is Lucknow's goods-transport district, on Kanpur Road in the south of the city near Amausi airport. It is where the city's transporters and truck operators concentrate, and it has its own station on the Red Line metro. Warehousing here is in-city space for trade storage and onward dispatch rather than a distribution belt.",
     "marketHeading": "Warehouse Space in Transport Nagar: Where the Stock Sits",
     "marketProse": "The stock is small RCC space in and around the transport district. **Transport Nagar** itself, around the transporters' offices on Kanpur Road, carries most of it. **Hind Nagar** Colony beside it adds more godown space. **Ashiyana**, towards Bangla Bazaar, holds a few more units.",
@@ -2466,11 +2414,63 @@ export const micromarkets: MicromarketContent[] = [
     ]
   },
   {
+    "citySlug": "noida",
+    "slug": "dadri",
+    "seoTitle": "Warehouses & Godowns for Rent in Dadri, Noida | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Dadri, Noida. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Dadri, Noida",
+    "heroProse": "Dadri is where the Eastern and Western Dedicated Freight Corridors meet, in Gautam Buddha Nagar east of Noida. That junction is the reason the location matters: rail-linked freight terminating here can reach both the Mumbai and the Kolkata routes without a road leg. Warehousing around it is still thin and mostly recent, built in anticipation of the corridor rather than in response to existing demand.",
+    "heroImage": {
+      "alt": "Warehouse exterior in Dadri, Dadri",
+      "url": "https://media.wareongo.com/webp/media_1762870922265.webp",
+      "width": 1003,
+      "height": 518
+    },
+    "marketHeading": "Warehouse Space in Dadri: Where the Stock Sits",
+    "marketProse": "The stock sits in villages around the town rather than in an estate. **Dhoom Kheda** and **Bairanagpur** hold recently built pre-engineered space at the top of the local market. **Dhoom Manikpur**, on the Ghaziabad side, has RCC stock. **Dadri** town itself sits in the middle. **Bisnuli**, on NH-91, is the lower end and is shed space. The spread across the market reflects how little is available rather than how uniform it is.",
+    "marketImage": {
+      "alt": "Map of Dadri, Dadri, showing where WareOnGo's warehouse listings sit around Dhoom Manikpur and Dadri",
+      "url": "https://media.wareongo.com/locations/maps/micromarket/dadri/dadri.webp",
+      "width": 1600,
+      "height": 1200
+    },
+    "rentsHeading": "Warehouse Rent in Dadri",
+    "rentsProse": "With only a handful of buildings on the market, read Dadri's rent range as a reflection of scarce supply rather than a settled rate. What you are paying for is the freight corridor junction. If rail access is not part of your requirement, similar money buys considerably more building on the Gurugram side.",
+    "specHeading": "Typical Specification in Dadri",
+    "specProse": "Clear heights here are strong, which reflects how recently this stock was built. Docking is the weak point, which is what you would expect where the buildings went up ahead of the demand. Units are mid-size, and large single boxes are scarce so far. Clear height is on record for nearly every listing here, so you can shortlist on it before a visit.",
+    "inventoryHeading": "Featured Listings in Dadri",
+    "faqs": [
+      {
+        "a": "Current asking rents in Dadri are shown in the rent section of this page, taken from our live listings. Dhoom Kheda and Bairanagpur hold the newer pre-engineered stock at the top and a shed at Bisnuli on NH-91 sits at the lower end. With this little supply, treat the range as indicative.",
+        "q": "What is the rent for a warehouse in Dadri?"
+      },
+      {
+        "a": "Dhoom Kheda and Bairanagpur for recently built pre-engineered space. Dadri town in the middle of the market. Dhoom Manikpur on the Ghaziabad side if an RCC building suits your use. All of them are within a short run of the freight corridor junction.",
+        "q": "Which parts of Dadri are best for a warehouse?"
+      },
+      {
+        "a": "Dadri is mid-size space. For a large single box in this direction, the market is not yet built out and a build-to-suit conversation is often the faster route. The size range and median unit for this page are shown in the specification section, updated from our live listings.",
+        "q": "What sizes are available in Dadri?"
+      },
+      {
+        "a": "The Fire NOC and CLU counts in the inventory section of this page are the approvals owners have recorded on our listings. Confirm the permitted use with the development authority that covers the plot. Ask to see the Fire NOC and the land-use approval for the specific building, and get both in writing before you sign. Fire NOC is on record for a majority of listings here, well above the pattern we see nationally.",
+        "q": "Do Dadri warehouses have Fire NOC and CLU?"
+      },
+      {
+        "a": "Occupiers whose freight uses the rail corridors, since Dadri sits where the Eastern and Western Dedicated Freight Corridors meet. Its buildings are recent, mostly mid-size and pre-engineered with high clear heights, so it suits rail-linked distribution and storage on the eastern side of NCR. Docking is lighter, and the supply is still small.",
+        "q": "Who should consider a warehouse in Dadri?"
+      }
+    ],
+    "relatedBlogs": [
+      "carpet-area-vs-built-up-area-warehouse"
+    ]
+  },
+  {
     "citySlug": "pune",
     "slug": "chakan",
-    "seoTitle": "Chakan Warehousing, Pune: Rents and Specification",
-    "metaDescription": "Warehousing in Chakan MIDC on the Pune Nashik highway, inside the auto cluster. See live rents, sizes and specifications from verified listings.",
-    "h1": "Chakan Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Chakan, Pune | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Chakan, Pune. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Chakan, Pune",
     "heroProse": "Chakan is Pune's automotive belt, laid out as an MIDC estate in phases on the Pune to Nashik highway north of the city. Vehicle assembly and component manufacturing built it and still drive it, so the warehousing here is largely ancillary: inbound parts stores, finished goods holding and contract logistics space taken by suppliers who need to be inside the cluster rather than near it.",
     "heroImage": {
       "alt": "Warehouse exterior in Chakan, Pune",
@@ -2520,9 +2520,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "pune",
     "slug": "kuruli",
-    "seoTitle": "Kuruli Warehousing, Pune: Rents and Specification",
-    "metaDescription": "Warehousing at Kuruli, the northern edge of the Chakan belt on the Pune Nashik highway. See live rents, unit sizes and specs from verified listings.",
-    "h1": "Kuruli Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Kuruli, Pune | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Kuruli, Pune. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Kuruli, Pune",
     "heroProse": "Kuruli is a village on the Pune to Nashik highway inside the Chakan industrial belt, north of the main MIDC phases. It is where the estate runs out and agricultural land begins, which is why the buildings here are newer and the plots larger than they are closer in. Occupiers take it when they want to be in the Chakan cluster without paying for a position inside it.",
     "heroImage": {
       "alt": "Warehouse exterior in Kuruli, Pune",
@@ -2572,9 +2572,9 @@ export const micromarkets: MicromarketContent[] = [
   {
     "citySlug": "pune",
     "slug": "wagholi",
-    "seoTitle": "Wagholi Warehousing, Pune: Rents and Specification",
-    "metaDescription": "Warehousing in Wagholi and Lonikand on Nagar Road, Pune's eastern godown belt. See live rents, sizes and specs from verified listings.",
-    "h1": "Wagholi Warehousing: Rents, Unit Sizes and Specification",
+    "seoTitle": "Warehouses & Godowns for Rent in Wagholi, Pune | WareOnGo",
+    "metaDescription": "Warehouses and godowns for rent in Wagholi, Pune. Verified listings with transparent pricing. Get a curated shortlist in 4 hours.",
+    "h1": "Warehouses for Rent in Wagholi, Pune",
     "heroProse": "Wagholi is on Nagar Road, the eastern exit from Pune towards Ahmednagar, and it is the city's traditional godown belt. This is not planned industrial land: it is shed space put up on the highway frontage over decades and let to distributors serving eastern Pune. What it offers is a short run into the city, at a rate that reflects the age of the buildings.",
     "heroImage": {
       "alt": "Warehouse exterior in Wagholi, Pune",

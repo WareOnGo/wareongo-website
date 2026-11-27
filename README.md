@@ -207,6 +207,28 @@ from the sitemap; listing pages retain their own canonical and indexing rules.
 State comes from the backend's `parentState` / `stateSlug` fields; saved CMS
 content keeps its existing city/micromarket key.
 
+Base listing hubs use the matching published CMS `seoTitle`, `h1`, and
+`metaDescription` for their page title, main heading, social metadata, and
+CollectionPage structured data. Missing or blank fields fall back individually
+to generated location copy. CMS metadata remains available when a hub falls
+below the inventory threshold for an editorial overview. PEB/RCC variants retain
+their construction-specific metadata. Loading headings use the same CMS H1
+snapshot. Canonicals, indexing, inventory counts, and the listing summary remain
+derived from the listing route.
+
+CMS descriptions should describe the market without fixed inventory counts or
+size ranges: those values change independently of editorial copy. The generated
+fallback descriptions still use the current build's figures. Content generation
+checks published CMS identities before writing snapshots. Duplicate keys and a
+micromarket assigned to a different backend parent stop the build with the keys
+to correct; published places with no current inventory are reported separately.
+After catalogue finalization, the full build reconciles hub routes across the
+inventory snapshot, loader manifest and catalogue report, and checks pagination
+against each loader’s item count. It then checks every hub and pagination page
+against its published CMS snapshot, including social tags, structured data,
+canonicals and serialized loader metadata. The result is written to
+`dist/cms-hub-metadata-report.json`; rerun it with `npm run check:hub-metadata`.
+
 Dev uses the generated local CMS snapshot. Run `npm run content:overviews` to
 refresh published overview content; a running Vite server reloads the changed
 modules. Dev startup does not require a successful CMS refresh. Production

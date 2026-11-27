@@ -124,6 +124,8 @@ export interface LocationListingsLoaderData {
   parentState?: { canonical: string; slug: string };
   /** Verified listing-grid ancestors; absent in loader data from older builds. */
   breadcrumbAncestors?: BreadcrumbItem[];
+  /** Published CMS metadata remains available below the editorial inventory threshold. */
+  cmsMetadata?: Pick<EditorialContent, 'seoTitle' | 'h1' | 'metaDescription'>;
   /** Published editorial content for the listing footer, without a second inventory. */
   overview?: EditorialLocationContentData;
   overviewPath?: string;
@@ -196,6 +198,12 @@ export type LocationListingSeed = LocationListingsLoaderData & ListingsLoaderDat
 /** Only grid routes use this seed. Overview loaders retain their full inventory. */
 async function seedLocationListings(data: LocationListingsLoaderData): Promise<LocationListingSeed> {
   const filters = locationListingPreset(data);
+  const content = data.warehouseType ? undefined : data.type === 'micromarket'
+    ? getMicromarketContent(data.parentCity?.slug ?? '', data.slug)
+    : getLocationPageContent(data.type === 'state' ? 'STATE' : 'CITY', data.slug);
+  const cmsMetadata = content ? {
+    seoTitle: content.seoTitle, h1: content.h1, metaDescription: content.metaDescription,
+  } : undefined;
   // Use the same matching, ordering and totals as every later browser request.
   const [response, overview] = await Promise.all([
     warehouseAPI.getWarehouses(1, DEFAULT_PAGE_SIZE, toApiFilters(filters)),
@@ -205,7 +213,7 @@ async function seedLocationListings(data: LocationListingsLoaderData): Promise<L
   const coverImage = import.meta.env.SSR
     ? await (await import('@/lib/listingCover.server.mjs')).prepareListingCover(warehouses[0]?.images[0])
     : undefined;
-  return createLocationListingSeed({ ...data, overview }, {
+  return createLocationListingSeed({ ...data, cmsMetadata, overview }, {
     pagination: response.pagination, fetchedAt: Date.now(),
     warehouses, coverImage,
   });

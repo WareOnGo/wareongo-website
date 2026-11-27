@@ -59,15 +59,16 @@ const { outputFiles } = await build({
         router={createStaticRouter(handler.dataRoutes, context)} context={context} /></HelmetProvider>);
       return { html, head: helmet.helmet.link.toString() + helmet.helmet.meta.toString() + helmet.helmet.script.toString() };
     }
-    export async function renderEditorialListing(scope, search = '', contentOverride = {}) {
-      const path = scope === 'state' ? '/listings/state/karnataka' : '/listings/city/bengaluru' + (scope === 'micromarket' ? '/nelamangala' : '');
+    export async function renderEditorialListing(scope, search = '', contentOverride = {}, options = {}) {
+      const basePath = scope === 'state' ? '/listings/state/karnataka' : '/listings/city/bengaluru' + (scope === 'micromarket' ? '/nelamangala' : '');
+      const path = basePath + (options.warehouseType ? '/' + options.warehouseType.toLowerCase() : '');
       const overviewPath = '/overview/karnataka' + (scope === 'state' ? '' : '/bengaluru') + (scope === 'micromarket' ? '/nelamangala' : '');
       const spread = { min: 10, median: 20, max: 30 };
       const stats = { listings: 100, measured: 90, construction: [], flooring: [], fireNoc: 50, commercialClu: 40,
         size: { min: 1000, median: 10000, max: 50000 }, rent: spread, clearHeight: spread, docksMedian: 2,
         samples: { rent: 90 }, engineeredFloorShare: 50 };
       const photo = { url: 'https://pub-0123456789abcdef.r2.dev/hero.webp', alt: 'Editorial warehouse photograph', width: 1600, height: 1200 };
-      const content = { seoTitle: 'Standalone overview title', metaDescription: 'Standalone overview description',
+      const content = { seoTitle: 'Authored hub title', metaDescription: 'Authored hub description',
         h1: 'Authored location introduction', heroEyebrow: 'Authored eyebrow', heroProse: 'Authored introduction **with emphasis**.', heroImage: photo,
         marketHeading: 'Authored market heading', marketProse: 'Authored market explanation.', marketImage: { ...photo, alt: 'Editorial market photograph' },
         rentsHeading: 'Authored rent heading', rentsProse: 'Authored rental explanation.',
@@ -88,7 +89,11 @@ const { outputFiles } = await build({
       };
       const seed = { type: scope, canonical: 'Fixture market', slug: scope === 'state' ? 'karnataka' : scope === 'city' ? 'bengaluru' : 'nelamangala',
         parentCity: scope === 'micromarket' ? { canonical: 'Bengaluru', slug: 'bengaluru' } : undefined,
-        warehouses, overview, overviewPath, seedSearch: search, fetchedAt: Date.now(),
+        warehouses, overview: options.withOverview === false ? undefined : overview, overviewPath,
+        cmsMetadata: options.withMetadata === false ? undefined : options.cmsMetadata ?? {
+          seoTitle: content.seoTitle, h1: content.h1, metaDescription: content.metaDescription,
+        },
+        warehouseType: options.warehouseType, seedSearch: search, fetchedAt: Date.now(),
         pagination: { currentPage: search.includes('page=2') ? 2 : 1, pageSize: 21, totalPages: 5, totalItems: 100 },
         filters: { ...DEFAULT_FILTERS, city: 'Bengaluru' },
         summary: { minSize: 1000, maxSize: 50000, cities: [] },
@@ -179,12 +184,29 @@ test('complete editorial content is in initial listing HTML below the grid on al
       assert.equal(footer.querySelector('#listing-overview-title').tagName, 'H2');
       assert.equal(footer.querySelector('img[alt="Editorial warehouse photograph"]').getAttribute('loading'), 'lazy');
       assert.ok(footer.querySelector('img[alt="Editorial market photograph"]'));
-      assert.ok(doc.querySelector('a[href="#listing-overview"]'));
+      assert.equal(doc.querySelector('a[href="#listing-overview"]'), null);
+      const summary = doc.querySelector('#listing-summary');
+      assert.equal(doc.querySelectorAll('#listing-summary').length, 1);
+      assert.match(summary.textContent, /100 verified warehouses available for rent in Fixture market, ranging from 1,000 to 50,000 sqft/);
+      assert.ok(html.indexOf('id="listing-summary"') > html.lastIndexOf('data-warehouse-card='));
+      assert.ok(html.indexOf('id="listing-summary"') < html.indexOf('id="listing-overview"'));
+      assert.equal(doc.querySelector('#location-title').closest('header').querySelector('p'), null);
       assert.equal(doc.querySelectorAll('meta[name="robots"][content*="noindex"]').length, 0);
       assert.equal(doc.querySelector('link[rel="canonical"]').href, 'https://wareongo.com' + path + (search ? '?' + search : ''));
-      assert.ok(!doc.title.includes('Standalone overview'));
+      assert.equal(doc.title, 'Authored hub title');
+      assert.equal(doc.querySelector('#location-title').textContent, 'Authored location introduction');
+      assert.equal(doc.querySelector('meta[name="description"]').content, 'Authored hub description');
+      for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+        assert.equal(doc.querySelector(selector).content, 'Authored hub title');
+      }
+      for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+        assert.equal(doc.querySelector(selector).content, 'Authored hub description');
+      }
       const schema = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent));
       assert.equal(schema.filter(data => data['@type'] === 'CollectionPage').length, 1);
+      const collection = schema.find(data => data['@type'] === 'CollectionPage');
+      assert.equal(collection.name, 'Authored location introduction');
+      assert.equal(collection.description, 'Authored hub description');
       const faq = schema.find(data => data['@type'] === 'FAQPage');
       assert.equal(faq.mainEntity[0].acceptedAnswer.text, 'Authored FAQ answer.');
       if (scope !== 'micromarket') assert.ok(footer.textContent.includes('Authored compliance explanation.'));
@@ -205,9 +227,138 @@ test('complete editorial content is in initial listing HTML below the grid on al
   }
 });
 
+function metadataDocument({ html, head }) {
+  return new JSDOM('<!doctype html><html><head>' + head + '</head><body>' + html + '</body></html>');
+}
+
+test('published CMS metadata renders even when the editorial overview is unavailable', async () => {
+  const cmsMetadata = { seoTitle: 'Published title without overview', h1: 'Published heading without overview', metaDescription: 'Published description without overview' };
+  for (const scope of ['city', 'state', 'micromarket']) {
+    const dom = metadataDocument(await compiled.exports.renderEditorialListing(scope, '', {}, { withOverview: false, cmsMetadata }));
+    const doc = dom.window.document;
+    assert.equal(doc.title, cmsMetadata.seoTitle);
+    assert.equal(doc.querySelector('#location-title').textContent, cmsMetadata.h1);
+    assert.equal(doc.querySelector('meta[name="description"]').content, cmsMetadata.metaDescription);
+    assert.equal(doc.querySelector('#listing-overview'), null);
+    dom.window.close();
+  }
+});
+
+test('hubs without published CMS content keep generated metadata on every location scope', async () => {
+  for (const scope of ['city', 'state', 'micromarket']) {
+    const result = await compiled.exports.renderEditorialListing(scope, '', {}, { withOverview: false, withMetadata: false });
+    const dom = metadataDocument(result);
+    const doc = dom.window.document;
+    const place = scope === 'micromarket' ? 'Fixture market, Bengaluru' : 'Fixture market';
+    assert.equal(doc.title, `Warehouses & Godowns for Rent in ${place} | WareOnGo`);
+    assert.equal(doc.querySelector('#location-title').textContent, `Warehouses for Rent in ${place}`);
+    assert.ok(doc.querySelector('meta[name="description"]').content.startsWith(`100 verified warehouses for rent in ${place}, 1,000 to 50,000 sqft.`));
+    assert.equal(doc.querySelector('#listing-overview'), null);
+    dom.window.close();
+  }
+});
+
+test('older loader payloads still resolve metadata from their published overview', async () => {
+  for (const scope of ['city', 'state', 'micromarket']) {
+    const dom = metadataDocument(await compiled.exports.renderEditorialListing(scope, 'page=2', {}, { withMetadata: false }));
+    try {
+      assert.equal(dom.window.document.title, 'Authored hub title');
+      assert.equal(dom.window.document.querySelector('#location-title').textContent, 'Authored location introduction');
+      assert.equal(dom.window.document.querySelector('meta[name="description"]').content, 'Authored hub description');
+    } finally { dom.window.close(); }
+  }
+});
+
+test('CMS metadata precedence, fallbacks, escaping and indexing survive 70 adversarial cases', async () => {
+  const preferred = { seoTitle: 'Preferred CMS title', h1: 'Preferred CMS heading', metaDescription: 'Preferred CMS description' };
+  let cases = 0;
+  async function check(scope, search, cmsMetadata, options = {}) {
+    // The overview deliberately carries different text from cmsMetadata.
+    const result = await compiled.exports.renderEditorialListing(scope, search, {}, { ...options, cmsMetadata });
+    const dom = metadataDocument(result);
+    try {
+      const doc = dom.window.document;
+      const type = options.warehouseType;
+      const place = scope === 'micromarket' ? 'Fixture market, Bengaluru' : 'Fixture market';
+      const generatedTitle = `${type ? type + ' Warehouses' : 'Warehouses & Godowns'} for Rent in ${place} | WareOnGo`;
+      const generatedHeading = `${type ? type + ' ' : ''}Warehouses for Rent in ${place}`;
+      const title = type ? generatedTitle : cmsMetadata.seoTitle?.trim() || generatedTitle;
+      const heading = type ? generatedHeading : cmsMetadata.h1?.trim() || generatedHeading;
+      const description = doc.querySelector('meta[name="description"]').content;
+      assert.equal(doc.title, title);
+      assert.equal(doc.querySelector('#location-title').textContent, heading);
+      for (const selector of ['h1', 'title', 'meta[name="description"]']) assert.equal(doc.querySelectorAll(selector).length, 1);
+      if (!type && cmsMetadata.metaDescription?.trim()) assert.equal(description, cmsMetadata.metaDescription.trim());
+      else assert.ok(description.startsWith(`100 verified ${type ? type + ' ' : ''}warehouses for rent in ${place}`));
+      for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) assert.equal(doc.querySelector(selector).content, title);
+      for (const selector of ['meta[property="og:description"]', 'meta[name="twitter:description"]']) assert.equal(doc.querySelector(selector).content, description);
+      const schema = [...doc.querySelectorAll('script[type="application/ld+json"]')]
+        .map(script => JSON.parse(script.textContent)).find(value => value['@type'] === 'CollectionPage');
+      assert.equal(schema.name, heading);
+      assert.equal(schema.description, description);
+      assert.equal(doc.querySelector('#cms-breakout'), null);
+      const filtered = search.includes('fire=');
+      assert.equal(!!doc.querySelector('meta[name="robots"][content*="noindex"]'), filtered);
+      const canonical = 'https://wareongo.com' + result.path + (!filtered && search ? '?' + search : '');
+      assert.equal(doc.querySelector('link[rel="canonical"]').href, canonical);
+      assert.equal(schema.url, canonical);
+      cases++;
+    } finally { dom.window.close(); }
+  }
+  for (const scope of ['city', 'state', 'micromarket']) {
+    for (const search of ['', 'page=2', 'fire=yes&page=2']) {
+      await check(scope, search, preferred);
+      await check(scope, search, preferred, { withOverview: false });
+    }
+    for (const field of Object.keys(preferred)) for (const blank of ['', '   ', null, undefined]) {
+      await check(scope, '', { ...preferred, [field]: blank });
+    }
+    for (const text of ['</title><script id="cms-breakout">alert(1)</script>', '</script><script id="cms-breakout">alert(1)</script>',
+      '\"/><img id="cms-breakout" src=x onerror=alert(1)>', '  Storage & logistics: "A+B"  ']) {
+      await check(scope, '', { seoTitle: text, h1: text, metaDescription: text });
+    }
+    if (scope !== 'micromarket') for (const warehouseType of ['PEB', 'RCC']) await check(scope, 'page=2', preferred, { warehouseType });
+  }
+  assert.equal(cases, 70);
+});
+
+test('each blank CMS metadata field falls back without discarding the other authored fields', async () => {
+  const defaults = { seoTitle: 'Authored hub title', h1: 'Authored location introduction', metaDescription: 'Authored hub description' };
+  const fallbacks = {
+    seoTitle: 'Warehouses & Godowns for Rent in Fixture market | WareOnGo',
+    h1: 'Warehouses for Rent in Fixture market',
+    metaDescription: '100 verified warehouses for rent in Fixture market, 1,000 to 50,000 sqft. Transparent pricing, curated shortlist in 4 hours. Also listed as godowns for rent in Fixture market.',
+  };
+  for (const field of Object.keys(defaults)) for (const blank of ['', '   ', null]) {
+    const dom = metadataDocument(await compiled.exports.renderEditorialListing('city', '', { [field]: blank }));
+    const doc = dom.window.document;
+    const expected = { ...defaults, [field]: fallbacks[field] };
+    assert.equal(doc.title, expected.seoTitle);
+    assert.equal(doc.querySelector('#location-title').textContent, expected.h1);
+    assert.equal(doc.querySelector('meta[name="description"]').content, expected.metaDescription);
+    const collection = [...doc.querySelectorAll('script[type="application/ld+json"]')]
+      .map(node => JSON.parse(node.textContent)).find(data => data['@type'] === 'CollectionPage');
+    assert.equal(collection.name, expected.h1);
+    assert.equal(collection.description, expected.metaDescription);
+    dom.window.close();
+  }
+});
+
+test('PEB and RCC variants keep type-specific metadata even when base CMS copy is present', async () => {
+  for (const scope of ['city', 'state']) for (const warehouseType of ['PEB', 'RCC']) {
+    const dom = metadataDocument(await compiled.exports.renderEditorialListing(scope, '', {}, { warehouseType }));
+    const doc = dom.window.document;
+    assert.equal(doc.title, `${warehouseType} Warehouses for Rent in Fixture market | WareOnGo`);
+    assert.equal(doc.querySelector('#location-title').textContent, `${warehouseType} Warehouses for Rent in Fixture market`);
+    assert.ok(doc.querySelector('meta[name="description"]').content.startsWith(`100 verified ${warehouseType} warehouses for rent in Fixture market`));
+    assert.ok(doc.querySelector('link[rel="canonical"]').href.endsWith('/' + warehouseType.toLowerCase()));
+    dom.window.close();
+  }
+});
+
 test('CMS text cannot close a structured-data script or inject markup into listing and overview HTML', async () => {
   const text = '</script><script id=editorial-breakout>null</script>';
-  const content = { h1: text, metaDescription: text, faqs: [{ q: text, a: text }] };
+  const content = { seoTitle: text, h1: text, metaDescription: text, faqs: [{ q: text, a: text }] };
   for (const result of await Promise.all([
     compiled.exports.renderEditorialListing('micromarket', '', content),
     compiled.exports.renderOverview('/overview/karnataka/bengaluru/nelamangala', 'micromarket', '', content),
@@ -216,6 +367,8 @@ test('CMS text cannot close a structured-data script or inject markup into listi
     const doc = dom.window.document;
     assert.equal(doc.querySelector('#editorial-breakout'), null);
     const schema = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent));
+    assert.equal(schema.find(data => data['@type'] === 'CollectionPage').name, text);
+    assert.equal(schema.find(data => data['@type'] === 'CollectionPage').description, text);
     assert.equal(schema.find(data => data['@type'] === 'FAQPage').mainEntity[0].acceptedAnswer.text, text);
     assert.ok(doc.body.textContent.includes(text), 'the authored text remains available to readers');
     dom.window.close();

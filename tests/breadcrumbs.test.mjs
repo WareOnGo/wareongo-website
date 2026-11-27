@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { JSDOM } from 'jsdom';
 
 const source = await readFile(new URL('../src/lib/listingBreadcrumbs.ts', import.meta.url), 'utf8');
 const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } });
@@ -28,6 +30,63 @@ function fixture() {
 const resolve = f => createListingBreadcrumbs(f.locations, f.markets, f.routes);
 const labels = items => items.map(i => i.label);
 const paths = items => items.map(i => i.path);
+
+test('collapsed breadcrumbs retain every ancestor in initial HTML and the complete ordered JSON-LD', async () => {
+  const { outputFiles } = await build({
+    stdin: { contents: `
+      import { renderToString } from 'react-dom/server';
+      import { StaticRouter } from 'react-router-dom/server';
+      import { HelmetProvider } from 'react-helmet-async';
+      import Breadcrumbs from './src/components/Breadcrumbs';
+      export function render(items) {
+        const context = {};
+        const html = renderToString(<HelmetProvider context={context}><StaticRouter location="/">
+          <Breadcrumbs items={items} />
+        </StaticRouter></HelmetProvider>);
+        return context.helmet.script.toString() + html;
+      }
+    `, resolveDir: process.cwd(), loader: 'tsx' },
+    bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic',
+    alias: { 'react-helmet-async': './node_modules/react-helmet-async/lib/index.esm.js' },
+    define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env': '{}' },
+  });
+  const compiled = { exports: {} };
+  new Function('module', 'exports', 'require', outputFiles[0].text)(compiled, compiled.exports, createRequire(import.meta.url));
+  const ancestors = [
+    { label: 'Home', path: '/' }, { label: 'Listings', path: '/listings' },
+    { label: 'Karnataka', path: '/listings/state/karnataka' },
+    { label: 'Bengaluru', path: '/listings/city/bengaluru' },
+  ];
+  for (const items of [
+    [...ancestors, { label: 'Hoskote' }],
+    [...ancestors, { label: 'Nelamangala', path: '/listings/city/bengaluru/nelamangala' }, { label: 'Warehouse #1000' }],
+    [...ancestors.slice(0, 2), { label: 'Karnataka' }],
+  ]) {
+    const document = new JSDOM(compiled.exports.render(items)).window.document;
+    const nav = document.querySelector('nav[aria-label="Breadcrumb"]');
+    assert.ok(nav.querySelector('ol'));
+    assert.equal(nav.querySelectorAll('[aria-current="page"]').length, 1);
+    assert.equal(nav.querySelector('[aria-current="page"]').textContent, items.at(-1).label);
+    for (const ancestor of items.slice(0, -1)) {
+      assert.equal(nav.querySelector(`a[href="${ancestor.path}"]`).textContent, ancestor.label);
+    }
+    if (items.length > 3) {
+      const disclosure = nav.querySelector('details');
+      assert.ok(disclosure.querySelector('summary[aria-label]'));
+      assert.equal(disclosure.hasAttribute('open'), false);
+      assert.deepEqual([...disclosure.querySelectorAll('a')].map(link => link.textContent), items.slice(1, -1).map(item => item.label));
+    } else {
+      assert.equal(nav.querySelector('details'), null);
+    }
+    const blocks = document.querySelectorAll('script[type="application/ld+json"]');
+    assert.equal(blocks.length, 1);
+    const schema = JSON.parse(blocks[0].textContent);
+    assert.equal(schema['@type'], 'BreadcrumbList');
+    assert.deepEqual(schema.itemListElement.map(item => item.name), items.map(item => item.label));
+    assert.deepEqual(schema.itemListElement.map(item => item.position), items.map((_, index) => index + 1));
+    assert.deepEqual(schema.itemListElement.slice(0, -1).map(item => item.item), items.slice(0, -1).map(item => `https://wareongo.com${item.path}`));
+  }
+});
 
 test('warehouse uses the most populous matching micromarket, independently of tag/API order', () => {
   const f = fixture();

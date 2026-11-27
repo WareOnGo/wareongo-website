@@ -112,6 +112,15 @@ locking. Shared tokens are at `:root`, so portaled controls inherit them.
   articles/forms keep their local widths.
   The navbar retains its independent 1600px cap and existing desktop breakpoint. Its restored 1px
   outline uses the lighter `--ui-line`; adjusted inner padding preserves header height.
+- Location listing H1s use a 24–28px mobile scale with natural wrapping and
+  compact spacing. The full inventory summary follows the results, ahead of the
+  overview or FAQs, and stays in the initial HTML. Active filter chips use one
+  horizontally scrollable row with full-size controls; pending layouts match.
+- Breadcrumb trails stay on one line below 768px. Trails with more than three
+  levels show the first and current page, with a native ellipsis disclosure for
+  all middle links. The full hierarchy stays in the initial HTML and JSON-LD;
+  desktop shows every level. Keep the labelled navigation, ordered lists,
+  current-page marker, keyboard access and 44px mobile targets.
 - Use 24px standard card padding and 16px/12px for compact cards. Keep title,
   copy and action spacing on the 4px rhythm.
 - Fields and primary controls are 48px tall. The Bangalore desktop form keeps

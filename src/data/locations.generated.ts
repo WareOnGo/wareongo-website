@@ -25,6 +25,11 @@ export const CITY_MIN_LISTINGS = 3;
 
 export const CITIES: LocationSummary[] = [
   {
+    "canonical": "Agra",
+    "slug": "agra",
+    "count": 3
+  },
+  {
     "canonical": "Ahilyanagar",
     "slug": "ahilyanagar",
     "count": 1
@@ -32,21 +37,26 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Ahmedabad",
     "slug": "ahmedabad",
-    "count": 59
+    "count": 94
   },
   {
     "canonical": "Ahmednagar",
     "slug": "ahmednagar",
-    "count": 2
+    "count": 3
   },
   {
-    "canonical": "Aligarh",
-    "slug": "aligarh",
-    "count": 2
+    "canonical": "Akola",
+    "slug": "akola",
+    "count": 1
   },
   {
     "canonical": "Ambala",
     "slug": "ambala",
+    "count": 1
+  },
+  {
+    "canonical": "Ambattur",
+    "slug": "ambattur",
     "count": 1
   },
   {
@@ -57,7 +67,17 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Anantapur",
     "slug": "anantapur",
-    "count": 4
+    "count": 8
+  },
+  {
+    "canonical": "Ananthapuramu",
+    "slug": "ananthapuramu",
+    "count": 1
+  },
+  {
+    "canonical": "Araria",
+    "slug": "araria",
+    "count": 1
   },
   {
     "canonical": "Aurangabad",
@@ -65,9 +85,39 @@ export const CITIES: LocationSummary[] = [
     "count": 6
   },
   {
+    "canonical": "Baghpat",
+    "slug": "baghpat",
+    "count": 1
+  },
+  {
+    "canonical": "Ballari",
+    "slug": "ballari",
+    "count": 4
+  },
+  {
+    "canonical": "Balrampur",
+    "slug": "balrampur",
+    "count": 1
+  },
+  {
     "canonical": "Barabanki",
     "slug": "barabanki",
+    "count": 2
+  },
+  {
+    "canonical": "Bareilly",
+    "slug": "bareilly",
     "count": 1
+  },
+  {
+    "canonical": "Barpeta",
+    "slug": "barpeta",
+    "count": 1
+  },
+  {
+    "canonical": "Barwani",
+    "slug": "barwani",
+    "count": 2
   },
   {
     "canonical": "Belagavi",
@@ -77,22 +127,32 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Bengaluru",
     "slug": "bengaluru",
-    "count": 576
+    "count": 712
+  },
+  {
+    "canonical": "Bhagalpur",
+    "slug": "bhagalpur",
+    "count": 2
   },
   {
     "canonical": "Bhavnagar",
     "slug": "bhavnagar",
-    "count": 1
+    "count": 2
   },
   {
     "canonical": "Bhiwadi",
     "slug": "bhiwadi",
-    "count": 8
+    "count": 1
   },
   {
     "canonical": "Bhiwandi",
     "slug": "bhiwandi",
-    "count": 58
+    "count": 54
+  },
+  {
+    "canonical": "Bhiwani",
+    "slug": "bhiwani",
+    "count": 1
   },
   {
     "canonical": "Bhongir",
@@ -102,16 +162,36 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Bhopal",
     "slug": "bhopal",
-    "count": 7
+    "count": 20
   },
   {
     "canonical": "Bhubaneswar",
     "slug": "bhubaneswar",
-    "count": 19
+    "count": 27
+  },
+  {
+    "canonical": "Bidar",
+    "slug": "bidar",
+    "count": 1
+  },
+  {
+    "canonical": "Bikaner",
+    "slug": "bikaner",
+    "count": 1
   },
   {
     "canonical": "Bilaspur",
     "slug": "bilaspur",
+    "count": 2
+  },
+  {
+    "canonical": "Buldhana",
+    "slug": "buldhana",
+    "count": 1
+  },
+  {
+    "canonical": "Burhanpur",
+    "slug": "burhanpur",
     "count": 2
   },
   {
@@ -125,54 +205,114 @@ export const CITIES: LocationSummary[] = [
     "count": 4
   },
   {
+    "canonical": "Chapra",
+    "slug": "chapra",
+    "count": 1
+  },
+  {
+    "canonical": "Chatra",
+    "slug": "chatra",
+    "count": 1
+  },
+  {
+    "canonical": "Chengalpattu",
+    "slug": "chengalpattu",
+    "count": 3
+  },
+  {
     "canonical": "Chennai",
     "slug": "chennai",
-    "count": 58
+    "count": 93
   },
   {
     "canonical": "Chhatrapati Sambhajinagar / Aurangabad",
     "slug": "chhatrapati-sambhajinagar--aurangabad",
+    "count": 11
+  },
+  {
+    "canonical": "Chhindwara",
+    "slug": "chhindwara",
     "count": 3
+  },
+  {
+    "canonical": "Chitradurga",
+    "slug": "chitradurga",
+    "count": 1
   },
   {
     "canonical": "Coimbatore",
     "slug": "coimbatore",
-    "count": 30
+    "count": 41
   },
   {
     "canonical": "Cuttack",
     "slug": "cuttack",
-    "count": 4
+    "count": 20
   },
   {
     "canonical": "Dadri",
     "slug": "dadri",
-    "count": 9
+    "count": 4
   },
   {
-    "canonical": "Dahej",
-    "slug": "dahej",
-    "count": 3
+    "canonical": "Davanagere",
+    "slug": "davanagere",
+    "count": 1
+  },
+  {
+    "canonical": "Dehradun",
+    "slug": "dehradun",
+    "count": 13
   },
   {
     "canonical": "Delhi",
     "slug": "delhi",
-    "count": 58
+    "count": 45
   },
   {
-    "canonical": "Dharuhera",
-    "slug": "dharuhera",
-    "count": 5
+    "canonical": "Dewas",
+    "slug": "dewas",
+    "count": 4
+  },
+  {
+    "canonical": "Dhanbad",
+    "slug": "dhanbad",
+    "count": 1
+  },
+  {
+    "canonical": "Dhar",
+    "slug": "dhar",
+    "count": 1
+  },
+  {
+    "canonical": "Dharwad",
+    "slug": "dharwad",
+    "count": 30
+  },
+  {
+    "canonical": "Dholpur",
+    "slug": "dholpur",
+    "count": 1
+  },
+  {
+    "canonical": "Didwana-kuchaman",
+    "slug": "didwana-kuchaman",
+    "count": 1
   },
   {
     "canonical": "Ernakulam",
     "slug": "ernakulam",
-    "count": 10
+    "count": 12
   },
   {
     "canonical": "Faridabad",
     "slug": "faridabad",
-    "count": 3
+    "count": 4
+  },
+  {
+    "canonical": "Farrukhabad",
+    "slug": "farrukhabad",
+    "count": 1
   },
   {
     "canonical": "Gandhidham",
@@ -187,7 +327,12 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Ghaziabad",
     "slug": "ghaziabad",
-    "count": 45
+    "count": 8
+  },
+  {
+    "canonical": "Ghazipur",
+    "slug": "ghazipur",
+    "count": 1
   },
   {
     "canonical": "Goa",
@@ -195,19 +340,39 @@ export const CITIES: LocationSummary[] = [
     "count": 2
   },
   {
+    "canonical": "Gopalganj",
+    "slug": "gopalganj",
+    "count": 2
+  },
+  {
+    "canonical": "Gorakhpur",
+    "slug": "gorakhpur",
+    "count": 1
+  },
+  {
+    "canonical": "Greater Noida",
+    "slug": "greater-noida",
+    "count": 2
+  },
+  {
+    "canonical": "Guna",
+    "slug": "guna",
+    "count": 1
+  },
+  {
     "canonical": "Guntur",
     "slug": "guntur",
-    "count": 10
+    "count": 6
   },
   {
     "canonical": "Gurugram",
     "slug": "gurugram",
-    "count": 137
+    "count": 66
   },
   {
     "canonical": "Guwahati",
     "slug": "guwahati",
-    "count": 13
+    "count": 20
   },
   {
     "canonical": "Gwalior",
@@ -220,54 +385,89 @@ export const CITIES: LocationSummary[] = [
     "count": 2
   },
   {
+    "canonical": "Harda",
+    "slug": "harda",
+    "count": 1
+  },
+  {
+    "canonical": "Haridwar",
+    "slug": "haridwar",
+    "count": 1
+  },
+  {
     "canonical": "Hosur",
     "slug": "hosur",
-    "count": 32
+    "count": 40
   },
   {
     "canonical": "Hubli",
     "slug": "hubli",
-    "count": 8
+    "count": 26
   },
   {
     "canonical": "Hyderabad",
     "slug": "hyderabad",
-    "count": 138
+    "count": 194
   },
   {
     "canonical": "Indore",
     "slug": "indore",
-    "count": 33
+    "count": 45
+  },
+  {
+    "canonical": "Irinjalakuda",
+    "slug": "irinjalakuda",
+    "count": 1
+  },
+  {
+    "canonical": "Itarsi",
+    "slug": "itarsi",
+    "count": 2
   },
   {
     "canonical": "Jabalpur",
     "slug": "jabalpur",
-    "count": 1
+    "count": 6
   },
   {
     "canonical": "Jaipur",
     "slug": "jaipur",
-    "count": 31
+    "count": 18
   },
   {
     "canonical": "Jalandhar",
     "slug": "jalandhar",
-    "count": 1
+    "count": 4
   },
   {
     "canonical": "Jalgaon",
     "slug": "jalgaon",
+    "count": 2
+  },
+  {
+    "canonical": "Jalna",
+    "slug": "jalna",
     "count": 1
+  },
+  {
+    "canonical": "Jammu",
+    "slug": "jammu",
+    "count": 2
   },
   {
     "canonical": "Jamnagar",
     "slug": "jamnagar",
-    "count": 1
+    "count": 2
+  },
+  {
+    "canonical": "Jamshedpur",
+    "slug": "jamshedpur",
+    "count": 6
   },
   {
     "canonical": "Jodhpur",
     "slug": "jodhpur",
-    "count": 6
+    "count": 9
   },
   {
     "canonical": "Jorhat",
@@ -275,14 +475,39 @@ export const CITIES: LocationSummary[] = [
     "count": 2
   },
   {
+    "canonical": "Kaimur",
+    "slug": "kaimur",
+    "count": 1
+  },
+  {
+    "canonical": "Kakinada",
+    "slug": "kakinada",
+    "count": 1
+  },
+  {
     "canonical": "Kanpur",
     "slug": "kanpur",
-    "count": 5
+    "count": 9
   },
   {
     "canonical": "Karnal",
     "slug": "karnal",
-    "count": 5
+    "count": 3
+  },
+  {
+    "canonical": "Kashipur",
+    "slug": "kashipur",
+    "count": 1
+  },
+  {
+    "canonical": "Khagaria",
+    "slug": "khagaria",
+    "count": 2
+  },
+  {
+    "canonical": "Khandwa",
+    "slug": "khandwa",
+    "count": 2
   },
   {
     "canonical": "Kharagpur",
@@ -292,17 +517,17 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Kheda",
     "slug": "kheda",
-    "count": 1
+    "count": 6
   },
   {
     "canonical": "Kochi",
     "slug": "kochi",
-    "count": 10
+    "count": 16
   },
   {
     "canonical": "Kolar",
     "slug": "kolar",
-    "count": 15
+    "count": 11
   },
   {
     "canonical": "Kolhapur",
@@ -312,17 +537,22 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Kolkata",
     "slug": "kolkata",
-    "count": 50
+    "count": 46
   },
   {
     "canonical": "Kollam",
     "slug": "kollam",
-    "count": 1
+    "count": 3
+  },
+  {
+    "canonical": "Kozhikode",
+    "slug": "kozhikode",
+    "count": 2
   },
   {
     "canonical": "Krishnagiri",
     "slug": "krishnagiri",
-    "count": 1
+    "count": 3
   },
   {
     "canonical": "Kumta",
@@ -330,19 +560,29 @@ export const CITIES: LocationSummary[] = [
     "count": 1
   },
   {
+    "canonical": "Lakhimpur Kheri",
+    "slug": "lakhimpur-kheri",
+    "count": 1
+  },
+  {
+    "canonical": "Latur",
+    "slug": "latur",
+    "count": 4
+  },
+  {
     "canonical": "Lucknow",
     "slug": "lucknow",
-    "count": 80
+    "count": 56
   },
   {
     "canonical": "Ludhiana",
     "slug": "ludhiana",
-    "count": 9
+    "count": 10
   },
   {
     "canonical": "Madurai",
     "slug": "madurai",
-    "count": 10
+    "count": 12
   },
   {
     "canonical": "Mahendragarh",
@@ -350,28 +590,33 @@ export const CITIES: LocationSummary[] = [
     "count": 1
   },
   {
-    "canonical": "Manesar",
-    "slug": "manesar",
-    "count": 2
+    "canonical": "Malda",
+    "slug": "malda",
+    "count": 1
   },
   {
     "canonical": "Mangaluru",
     "slug": "mangaluru",
-    "count": 19
+    "count": 27
   },
   {
     "canonical": "Mapusa",
     "slug": "mapusa",
-    "count": 2
+    "count": 4
   },
   {
     "canonical": "Margao",
     "slug": "margao",
-    "count": 1
+    "count": 2
   },
   {
     "canonical": "Medchal",
     "slug": "medchal",
+    "count": 2
+  },
+  {
+    "canonical": "Medininagar",
+    "slug": "medininagar",
     "count": 1
   },
   {
@@ -382,17 +627,22 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Mohali",
     "slug": "mohali",
-    "count": 6
+    "count": 8
   },
   {
     "canonical": "Morbi",
     "slug": "morbi",
+    "count": 3
+  },
+  {
+    "canonical": "Mormugao",
+    "slug": "mormugao",
     "count": 1
   },
   {
     "canonical": "Mumbai",
     "slug": "mumbai",
-    "count": 10
+    "count": 12
   },
   {
     "canonical": "Mundra",
@@ -402,7 +652,7 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Mysore",
     "slug": "mysore",
-    "count": 10
+    "count": 8
   },
   {
     "canonical": "Nadiad",
@@ -412,7 +662,17 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Nagpur",
     "slug": "nagpur",
-    "count": 19
+    "count": 27
+  },
+  {
+    "canonical": "Nalanda",
+    "slug": "nalanda",
+    "count": 1
+  },
+  {
+    "canonical": "Nanded",
+    "slug": "nanded",
+    "count": 2
   },
   {
     "canonical": "Narmadapuram",
@@ -420,24 +680,39 @@ export const CITIES: LocationSummary[] = [
     "count": 1
   },
   {
+    "canonical": "Narsinghpur",
+    "slug": "narsinghpur",
+    "count": 1
+  },
+  {
+    "canonical": "Nashik",
+    "slug": "nashik",
+    "count": 15
+  },
+  {
     "canonical": "Navi Mumbai",
     "slug": "navi-mumbai",
-    "count": 36
+    "count": 40
+  },
+  {
+    "canonical": "Neemuch",
+    "slug": "neemuch",
+    "count": 1
   },
   {
     "canonical": "Nellore",
     "slug": "nellore",
-    "count": 2
+    "count": 6
   },
   {
     "canonical": "New Delhi",
     "slug": "new-delhi",
-    "count": 2
+    "count": 3
   },
   {
     "canonical": "Noida",
     "slug": "noida",
-    "count": 24
+    "count": 7
   },
   {
     "canonical": "North Goa",
@@ -447,37 +722,57 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Palakkad",
     "slug": "palakkad",
-    "count": 1
+    "count": 5
   },
   {
     "canonical": "Palwal",
     "slug": "palwal",
-    "count": 4
+    "count": 3
+  },
+  {
+    "canonical": "Panaji",
+    "slug": "panaji",
+    "count": 1
   },
   {
     "canonical": "Patiala",
     "slug": "patiala",
-    "count": 1
+    "count": 3
   },
   {
     "canonical": "Patna",
     "slug": "patna",
-    "count": 39
+    "count": 56
   },
   {
     "canonical": "Perambalur",
     "slug": "perambalur",
+    "count": 2
+  },
+  {
+    "canonical": "Phalodi",
+    "slug": "phalodi",
     "count": 1
   },
   {
     "canonical": "Puducherry",
     "slug": "puducherry",
-    "count": 5
+    "count": 6
+  },
+  {
+    "canonical": "Pudukkottai",
+    "slug": "pudukkottai",
+    "count": 1
   },
   {
     "canonical": "Pune",
     "slug": "pune",
-    "count": 50
+    "count": 56
+  },
+  {
+    "canonical": "Raebareli",
+    "slug": "raebareli",
+    "count": 1
   },
   {
     "canonical": "Raipur",
@@ -485,28 +780,33 @@ export const CITIES: LocationSummary[] = [
     "count": 20
   },
   {
+    "canonical": "Rajgarh",
+    "slug": "rajgarh",
+    "count": 1
+  },
+  {
     "canonical": "Rajkot",
     "slug": "rajkot",
-    "count": 27
+    "count": 36
   },
   {
     "canonical": "Rajpura",
     "slug": "rajpura",
-    "count": 2
+    "count": 8
+  },
+  {
+    "canonical": "Ramnagar",
+    "slug": "ramnagar",
+    "count": 1
   },
   {
     "canonical": "Ranchi",
     "slug": "ranchi",
-    "count": 7
+    "count": 15
   },
   {
     "canonical": "Rewari",
     "slug": "rewari",
-    "count": 2
-  },
-  {
-    "canonical": "Rohtak",
-    "slug": "rohtak",
     "count": 1
   },
   {
@@ -522,7 +822,7 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Salem",
     "slug": "salem",
-    "count": 5
+    "count": 6
   },
   {
     "canonical": "Sanand",
@@ -535,14 +835,34 @@ export const CITIES: LocationSummary[] = [
     "count": 1
   },
   {
+    "canonical": "Sehore",
+    "slug": "sehore",
+    "count": 1
+  },
+  {
+    "canonical": "Seoni",
+    "slug": "seoni",
+    "count": 2
+  },
+  {
+    "canonical": "Shajapur",
+    "slug": "shajapur",
+    "count": 1
+  },
+  {
     "canonical": "Shamli",
     "slug": "shamli",
     "count": 1
   },
   {
+    "canonical": "Shimla",
+    "slug": "shimla",
+    "count": 1
+  },
+  {
     "canonical": "Shivamogga",
     "slug": "shivamogga",
-    "count": 4
+    "count": 5
   },
   {
     "canonical": "Siliguri",
@@ -555,6 +875,21 @@ export const CITIES: LocationSummary[] = [
     "count": 1
   },
   {
+    "canonical": "Sirohi",
+    "slug": "sirohi",
+    "count": 1
+  },
+  {
+    "canonical": "Sitamarhi",
+    "slug": "sitamarhi",
+    "count": 1
+  },
+  {
+    "canonical": "Sitapur",
+    "slug": "sitapur",
+    "count": 1
+  },
+  {
     "canonical": "Sivaganga",
     "slug": "sivaganga",
     "count": 1
@@ -562,22 +897,62 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Solapur",
     "slug": "solapur",
-    "count": 3
+    "count": 7
   },
   {
     "canonical": "Sonipat",
     "slug": "sonipat",
-    "count": 7
+    "count": 2
+  },
+  {
+    "canonical": "South Goa",
+    "slug": "south-goa",
+    "count": 4
+  },
+  {
+    "canonical": "Sriperumbudur",
+    "slug": "sriperumbudur",
+    "count": 1
+  },
+  {
+    "canonical": "Sultanpur",
+    "slug": "sultanpur",
+    "count": 1
   },
   {
     "canonical": "Surat",
     "slug": "surat",
-    "count": 15
+    "count": 13
   },
   {
-    "canonical": "Tepla",
-    "slug": "tepla",
-    "count": 4
+    "canonical": "Thiruvananthapuram",
+    "slug": "thiruvananthapuram",
+    "count": 5
+  },
+  {
+    "canonical": "Thrippunithura",
+    "slug": "thrippunithura",
+    "count": 1
+  },
+  {
+    "canonical": "Thrissur",
+    "slug": "thrissur",
+    "count": 1
+  },
+  {
+    "canonical": "Tikamgarh",
+    "slug": "tikamgarh",
+    "count": 1
+  },
+  {
+    "canonical": "Tiruchirappalli",
+    "slug": "tiruchirappalli",
+    "count": 6
+  },
+  {
+    "canonical": "Tirunelveli",
+    "slug": "tirunelveli",
+    "count": 2
   },
   {
     "canonical": "Tirupati",
@@ -587,37 +962,72 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Tiruppur",
     "slug": "tiruppur",
-    "count": 2
+    "count": 3
+  },
+  {
+    "canonical": "Tiruvallur",
+    "slug": "tiruvallur",
+    "count": 1
   },
   {
     "canonical": "Tumakuru",
     "slug": "tumakuru",
-    "count": 1
+    "count": 12
   },
   {
     "canonical": "Tumkur",
     "slug": "tumkur",
+    "count": 1
+  },
+  {
+    "canonical": "Udupi",
+    "slug": "udupi",
+    "count": 4
+  },
+  {
+    "canonical": "Ujjain",
+    "slug": "ujjain",
     "count": 2
   },
   {
     "canonical": "Vadodara",
     "slug": "vadodara",
-    "count": 3
+    "count": 5
+  },
+  {
+    "canonical": "Vaishali",
+    "slug": "vaishali",
+    "count": 2
   },
   {
     "canonical": "Valsad",
     "slug": "valsad",
-    "count": 3
+    "count": 4
   },
   {
     "canonical": "Varanasi",
     "slug": "varanasi",
+    "count": 15
+  },
+  {
+    "canonical": "Vasco Da Gama",
+    "slug": "vasco-da-gama",
+    "count": 3
+  },
+  {
+    "canonical": "Vellore",
+    "slug": "vellore",
+    "count": 2
+  },
+  {
+    "canonical": "Vijayapura",
+    "slug": "vijayapura",
     "count": 4
   },
   {
     "canonical": "Vijayawada",
     "slug": "vijayawada",
-    "count": 50
+    "count": 47
   },
   {
     "canonical": "Villupuram",
@@ -627,7 +1037,17 @@ export const CITIES: LocationSummary[] = [
   {
     "canonical": "Visakhapatnam",
     "slug": "visakhapatnam",
-    "count": 24
+    "count": 29
+  },
+  {
+    "canonical": "Wanaparthy",
+    "slug": "wanaparthy",
+    "count": 1
+  },
+  {
+    "canonical": "Yavatmal",
+    "slug": "yavatmal",
+    "count": 1
   }
 ];
 
@@ -635,17 +1055,17 @@ export const STATES: LocationSummary[] = [
   {
     "canonical": "Andhra Pradesh",
     "slug": "andhra-pradesh",
-    "count": 94
+    "count": 102
   },
   {
     "canonical": "Assam",
     "slug": "assam",
-    "count": 15
+    "count": 23
   },
   {
     "canonical": "Bihar",
     "slug": "bihar",
-    "count": 39
+    "count": 69
   },
   {
     "canonical": "Chandigarh",
@@ -665,101 +1085,116 @@ export const STATES: LocationSummary[] = [
   {
     "canonical": "Delhi",
     "slug": "delhi",
-    "count": 60
+    "count": 48
   },
   {
     "canonical": "Goa",
     "slug": "goa",
-    "count": 14
+    "count": 26
   },
   {
     "canonical": "Gujarat",
     "slug": "gujarat",
-    "count": 122
+    "count": 173
   },
   {
     "canonical": "Haryana",
     "slug": "haryana",
-    "count": 170
+    "count": 84
+  },
+  {
+    "canonical": "Himachal Pradesh",
+    "slug": "himachal-pradesh",
+    "count": 1
+  },
+  {
+    "canonical": "Jammu And Kashmir",
+    "slug": "jammu-and-kashmir",
+    "count": 2
   },
   {
     "canonical": "Jharkhand",
     "slug": "jharkhand",
-    "count": 7
+    "count": 24
   },
   {
     "canonical": "Karnataka",
     "slug": "karnataka",
-    "count": 637
+    "count": 849
   },
   {
     "canonical": "Kerala",
     "slug": "kerala",
-    "count": 22
+    "count": 46
   },
   {
     "canonical": "Madhya Pradesh",
     "slug": "madhya-pradesh",
-    "count": 46
+    "count": 104
   },
   {
     "canonical": "Maharashtra",
     "slug": "maharashtra",
-    "count": 194
+    "count": 250
   },
   {
     "canonical": "Odisha",
     "slug": "odisha",
-    "count": 23
+    "count": 47
   },
   {
     "canonical": "Puducherry",
     "slug": "puducherry",
-    "count": 5
+    "count": 6
   },
   {
     "canonical": "Punjab",
     "slug": "punjab",
-    "count": 23
+    "count": 33
   },
   {
     "canonical": "Rajasthan",
     "slug": "rajasthan",
-    "count": 45
+    "count": 33
   },
   {
     "canonical": "Tamil Nadu",
     "slug": "tamil-nadu",
-    "count": 142
+    "count": 219
   },
   {
     "canonical": "Telangana",
     "slug": "telangana",
-    "count": 140
+    "count": 198
   },
   {
     "canonical": "Uttar Pradesh",
     "slug": "uttar-pradesh",
-    "count": 175
+    "count": 121
   },
   {
     "canonical": "Uttarakhand",
     "slug": "uttarakhand",
-    "count": 3
+    "count": 19
   },
   {
     "canonical": "West Bengal",
     "slug": "west-bengal",
-    "count": 52
+    "count": 49
   }
 ];
 
 export const CITIES_BY_TYPE: LocationsByType = {
   "PEB": [
     {
+      "canonical": "Agra",
+      "slug": "agra",
+      "count": 1
+    },
+    {
       "canonical": "Ahmedabad",
       "slug": "ahmedabad",
-      "count": 40
+      "count": 55
     },
     {
       "canonical": "Ahmednagar",
@@ -767,14 +1202,34 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 2
     },
     {
+      "canonical": "Akola",
+      "slug": "akola",
+      "count": 1
+    },
+    {
       "canonical": "Anantapur",
       "slug": "anantapur",
-      "count": 3
+      "count": 7
     },
     {
       "canonical": "Aurangabad",
       "slug": "aurangabad",
       "count": 6
+    },
+    {
+      "canonical": "Baghpat",
+      "slug": "baghpat",
+      "count": 1
+    },
+    {
+      "canonical": "Ballari",
+      "slug": "ballari",
+      "count": 1
+    },
+    {
+      "canonical": "Balrampur",
+      "slug": "balrampur",
+      "count": 1
     },
     {
       "canonical": "Barabanki",
@@ -789,27 +1244,42 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Bengaluru",
       "slug": "bengaluru",
-      "count": 343
+      "count": 399
+    },
+    {
+      "canonical": "Bhagalpur",
+      "slug": "bhagalpur",
+      "count": 2
+    },
+    {
+      "canonical": "Bhavnagar",
+      "slug": "bhavnagar",
+      "count": 1
     },
     {
       "canonical": "Bhiwadi",
       "slug": "bhiwadi",
-      "count": 8
+      "count": 1
     },
     {
       "canonical": "Bhiwandi",
       "slug": "bhiwandi",
-      "count": 43
+      "count": 40
     },
     {
       "canonical": "Bhopal",
       "slug": "bhopal",
-      "count": 6
+      "count": 16
     },
     {
       "canonical": "Bhubaneswar",
       "slug": "bhubaneswar",
-      "count": 5
+      "count": 8
+    },
+    {
+      "canonical": "Burhanpur",
+      "slug": "burhanpur",
+      "count": 2
     },
     {
       "canonical": "Chandauli",
@@ -817,49 +1287,79 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Chengalpattu",
+      "slug": "chengalpattu",
+      "count": 2
+    },
+    {
       "canonical": "Chennai",
       "slug": "chennai",
-      "count": 40
+      "count": 55
     },
     {
       "canonical": "Chhatrapati Sambhajinagar / Aurangabad",
       "slug": "chhatrapati-sambhajinagar--aurangabad",
+      "count": 5
+    },
+    {
+      "canonical": "Chhindwara",
+      "slug": "chhindwara",
+      "count": 1
+    },
+    {
+      "canonical": "Chitradurga",
+      "slug": "chitradurga",
       "count": 1
     },
     {
       "canonical": "Coimbatore",
       "slug": "coimbatore",
-      "count": 19
+      "count": 21
     },
     {
       "canonical": "Cuttack",
       "slug": "cuttack",
-      "count": 4
+      "count": 16
     },
     {
       "canonical": "Dadri",
       "slug": "dadri",
-      "count": 9
+      "count": 4
     },
     {
-      "canonical": "Dahej",
-      "slug": "dahej",
+      "canonical": "Davanagere",
+      "slug": "davanagere",
+      "count": 1
+    },
+    {
+      "canonical": "Dehradun",
+      "slug": "dehradun",
       "count": 3
     },
     {
       "canonical": "Delhi",
       "slug": "delhi",
-      "count": 23
+      "count": 16
     },
     {
-      "canonical": "Dharuhera",
-      "slug": "dharuhera",
-      "count": 4
+      "canonical": "Dewas",
+      "slug": "dewas",
+      "count": 3
+    },
+    {
+      "canonical": "Dhanbad",
+      "slug": "dhanbad",
+      "count": 1
+    },
+    {
+      "canonical": "Dharwad",
+      "slug": "dharwad",
+      "count": 20
     },
     {
       "canonical": "Ernakulam",
       "slug": "ernakulam",
-      "count": 8
+      "count": 10
     },
     {
       "canonical": "Faridabad",
@@ -869,7 +1369,7 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Ghaziabad",
       "slug": "ghaziabad",
-      "count": 37
+      "count": 1
     },
     {
       "canonical": "Goa",
@@ -877,14 +1377,24 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Greater Noida",
+      "slug": "greater-noida",
+      "count": 2
+    },
+    {
+      "canonical": "Guna",
+      "slug": "guna",
+      "count": 1
+    },
+    {
       "canonical": "Guntur",
       "slug": "guntur",
-      "count": 7
+      "count": 4
     },
     {
       "canonical": "Gurugram",
       "slug": "gurugram",
-      "count": 111
+      "count": 50
     },
     {
       "canonical": "Guwahati",
@@ -894,7 +1404,7 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Gwalior",
       "slug": "gwalior",
-      "count": 2
+      "count": 1
     },
     {
       "canonical": "Hapur",
@@ -902,24 +1412,39 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 2
     },
     {
+      "canonical": "Harda",
+      "slug": "harda",
+      "count": 1
+    },
+    {
+      "canonical": "Haridwar",
+      "slug": "haridwar",
+      "count": 1
+    },
+    {
       "canonical": "Hosur",
       "slug": "hosur",
-      "count": 22
+      "count": 24
     },
     {
       "canonical": "Hubli",
       "slug": "hubli",
-      "count": 5
+      "count": 8
     },
     {
       "canonical": "Hyderabad",
       "slug": "hyderabad",
-      "count": 123
+      "count": 159
     },
     {
       "canonical": "Indore",
       "slug": "indore",
-      "count": 21
+      "count": 27
+    },
+    {
+      "canonical": "Itarsi",
+      "slug": "itarsi",
+      "count": 1
     },
     {
       "canonical": "Jabalpur",
@@ -929,17 +1454,32 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Jaipur",
       "slug": "jaipur",
-      "count": 27
+      "count": 16
+    },
+    {
+      "canonical": "Jalandhar",
+      "slug": "jalandhar",
+      "count": 1
     },
     {
       "canonical": "Jalgaon",
       "slug": "jalgaon",
+      "count": 2
+    },
+    {
+      "canonical": "Jamnagar",
+      "slug": "jamnagar",
       "count": 1
+    },
+    {
+      "canonical": "Jamshedpur",
+      "slug": "jamshedpur",
+      "count": 6
     },
     {
       "canonical": "Jodhpur",
       "slug": "jodhpur",
-      "count": 6
+      "count": 4
     },
     {
       "canonical": "Jorhat",
@@ -947,14 +1487,29 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 2
     },
     {
+      "canonical": "Kakinada",
+      "slug": "kakinada",
+      "count": 1
+    },
+    {
       "canonical": "Kanpur",
       "slug": "kanpur",
-      "count": 3
+      "count": 7
     },
     {
       "canonical": "Karnal",
       "slug": "karnal",
-      "count": 3
+      "count": 1
+    },
+    {
+      "canonical": "Kashipur",
+      "slug": "kashipur",
+      "count": 1
+    },
+    {
+      "canonical": "Khandwa",
+      "slug": "khandwa",
+      "count": 2
     },
     {
       "canonical": "Kharagpur",
@@ -964,17 +1519,17 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Kheda",
       "slug": "kheda",
-      "count": 1
+      "count": 5
     },
     {
       "canonical": "Kochi",
       "slug": "kochi",
-      "count": 10
+      "count": 15
     },
     {
       "canonical": "Kolar",
       "slug": "kolar",
-      "count": 9
+      "count": 4
     },
     {
       "canonical": "Kolhapur",
@@ -984,7 +1539,7 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Kolkata",
       "slug": "kolkata",
-      "count": 43
+      "count": 40
     },
     {
       "canonical": "Kollam",
@@ -992,24 +1547,34 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Krishnagiri",
+      "slug": "krishnagiri",
+      "count": 2
+    },
+    {
+      "canonical": "Lakhimpur Kheri",
+      "slug": "lakhimpur-kheri",
+      "count": 1
+    },
+    {
+      "canonical": "Latur",
+      "slug": "latur",
+      "count": 2
+    },
+    {
       "canonical": "Lucknow",
       "slug": "lucknow",
-      "count": 49
+      "count": 23
     },
     {
       "canonical": "Ludhiana",
       "slug": "ludhiana",
-      "count": 9
+      "count": 10
     },
     {
       "canonical": "Madurai",
       "slug": "madurai",
-      "count": 5
-    },
-    {
-      "canonical": "Manesar",
-      "slug": "manesar",
-      "count": 2
+      "count": 6
     },
     {
       "canonical": "Mangaluru",
@@ -1019,6 +1584,11 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Medchal",
       "slug": "medchal",
+      "count": 2
+    },
+    {
+      "canonical": "Medininagar",
+      "slug": "medininagar",
       "count": 1
     },
     {
@@ -1029,7 +1599,7 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Mumbai",
       "slug": "mumbai",
-      "count": 3
+      "count": 5
     },
     {
       "canonical": "Mundra",
@@ -1039,12 +1609,22 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Mysore",
       "slug": "mysore",
-      "count": 6
+      "count": 4
     },
     {
       "canonical": "Nagpur",
       "slug": "nagpur",
-      "count": 15
+      "count": 20
+    },
+    {
+      "canonical": "Nalanda",
+      "slug": "nalanda",
+      "count": 1
+    },
+    {
+      "canonical": "Nanded",
+      "slug": "nanded",
+      "count": 1
     },
     {
       "canonical": "Narmadapuram",
@@ -1052,19 +1632,24 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Nashik",
+      "slug": "nashik",
+      "count": 7
+    },
+    {
       "canonical": "Navi Mumbai",
       "slug": "navi-mumbai",
-      "count": 24
+      "count": 27
     },
     {
       "canonical": "Nellore",
       "slug": "nellore",
-      "count": 2
+      "count": 3
     },
     {
       "canonical": "Noida",
       "slug": "noida",
-      "count": 18
+      "count": 4
     },
     {
       "canonical": "Palakkad",
@@ -1074,27 +1659,47 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Palwal",
       "slug": "palwal",
-      "count": 4
+      "count": 3
     },
     {
       "canonical": "Patiala",
       "slug": "patiala",
-      "count": 1
+      "count": 2
     },
     {
       "canonical": "Patna",
       "slug": "patna",
-      "count": 27
+      "count": 32
     },
     {
       "canonical": "Perambalur",
       "slug": "perambalur",
+      "count": 2
+    },
+    {
+      "canonical": "Phalodi",
+      "slug": "phalodi",
+      "count": 1
+    },
+    {
+      "canonical": "Puducherry",
+      "slug": "puducherry",
+      "count": 1
+    },
+    {
+      "canonical": "Pudukkottai",
+      "slug": "pudukkottai",
       "count": 1
     },
     {
       "canonical": "Pune",
       "slug": "pune",
-      "count": 36
+      "count": 41
+    },
+    {
+      "canonical": "Raebareli",
+      "slug": "raebareli",
+      "count": 1
     },
     {
       "canonical": "Raipur",
@@ -1104,26 +1709,21 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Rajkot",
       "slug": "rajkot",
-      "count": 11
+      "count": 17
     },
     {
       "canonical": "Rajpura",
       "slug": "rajpura",
-      "count": 2
+      "count": 8
     },
     {
       "canonical": "Ranchi",
       "slug": "ranchi",
-      "count": 7
+      "count": 11
     },
     {
       "canonical": "Rewari",
       "slug": "rewari",
-      "count": 2
-    },
-    {
-      "canonical": "Rohtak",
-      "slug": "rohtak",
       "count": 1
     },
     {
@@ -1152,19 +1752,49 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Sehore",
+      "slug": "sehore",
+      "count": 1
+    },
+    {
+      "canonical": "Seoni",
+      "slug": "seoni",
+      "count": 1
+    },
+    {
+      "canonical": "Shajapur",
+      "slug": "shajapur",
+      "count": 1
+    },
+    {
       "canonical": "Siliguri",
       "slug": "siliguri",
       "count": 1
     },
     {
+      "canonical": "Sitamarhi",
+      "slug": "sitamarhi",
+      "count": 1
+    },
+    {
       "canonical": "Solapur",
       "slug": "solapur",
-      "count": 3
+      "count": 5
     },
     {
       "canonical": "Sonipat",
       "slug": "sonipat",
-      "count": 7
+      "count": 2
+    },
+    {
+      "canonical": "South Goa",
+      "slug": "south-goa",
+      "count": 2
+    },
+    {
+      "canonical": "Sriperumbudur",
+      "slug": "sriperumbudur",
+      "count": 1
     },
     {
       "canonical": "Surat",
@@ -1172,9 +1802,19 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 5
     },
     {
-      "canonical": "Tepla",
-      "slug": "tepla",
-      "count": 4
+      "canonical": "Thiruvananthapuram",
+      "slug": "thiruvananthapuram",
+      "count": 1
+    },
+    {
+      "canonical": "Tikamgarh",
+      "slug": "tikamgarh",
+      "count": 1
+    },
+    {
+      "canonical": "Tiruchirappalli",
+      "slug": "tiruchirappalli",
+      "count": 3
     },
     {
       "canonical": "Tirupati",
@@ -1187,14 +1827,29 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Tiruvallur",
+      "slug": "tiruvallur",
+      "count": 1
+    },
+    {
       "canonical": "Tumakuru",
       "slug": "tumakuru",
-      "count": 1
+      "count": 7
     },
     {
       "canonical": "Tumkur",
       "slug": "tumkur",
-      "count": 2
+      "count": 1
+    },
+    {
+      "canonical": "Udupi",
+      "slug": "udupi",
+      "count": 1
+    },
+    {
+      "canonical": "Ujjain",
+      "slug": "ujjain",
+      "count": 1
     },
     {
       "canonical": "Vadodara",
@@ -1202,40 +1857,70 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 2
     },
     {
+      "canonical": "Vaishali",
+      "slug": "vaishali",
+      "count": 1
+    },
+    {
       "canonical": "Valsad",
       "slug": "valsad",
-      "count": 3
+      "count": 4
     },
     {
       "canonical": "Varanasi",
       "slug": "varanasi",
-      "count": 3
+      "count": 5
+    },
+    {
+      "canonical": "Vasco Da Gama",
+      "slug": "vasco-da-gama",
+      "count": 2
+    },
+    {
+      "canonical": "Vellore",
+      "slug": "vellore",
+      "count": 1
+    },
+    {
+      "canonical": "Vijayapura",
+      "slug": "vijayapura",
+      "count": 1
     },
     {
       "canonical": "Vijayawada",
       "slug": "vijayawada",
-      "count": 17
+      "count": 13
     },
     {
       "canonical": "Visakhapatnam",
       "slug": "visakhapatnam",
-      "count": 10
+      "count": 12
+    },
+    {
+      "canonical": "Yavatmal",
+      "slug": "yavatmal",
+      "count": 1
     }
   ],
   "RCC": [
     {
-      "canonical": "Ahmedabad",
-      "slug": "ahmedabad",
-      "count": 7
+      "canonical": "Agra",
+      "slug": "agra",
+      "count": 1
     },
     {
-      "canonical": "Aligarh",
-      "slug": "aligarh",
-      "count": 2
+      "canonical": "Ahmedabad",
+      "slug": "ahmedabad",
+      "count": 12
     },
     {
       "canonical": "Ambala",
       "slug": "ambala",
+      "count": 1
+    },
+    {
+      "canonical": "Ambattur",
+      "slug": "ambattur",
       "count": 1
     },
     {
@@ -1244,14 +1929,34 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Araria",
+      "slug": "araria",
+      "count": 1
+    },
+    {
+      "canonical": "Bareilly",
+      "slug": "bareilly",
+      "count": 1
+    },
+    {
+      "canonical": "Barpeta",
+      "slug": "barpeta",
+      "count": 1
+    },
+    {
       "canonical": "Bengaluru",
       "slug": "bengaluru",
-      "count": 176
+      "count": 198
     },
     {
       "canonical": "Bhiwandi",
       "slug": "bhiwandi",
       "count": 8
+    },
+    {
+      "canonical": "Bhiwani",
+      "slug": "bhiwani",
+      "count": 1
     },
     {
       "canonical": "Bhopal",
@@ -1261,7 +1966,17 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Bhubaneswar",
       "slug": "bhubaneswar",
-      "count": 4
+      "count": 6
+    },
+    {
+      "canonical": "Bikaner",
+      "slug": "bikaner",
+      "count": 1
+    },
+    {
+      "canonical": "Buldhana",
+      "slug": "buldhana",
+      "count": 1
     },
     {
       "canonical": "Chandigarh",
@@ -1269,19 +1984,44 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 4
     },
     {
+      "canonical": "Chatra",
+      "slug": "chatra",
+      "count": 1
+    },
+    {
       "canonical": "Chennai",
       "slug": "chennai",
-      "count": 4
+      "count": 19
     },
     {
       "canonical": "Coimbatore",
       "slug": "coimbatore",
+      "count": 5
+    },
+    {
+      "canonical": "Cuttack",
+      "slug": "cuttack",
+      "count": 3
+    },
+    {
+      "canonical": "Dehradun",
+      "slug": "dehradun",
       "count": 3
     },
     {
       "canonical": "Delhi",
       "slug": "delhi",
-      "count": 15
+      "count": 10
+    },
+    {
+      "canonical": "Dharwad",
+      "slug": "dharwad",
+      "count": 1
+    },
+    {
+      "canonical": "Didwana-kuchaman",
+      "slug": "didwana-kuchaman",
+      "count": 1
     },
     {
       "canonical": "Faridabad",
@@ -1294,19 +2034,24 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 4
     },
     {
+      "canonical": "Ghazipur",
+      "slug": "ghazipur",
+      "count": 1
+    },
+    {
       "canonical": "Goa",
       "slug": "goa",
       "count": 1
     },
     {
-      "canonical": "Guntur",
-      "slug": "guntur",
-      "count": 1
-    },
-    {
       "canonical": "Gurugram",
       "slug": "gurugram",
-      "count": 17
+      "count": 10
+    },
+    {
+      "canonical": "Guwahati",
+      "slug": "guwahati",
+      "count": 2
     },
     {
       "canonical": "Hosur",
@@ -1316,27 +2061,37 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Hubli",
       "slug": "hubli",
-      "count": 2
+      "count": 6
     },
     {
       "canonical": "Hyderabad",
       "slug": "hyderabad",
-      "count": 10
+      "count": 16
     },
     {
       "canonical": "Indore",
       "slug": "indore",
-      "count": 8
+      "count": 10
     },
     {
       "canonical": "Jaipur",
       "slug": "jaipur",
-      "count": 3
+      "count": 1
     },
     {
       "canonical": "Jalandhar",
       "slug": "jalandhar",
+      "count": 3
+    },
+    {
+      "canonical": "Jammu",
+      "slug": "jammu",
       "count": 1
+    },
+    {
+      "canonical": "Jodhpur",
+      "slug": "jodhpur",
+      "count": 2
     },
     {
       "canonical": "Kanpur",
@@ -1347,6 +2102,11 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "canonical": "Karnal",
       "slug": "karnal",
       "count": 2
+    },
+    {
+      "canonical": "Kochi",
+      "slug": "kochi",
+      "count": 1
     },
     {
       "canonical": "Kolar",
@@ -1361,7 +2121,12 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Kolkata",
       "slug": "kolkata",
-      "count": 3
+      "count": 2
+    },
+    {
+      "canonical": "Kozhikode",
+      "slug": "kozhikode",
+      "count": 1
     },
     {
       "canonical": "Krishnagiri",
@@ -1374,9 +2139,14 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Latur",
+      "slug": "latur",
+      "count": 1
+    },
+    {
       "canonical": "Lucknow",
       "slug": "lucknow",
-      "count": 22
+      "count": 21
     },
     {
       "canonical": "Madurai",
@@ -1386,12 +2156,17 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Mangaluru",
       "slug": "mangaluru",
-      "count": 3
+      "count": 6
     },
     {
       "canonical": "Mapusa",
       "slug": "mapusa",
-      "count": 2
+      "count": 3
+    },
+    {
+      "canonical": "Mohali",
+      "slug": "mohali",
+      "count": 1
     },
     {
       "canonical": "Mumbai",
@@ -1404,9 +2179,24 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 1
     },
     {
+      "canonical": "Nagpur",
+      "slug": "nagpur",
+      "count": 1
+    },
+    {
+      "canonical": "Nashik",
+      "slug": "nashik",
+      "count": 2
+    },
+    {
       "canonical": "Navi Mumbai",
       "slug": "navi-mumbai",
       "count": 4
+    },
+    {
+      "canonical": "Nellore",
+      "slug": "nellore",
+      "count": 2
     },
     {
       "canonical": "New Delhi",
@@ -1424,9 +2214,14 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 9
     },
     {
+      "canonical": "Palakkad",
+      "slug": "palakkad",
+      "count": 1
+    },
+    {
       "canonical": "Patna",
       "slug": "patna",
-      "count": 4
+      "count": 6
     },
     {
       "canonical": "Puducherry",
@@ -1436,7 +2231,7 @@ export const CITIES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Pune",
       "slug": "pune",
-      "count": 1
+      "count": 2
     },
     {
       "canonical": "Raipur",
@@ -1449,8 +2244,18 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 13
     },
     {
+      "canonical": "Ranchi",
+      "slug": "ranchi",
+      "count": 1
+    },
+    {
       "canonical": "Shamli",
       "slug": "shamli",
+      "count": 1
+    },
+    {
+      "canonical": "Shimla",
+      "slug": "shimla",
       "count": 1
     },
     {
@@ -1459,9 +2264,29 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 2
     },
     {
+      "canonical": "South Goa",
+      "slug": "south-goa",
+      "count": 1
+    },
+    {
       "canonical": "Surat",
       "slug": "surat",
-      "count": 6
+      "count": 4
+    },
+    {
+      "canonical": "Thiruvananthapuram",
+      "slug": "thiruvananthapuram",
+      "count": 1
+    },
+    {
+      "canonical": "Tiruchirappalli",
+      "slug": "tiruchirappalli",
+      "count": 1
+    },
+    {
+      "canonical": "Tirunelveli",
+      "slug": "tirunelveli",
+      "count": 1
     },
     {
       "canonical": "Tirupati",
@@ -1469,14 +2294,39 @@ export const CITIES_BY_TYPE: LocationsByType = {
       "count": 2
     },
     {
+      "canonical": "Tiruppur",
+      "slug": "tiruppur",
+      "count": 1
+    },
+    {
+      "canonical": "Udupi",
+      "slug": "udupi",
+      "count": 1
+    },
+    {
+      "canonical": "Varanasi",
+      "slug": "varanasi",
+      "count": 4
+    },
+    {
+      "canonical": "Vasco Da Gama",
+      "slug": "vasco-da-gama",
+      "count": 1
+    },
+    {
+      "canonical": "Vellore",
+      "slug": "vellore",
+      "count": 1
+    },
+    {
       "canonical": "Vijayawada",
       "slug": "vijayawada",
-      "count": 21
+      "count": 18
     },
     {
       "canonical": "Visakhapatnam",
       "slug": "visakhapatnam",
-      "count": 2
+      "count": 3
     }
   ]
 };
@@ -1486,7 +2336,7 @@ export const STATES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Andhra Pradesh",
       "slug": "andhra-pradesh",
-      "count": 40
+      "count": 41
     },
     {
       "canonical": "Assam",
@@ -1496,7 +2346,7 @@ export const STATES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Bihar",
       "slug": "bihar",
-      "count": 27
+      "count": 37
     },
     {
       "canonical": "Chhattisgarh",
@@ -1506,99 +2356,109 @@ export const STATES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Delhi",
       "slug": "delhi",
-      "count": 23
+      "count": 16
     },
     {
       "canonical": "Goa",
       "slug": "goa",
-      "count": 1
+      "count": 5
     },
     {
       "canonical": "Gujarat",
       "slug": "gujarat",
-      "count": 69
+      "count": 94
     },
     {
       "canonical": "Haryana",
       "slug": "haryana",
-      "count": 136
+      "count": 59
     },
     {
       "canonical": "Jharkhand",
       "slug": "jharkhand",
-      "count": 7
+      "count": 19
     },
     {
       "canonical": "Karnataka",
       "slug": "karnataka",
-      "count": 379
+      "count": 461
     },
     {
       "canonical": "Kerala",
       "slug": "kerala",
-      "count": 20
+      "count": 28
     },
     {
       "canonical": "Madhya Pradesh",
       "slug": "madhya-pradesh",
-      "count": 33
+      "count": 64
     },
     {
       "canonical": "Maharashtra",
       "slug": "maharashtra",
-      "count": 134
+      "count": 166
     },
     {
       "canonical": "Odisha",
       "slug": "odisha",
-      "count": 9
+      "count": 24
+    },
+    {
+      "canonical": "Puducherry",
+      "slug": "puducherry",
+      "count": 1
     },
     {
       "canonical": "Punjab",
       "slug": "punjab",
-      "count": 22
+      "count": 27
     },
     {
       "canonical": "Rajasthan",
       "slug": "rajasthan",
-      "count": 41
+      "count": 22
     },
     {
       "canonical": "Tamil Nadu",
       "slug": "tamil-nadu",
-      "count": 91
+      "count": 122
     },
     {
       "canonical": "Telangana",
       "slug": "telangana",
-      "count": 124
+      "count": 161
     },
     {
       "canonical": "Uttar Pradesh",
       "slug": "uttar-pradesh",
-      "count": 123
+      "count": 55
     },
     {
       "canonical": "Uttarakhand",
       "slug": "uttarakhand",
-      "count": 2
+      "count": 7
     },
     {
       "canonical": "West Bengal",
       "slug": "west-bengal",
-      "count": 45
+      "count": 42
     }
   ],
   "RCC": [
     {
       "canonical": "Andhra Pradesh",
       "slug": "andhra-pradesh",
-      "count": 27
+      "count": 26
+    },
+    {
+      "canonical": "Assam",
+      "slug": "assam",
+      "count": 3
     },
     {
       "canonical": "Bihar",
       "slug": "bihar",
-      "count": 4
+      "count": 7
     },
     {
       "canonical": "Chandigarh",
@@ -1613,42 +2473,62 @@ export const STATES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Delhi",
       "slug": "delhi",
-      "count": 16
+      "count": 11
     },
     {
       "canonical": "Goa",
       "slug": "goa",
-      "count": 12
+      "count": 15
     },
     {
       "canonical": "Gujarat",
       "slug": "gujarat",
-      "count": 26
+      "count": 29
     },
     {
       "canonical": "Haryana",
       "slug": "haryana",
-      "count": 21
+      "count": 15
+    },
+    {
+      "canonical": "Himachal Pradesh",
+      "slug": "himachal-pradesh",
+      "count": 1
+    },
+    {
+      "canonical": "Jammu And Kashmir",
+      "slug": "jammu-and-kashmir",
+      "count": 1
+    },
+    {
+      "canonical": "Jharkhand",
+      "slug": "jharkhand",
+      "count": 2
     },
     {
       "canonical": "Karnataka",
       "slug": "karnataka",
-      "count": 187
+      "count": 218
+    },
+    {
+      "canonical": "Kerala",
+      "slug": "kerala",
+      "count": 4
     },
     {
       "canonical": "Madhya Pradesh",
       "slug": "madhya-pradesh",
-      "count": 9
+      "count": 11
     },
     {
       "canonical": "Maharashtra",
       "slug": "maharashtra",
-      "count": 21
+      "count": 27
     },
     {
       "canonical": "Odisha",
       "slug": "odisha",
-      "count": 4
+      "count": 9
     },
     {
       "canonical": "Puducherry",
@@ -1658,32 +2538,37 @@ export const STATES_BY_TYPE: LocationsByType = {
     {
       "canonical": "Punjab",
       "slug": "punjab",
-      "count": 1
+      "count": 4
     },
     {
       "canonical": "Rajasthan",
       "slug": "rajasthan",
-      "count": 3
+      "count": 5
     },
     {
       "canonical": "Tamil Nadu",
       "slug": "tamil-nadu",
-      "count": 11
+      "count": 33
     },
     {
       "canonical": "Telangana",
       "slug": "telangana",
-      "count": 10
+      "count": 16
     },
     {
       "canonical": "Uttar Pradesh",
       "slug": "uttar-pradesh",
-      "count": 33
+      "count": 37
+    },
+    {
+      "canonical": "Uttarakhand",
+      "slug": "uttarakhand",
+      "count": 3
     },
     {
       "canonical": "West Bengal",
       "slug": "west-bengal",
-      "count": 3
+      "count": 2
     }
   ]
 };
@@ -1691,9 +2576,37 @@ export const STATES_BY_TYPE: LocationsByType = {
 // Only micromarkets past MICROMARKET_MIN_LISTINGS in scripts/lib/locations.mjs.
 export const MICROMARKETS: MicromarketSummary[] = [
   {
+    "canonical": "Adaragunchi",
+    "slug": "adaragunchi",
+    "count": 23,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
+  },
+  {
+    "canonical": "Aluva",
+    "slug": "aluva",
+    "count": 15,
+    "parentCity": "Ernakulam",
+    "citySlug": "ernakulam"
+  },
+  {
+    "canonical": "Amane",
+    "slug": "amane",
+    "count": 6,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Amravati Road",
+    "slug": "amravati-road",
+    "count": 11,
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
+  },
+  {
     "canonical": "Aslali",
     "slug": "aslali",
-    "count": 11,
+    "count": 17,
     "parentCity": "Ahmedabad",
     "citySlug": "ahmedabad"
   },
@@ -1705,6 +2618,27 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Bagalur",
+    "slug": "bagalur",
+    "count": 10,
+    "parentCity": "Hosur",
+    "citySlug": "hosur"
+  },
+  {
+    "canonical": "Baikampady",
+    "slug": "baikampady",
+    "count": 17,
+    "parentCity": "Mangaluru",
+    "citySlug": "mangaluru"
+  },
+  {
+    "canonical": "Bamanbore",
+    "slug": "bamanbore",
+    "count": 5,
+    "parentCity": "Rajkot",
+    "citySlug": "rajkot"
+  },
+  {
     "canonical": "Bamnoli",
     "slug": "bamnoli",
     "count": 9,
@@ -1712,18 +2646,46 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "delhi"
   },
   {
-    "canonical": "Bannerghatta",
-    "slug": "bannerghatta",
-    "count": 12,
+    "canonical": "Banashankari",
+    "slug": "banashankari",
+    "count": 17,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
-    "canonical": "Begur",
-    "slug": "begur",
-    "count": 26,
+    "canonical": "Bangalore Road",
+    "slug": "bangalore-road",
+    "count": 24,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
+  },
+  {
+    "canonical": "Bannerghatta",
+    "slug": "bannerghatta",
+    "count": 15,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Begumpet",
+    "slug": "begumpet",
+    "count": 7,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Begur",
+    "slug": "begur",
+    "count": 34,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Bhakrota",
+    "slug": "bhakrota",
+    "count": 9,
+    "parentCity": "Jaipur",
+    "citySlug": "jaipur"
   },
   {
     "canonical": "Bharthal",
@@ -1735,58 +2697,79 @@ export const MICROMARKETS: MicromarketSummary[] = [
   {
     "canonical": "Bidadi",
     "slug": "bidadi",
-    "count": 5,
+    "count": 9,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Bidrahalli",
     "slug": "bidrahalli",
-    "count": 38,
+    "count": 54,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Bommanahalli",
     "slug": "bommanahalli",
-    "count": 26,
+    "count": 34,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Bommasandra",
     "slug": "bommasandra",
-    "count": 18,
+    "count": 15,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Budigere",
     "slug": "budigere",
-    "count": 38,
+    "count": 54,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Budihal",
     "slug": "budihal",
-    "count": 21,
+    "count": 28,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Chakan",
     "slug": "chakan",
-    "count": 20,
+    "count": 25,
     "parentCity": "Pune",
     "citySlug": "pune"
   },
   {
+    "canonical": "Changodar",
+    "slug": "changodar",
+    "count": 10,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
     "canonical": "Cheemasandra",
     "slug": "cheemasandra",
-    "count": 38,
+    "count": 54,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Chinchbhuwan",
+    "slug": "chinchbhuwan",
+    "count": 11,
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
+  },
+  {
+    "canonical": "Chinhat",
+    "slug": "chinhat",
+    "count": 7,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
   },
   {
     "canonical": "Chokkahalli",
@@ -1799,8 +2782,15 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "canonical": "Dadri",
     "slug": "dadri",
     "count": 6,
-    "parentCity": "Dadri",
-    "citySlug": "dadri"
+    "parentCity": "Noida",
+    "citySlug": "noida"
+  },
+  {
+    "canonical": "Dakachya",
+    "slug": "dakachya",
+    "count": 14,
+    "parentCity": "Indore",
+    "citySlug": "indore"
   },
   {
     "canonical": "Dankuni",
@@ -1808,6 +2798,13 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "count": 21,
     "parentCity": "Kolkata",
     "citySlug": "kolkata"
+  },
+  {
+    "canonical": "Dapode",
+    "slug": "dapode",
+    "count": 6,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
   },
   {
     "canonical": "Dasanapura",
@@ -1819,16 +2816,51 @@ export const MICROMARKETS: MicromarketSummary[] = [
   {
     "canonical": "Devanahalli",
     "slug": "devanahalli",
-    "count": 51,
+    "count": 56,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Devaryamjal",
     "slug": "devaryamjal",
-    "count": 27,
+    "count": 32,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Dewa Road",
+    "slug": "dewa-road",
+    "count": 7,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
+    "canonical": "Dewas Naka",
+    "slug": "dewas-naka",
+    "count": 16,
+    "parentCity": "Indore",
+    "citySlug": "indore"
+  },
+  {
+    "canonical": "Dhamangaon",
+    "slug": "dhamangaon",
+    "count": 8,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Dhaneli",
+    "slug": "dhaneli",
+    "count": 8,
+    "parentCity": "Raipur",
+    "citySlug": "raipur"
+  },
+  {
+    "canonical": "Dharwad Road",
+    "slug": "dharwad-road",
+    "count": 13,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
   },
   {
     "canonical": "Dhulagori",
@@ -1840,14 +2872,14 @@ export const MICROMARKETS: MicromarketSummary[] = [
   {
     "canonical": "Dobbaspet",
     "slug": "dobbaspet",
-    "count": 34,
+    "count": 38,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Ekarajapura",
     "slug": "ekarajapura",
-    "count": 11,
+    "count": 14,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
@@ -1859,93 +2891,240 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "gurugram"
   },
   {
+    "canonical": "Gachibowli",
+    "slug": "gachibowli",
+    "count": 8,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Gajuwaka",
+    "slug": "gajuwaka",
+    "count": 15,
+    "parentCity": "Visakhapatnam",
+    "citySlug": "visakhapatnam"
+  },
+  {
+    "canonical": "Gamanagatti",
+    "slug": "gamanagatti",
+    "count": 13,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
+  },
+  {
+    "canonical": "Gondakhairi",
+    "slug": "gondakhairi",
+    "count": 11,
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
+  },
+  {
+    "canonical": "Gundlapochampally",
+    "slug": "gundlapochampally",
+    "count": 6,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
     "canonical": "Harohalli",
     "slug": "harohalli",
-    "count": 11,
+    "count": 9,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Hebbal",
+    "slug": "hebbal",
+    "count": 33,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Hoskote",
     "slug": "hoskote",
-    "count": 76,
+    "count": 81,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Hosur Road",
     "slug": "hosur-road",
-    "count": 72,
+    "count": 77,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "HSR",
     "slug": "hsr",
-    "count": 26,
+    "count": 34,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Jakkur",
     "slug": "jakkur",
-    "count": 26,
+    "count": 34,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Janla",
+    "slug": "janla",
+    "count": 8,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Jatani",
+    "slug": "jatani",
+    "count": 12,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Jaulkedindori",
+    "slug": "jaulkedindori",
+    "count": 5,
+    "parentCity": "Nashik",
+    "citySlug": "nashik"
+  },
+  {
+    "canonical": "Jetalpur",
+    "slug": "jetalpur",
+    "count": 7,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
     "canonical": "Jigani",
     "slug": "jigani",
+    "count": 28,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "JP Nagar",
+    "slug": "jp-nagar",
     "count": 27,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Junabganj",
+    "slug": "junabganj",
+    "count": 6,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
+    "canonical": "Kadodara",
+    "slug": "kadodara",
+    "count": 6,
+    "parentCity": "Surat",
+    "citySlug": "surat"
+  },
+  {
+    "canonical": "Kalher",
+    "slug": "kalher",
+    "count": 6,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
     "canonical": "Kanakapura Road",
     "slug": "kanakapura-road",
-    "count": 11,
+    "count": 9,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Kandlakoya",
+    "slug": "kandlakoya",
+    "count": 8,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Kaniyur",
+    "slug": "kaniyur",
+    "count": 8,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "Karwar Road",
+    "slug": "karwar-road",
+    "count": 6,
+    "parentCity": "Hubli",
+    "citySlug": "hubli"
+  },
+  {
     "canonical": "Kelamangalam",
     "slug": "kelamangalam",
-    "count": 9,
+    "count": 10,
     "parentCity": "Hosur",
     "citySlug": "hosur"
   },
   {
     "canonical": "Kheda",
     "slug": "kheda",
-    "count": 10,
+    "count": 19,
     "parentCity": "Ahmedabad",
     "citySlug": "ahmedabad"
   },
   {
-    "canonical": "Kherki Dhaula",
-    "slug": "kherki-dhaula",
-    "count": 7,
-    "parentCity": "Gurugram",
-    "citySlug": "gurugram"
+    "canonical": "Khorda",
+    "slug": "khorda",
+    "count": 12,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Kistapur",
+    "slug": "kistapur",
+    "count": 9,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
   },
   {
     "canonical": "Kompally",
     "slug": "kompally",
-    "count": 50,
+    "count": 53,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Koramangala",
+    "slug": "koramangala",
+    "count": 17,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "KPHB",
+    "slug": "kphb",
+    "count": 8,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
   },
   {
     "canonical": "Kudlu Gate",
     "slug": "kudlu-gate",
-    "count": 26,
+    "count": 34,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Kukatpally",
+    "slug": "kukatpally",
+    "count": 8,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
     "canonical": "Kumbalgodu",
     "slug": "kumbalgodu",
-    "count": 15,
+    "count": 17,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
@@ -1957,44 +3136,142 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "pune"
   },
   {
+    "canonical": "Lasudia Mori",
+    "slug": "lasudia-mori",
+    "count": 16,
+    "parentCity": "Indore",
+    "citySlug": "indore"
+  },
+  {
+    "canonical": "Lava",
+    "slug": "lava",
+    "count": 5,
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
+  },
+  {
+    "canonical": "Magadi Road",
+    "slug": "magadi-road",
+    "count": 13,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Mahindra World City",
+    "slug": "mahindra-world-city",
+    "count": 9,
+    "parentCity": "Jaipur",
+    "citySlug": "jaipur"
+  },
+  {
     "canonical": "Makali",
     "slug": "makali",
-    "count": 25,
+    "count": 29,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Malur",
+    "slug": "malur",
+    "count": 19,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Manesar",
     "slug": "manesar",
-    "count": 11,
+    "count": 6,
     "parentCity": "Gurugram",
     "citySlug": "gurugram"
   },
   {
+    "canonical": "Manguli",
+    "slug": "manguli",
+    "count": 13,
+    "parentCity": "Cuttack",
+    "citySlug": "cuttack"
+  },
+  {
+    "canonical": "Mankoli",
+    "slug": "mankoli",
+    "count": 6,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Mapusa",
+    "slug": "mapusa",
+    "count": 6,
+    "parentCity": "North Goa",
+    "citySlug": "north-goa"
+  },
+  {
     "canonical": "Marathalli",
     "slug": "marathalli",
-    "count": 28,
+    "count": 44,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
-    "canonical": "Medchal",
-    "slug": "medchal",
-    "count": 13,
+    "canonical": "Maredpally",
+    "slug": "maredpally",
+    "count": 7,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
   },
   {
+    "canonical": "Medchal",
+    "slug": "medchal",
+    "count": 92,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Mehdiganj",
+    "slug": "mehdiganj",
+    "count": 26,
+    "parentCity": "Patna",
+    "citySlug": "patna"
+  },
+  {
+    "canonical": "Mohansarai",
+    "slug": "mohansarai",
+    "count": 6,
+    "parentCity": "Varanasi",
+    "citySlug": "varanasi"
+  },
+  {
+    "canonical": "Nadarganj",
+    "slug": "nadarganj",
+    "count": 6,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
     "canonical": "Narsapura",
     "slug": "narsapura",
-    "count": 22,
-    "parentCity": "Kolar",
-    "citySlug": "kolar"
+    "count": 24,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Navagam",
+    "slug": "navagam",
+    "count": 9,
+    "parentCity": "Rajkot",
+    "citySlug": "rajkot"
+  },
+  {
+    "canonical": "Neelambur",
+    "slug": "neelambur",
+    "count": 5,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
   },
   {
     "canonical": "Nelamangala",
     "slug": "nelamangala",
-    "count": 104,
+    "count": 123,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
@@ -2006,6 +3283,48 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "ghaziabad"
   },
   {
+    "canonical": "Padgha",
+    "slug": "padgha",
+    "count": 19,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Pahala",
+    "slug": "pahala",
+    "count": 5,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Palladam",
+    "slug": "palladam",
+    "count": 13,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "Panki",
+    "slug": "panki",
+    "count": 5,
+    "parentCity": "Kanpur",
+    "citySlug": "kanpur"
+  },
+  {
+    "canonical": "Panvel",
+    "slug": "panvel",
+    "count": 13,
+    "parentCity": "Navi Mumbai",
+    "citySlug": "navi-mumbai"
+  },
+  {
+    "canonical": "Pappampatti",
+    "slug": "pappampatti",
+    "count": 13,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
     "canonical": "Pataudi Road",
     "slug": "pataudi-road",
     "count": 12,
@@ -2013,23 +3332,86 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "gurugram"
   },
   {
+    "canonical": "Pedda Ambarpet",
+    "slug": "pedda-ambarpet",
+    "count": 11,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
     "canonical": "Peenya",
     "slug": "peenya",
-    "count": 62,
+    "count": 67,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Pendurthi",
+    "slug": "pendurthi",
+    "count": 5,
+    "parentCity": "Visakhapatnam",
+    "citySlug": "visakhapatnam"
+  },
+  {
+    "canonical": "Penukonda",
+    "slug": "penukonda",
+    "count": 5,
+    "parentCity": "Anantapur",
+    "citySlug": "anantapur"
+  },
+  {
     "canonical": "Pirana",
     "slug": "pirana",
-    "count": 6,
+    "count": 8,
     "parentCity": "Ahmedabad",
     "citySlug": "ahmedabad"
   },
   {
+    "canonical": "Poonamallee",
+    "slug": "poonamallee",
+    "count": 8,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Pothur",
+    "slug": "pothur",
+    "count": 5,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Pudur",
+    "slug": "pudur",
+    "count": 9,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Rajora",
+    "slug": "rajora",
+    "count": 7,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Rajpura",
+    "slug": "rajpura",
+    "count": 13,
+    "parentCity": "Rajpura",
+    "citySlug": "rajpura"
+  },
+  {
+    "canonical": "Ramoji Film City",
+    "slug": "ramoji-film-city",
+    "count": 11,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
     "canonical": "Rampura",
     "slug": "rampura",
-    "count": 38,
+    "count": 54,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
@@ -2041,6 +3423,48 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "kolkata"
   },
   {
+    "canonical": "Red Hills",
+    "slug": "red-hills",
+    "count": 16,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Ring Road No. 3",
+    "slug": "ring-road-no-3",
+    "count": 8,
+    "parentCity": "Raipur",
+    "citySlug": "raipur"
+  },
+  {
+    "canonical": "Sachendi",
+    "slug": "sachendi",
+    "count": 6,
+    "parentCity": "Kanpur",
+    "citySlug": "kanpur"
+  },
+  {
+    "canonical": "Sampatchek",
+    "slug": "sampatchek",
+    "count": 26,
+    "parentCity": "Patna",
+    "citySlug": "patna"
+  },
+  {
+    "canonical": "Sanand",
+    "slug": "sanand",
+    "count": 5,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Sanathal",
+    "slug": "sanathal",
+    "count": 5,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
     "canonical": "Sankrail",
     "slug": "sankrail",
     "count": 7,
@@ -2050,23 +3474,51 @@ export const MICROMARKETS: MicromarketSummary[] = [
   {
     "canonical": "Sarjapura",
     "slug": "sarjapura",
-    "count": 28,
+    "count": 35,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Sarkhej",
+    "slug": "sarkhej",
+    "count": 5,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
   },
   {
     "canonical": "Shamshabad",
     "slug": "shamshabad",
-    "count": 22,
+    "count": 26,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
   },
   {
+    "canonical": "Sholavaram",
+    "slug": "sholavaram",
+    "count": 10,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Shoolagiri",
+    "slug": "shoolagiri",
+    "count": 5,
+    "parentCity": "Hosur",
+    "citySlug": "hosur"
+  },
+  {
     "canonical": "Sidlaghatta Road",
     "slug": "sidlaghatta-road",
-    "count": 11,
+    "count": 14,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Sikandarabad",
+    "slug": "sikandarabad",
+    "count": 7,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
   },
   {
     "canonical": "Sohna Road",
@@ -2078,9 +3530,23 @@ export const MICROMARKETS: MicromarketSummary[] = [
   {
     "canonical": "Soukya Road",
     "slug": "soukya-road",
-    "count": 16,
+    "count": 15,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Sriperumbudur",
+    "slug": "sriperumbudur",
+    "count": 7,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Sulur",
+    "slug": "sulur",
+    "count": 13,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
   },
   {
     "canonical": "T Begur",
@@ -2090,6 +3556,20 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Taloja",
+    "slug": "taloja",
+    "count": 9,
+    "parentCity": "Navi Mumbai",
+    "citySlug": "navi-mumbai"
+  },
+  {
+    "canonical": "Tarihala",
+    "slug": "tarihala",
+    "count": 13,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
+  },
+  {
     "canonical": "Tauru Road",
     "slug": "tauru-road",
     "count": 10,
@@ -2097,18 +3577,39 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "gurugram"
   },
   {
+    "canonical": "Tepla",
+    "slug": "tepla",
+    "count": 13,
+    "parentCity": "Rajpura",
+    "citySlug": "rajpura"
+  },
+  {
+    "canonical": "Transport Nagar",
+    "slug": "transport-nagar",
+    "count": 7,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
     "canonical": "Uddanapalli",
     "slug": "uddanapalli",
-    "count": 9,
+    "count": 10,
     "parentCity": "Hosur",
     "citySlug": "hosur"
   },
   {
     "canonical": "Varthur",
     "slug": "varthur",
-    "count": 28,
+    "count": 44,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Vasind",
+    "slug": "vasind",
+    "count": 19,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
   },
   {
     "canonical": "Vazhakkulam",
@@ -2118,6 +3619,13 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "ernakulam"
   },
   {
+    "canonical": "Wadi",
+    "slug": "wadi",
+    "count": 5,
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
+  },
+  {
     "canonical": "Wagholi",
     "slug": "wagholi",
     "count": 10,
@@ -2125,16 +3633,30 @@ export const MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "pune"
   },
   {
+    "canonical": "Waluj",
+    "slug": "waluj",
+    "count": 5,
+    "parentCity": "Aurangabad",
+    "citySlug": "aurangabad"
+  },
+  {
     "canonical": "Whitefield",
     "slug": "whitefield",
-    "count": 67,
+    "count": 74,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Yelahanka",
     "slug": "yelahanka",
-    "count": 26,
+    "count": 104,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Yeshwanthpur",
+    "slug": "yeshwanthpur",
+    "count": 25,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   }
@@ -2146,104 +3668,181 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
   {
     "canonical": "Nelamangala",
     "slug": "nelamangala",
-    "count": 103,
+    "count": 123,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Yelahanka",
+    "slug": "yelahanka",
+    "count": 104,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Medchal",
+    "slug": "medchal",
+    "count": 88,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
     "canonical": "Hosur Road",
     "slug": "hosur-road",
-    "count": 71,
+    "count": 76,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Whitefield",
     "slug": "whitefield",
-    "count": 67,
+    "count": 74,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Hoskote",
     "slug": "hoskote",
-    "count": 64,
+    "count": 73,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Peenya",
     "slug": "peenya",
-    "count": 62,
+    "count": 67,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Devanahalli",
     "slug": "devanahalli",
-    "count": 51,
+    "count": 56,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
-    "canonical": "Kompally",
-    "slug": "kompally",
-    "count": 47,
-    "parentCity": "Hyderabad",
-    "citySlug": "hyderabad"
-  },
-  {
     "canonical": "Bidrahalli",
     "slug": "bidrahalli",
-    "count": 38,
+    "count": 54,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Budigere",
     "slug": "budigere",
-    "count": 38,
+    "count": 54,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Cheemasandra",
     "slug": "cheemasandra",
-    "count": 38,
+    "count": 54,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Rampura",
     "slug": "rampura",
-    "count": 38,
+    "count": 54,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
-    "canonical": "Dobbaspet",
-    "slug": "dobbaspet",
-    "count": 33,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "canonical": "Kompally",
+    "slug": "kompally",
+    "count": 50,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
   },
   {
     "canonical": "Marathalli",
     "slug": "marathalli",
-    "count": 28,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
-  },
-  {
-    "canonical": "Sarjapura",
-    "slug": "sarjapura",
-    "count": 28,
+    "count": 44,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Varthur",
     "slug": "varthur",
+    "count": 44,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Dobbaspet",
+    "slug": "dobbaspet",
+    "count": 38,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Sarjapura",
+    "slug": "sarjapura",
+    "count": 35,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Begur",
+    "slug": "begur",
+    "count": 34,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Bommanahalli",
+    "slug": "bommanahalli",
+    "count": 34,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "HSR",
+    "slug": "hsr",
+    "count": 34,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Jakkur",
+    "slug": "jakkur",
+    "count": 34,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Kudlu Gate",
+    "slug": "kudlu-gate",
+    "count": 34,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Hebbal",
+    "slug": "hebbal",
+    "count": 31,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Devaryamjal",
+    "slug": "devaryamjal",
+    "count": 29,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Makali",
+    "slug": "makali",
+    "count": 29,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Budihal",
+    "slug": "budihal",
     "count": 28,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
@@ -2251,6 +3850,13 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
   {
     "canonical": "Jigani",
     "slug": "jigani",
+    "count": 28,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "JP Nagar",
+    "slug": "jp-nagar",
     "count": 27,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
@@ -2263,72 +3869,37 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "bengaluru"
   },
   {
-    "canonical": "Begur",
-    "slug": "begur",
+    "canonical": "Mehdiganj",
+    "slug": "mehdiganj",
     "count": 26,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Patna",
+    "citySlug": "patna"
   },
   {
-    "canonical": "Bommanahalli",
-    "slug": "bommanahalli",
+    "canonical": "Sampatchek",
+    "slug": "sampatchek",
     "count": 26,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
-  },
-  {
-    "canonical": "HSR",
-    "slug": "hsr",
-    "count": 26,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
-  },
-  {
-    "canonical": "Jakkur",
-    "slug": "jakkur",
-    "count": 26,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
-  },
-  {
-    "canonical": "Kudlu Gate",
-    "slug": "kudlu-gate",
-    "count": 26,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
-  },
-  {
-    "canonical": "Yelahanka",
-    "slug": "yelahanka",
-    "count": 26,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
-  },
-  {
-    "canonical": "Makali",
-    "slug": "makali",
-    "count": 25,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
-  },
-  {
-    "canonical": "Devaryamjal",
-    "slug": "devaryamjal",
-    "count": 24,
-    "parentCity": "Hyderabad",
-    "citySlug": "hyderabad"
+    "parentCity": "Patna",
+    "citySlug": "patna"
   },
   {
     "canonical": "Shamshabad",
     "slug": "shamshabad",
-    "count": 22,
+    "count": 26,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
   },
   {
-    "canonical": "Budihal",
-    "slug": "budihal",
-    "count": 21,
+    "canonical": "Chakan",
+    "slug": "chakan",
+    "count": 25,
+    "parentCity": "Pune",
+    "citySlug": "pune"
+  },
+  {
+    "canonical": "Yeshwanthpur",
+    "slug": "yeshwanthpur",
+    "count": 25,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
@@ -2340,30 +3911,135 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "kolkata"
   },
   {
-    "canonical": "Chakan",
-    "slug": "chakan",
-    "count": 20,
-    "parentCity": "Pune",
-    "citySlug": "pune"
+    "canonical": "Adaragunchi",
+    "slug": "adaragunchi",
+    "count": 18,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
   },
   {
-    "canonical": "Bommasandra",
-    "slug": "bommasandra",
+    "canonical": "Bangalore Road",
+    "slug": "bangalore-road",
     "count": 18,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
+  },
+  {
+    "canonical": "Aslali",
+    "slug": "aslali",
+    "count": 17,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Baikampady",
+    "slug": "baikampady",
+    "count": 17,
+    "parentCity": "Mangaluru",
+    "citySlug": "mangaluru"
+  },
+  {
+    "canonical": "Banashankari",
+    "slug": "banashankari",
+    "count": 17,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
-    "canonical": "Soukya Road",
-    "slug": "soukya-road",
-    "count": 16,
+    "canonical": "Koramangala",
+    "slug": "koramangala",
+    "count": 17,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
     "canonical": "Kumbalgodu",
     "slug": "kumbalgodu",
+    "count": 17,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Narsapura",
+    "slug": "narsapura",
+    "count": 17,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Padgha",
+    "slug": "padgha",
+    "count": 17,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Vasind",
+    "slug": "vasind",
+    "count": 17,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Red Hills",
+    "slug": "red-hills",
+    "count": 16,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Bannerghatta",
+    "slug": "bannerghatta",
     "count": 15,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Bommasandra",
+    "slug": "bommasandra",
+    "count": 15,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Soukya Road",
+    "slug": "soukya-road",
+    "count": 15,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Dewas Naka",
+    "slug": "dewas-naka",
+    "count": 14,
+    "parentCity": "Indore",
+    "citySlug": "indore"
+  },
+  {
+    "canonical": "Ekarajapura",
+    "slug": "ekarajapura",
+    "count": 14,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Gajuwaka",
+    "slug": "gajuwaka",
+    "count": 14,
+    "parentCity": "Visakhapatnam",
+    "citySlug": "visakhapatnam"
+  },
+  {
+    "canonical": "Lasudia Mori",
+    "slug": "lasudia-mori",
+    "count": 14,
+    "parentCity": "Indore",
+    "citySlug": "indore"
+  },
+  {
+    "canonical": "Sidlaghatta Road",
+    "slug": "sidlaghatta-road",
+    "count": 14,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
@@ -2375,6 +4051,13 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "bengaluru"
   },
   {
+    "canonical": "Dakachya",
+    "slug": "dakachya",
+    "count": 13,
+    "parentCity": "Indore",
+    "citySlug": "indore"
+  },
+  {
     "canonical": "Dasanapura",
     "slug": "dasanapura",
     "count": 13,
@@ -2382,32 +4065,67 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "bengaluru"
   },
   {
-    "canonical": "Medchal",
-    "slug": "medchal",
+    "canonical": "Kheda",
+    "slug": "kheda",
     "count": 13,
-    "parentCity": "Hyderabad",
-    "citySlug": "hyderabad"
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
   },
   {
-    "canonical": "Bannerghatta",
-    "slug": "bannerghatta",
-    "count": 12,
+    "canonical": "Magadi Road",
+    "slug": "magadi-road",
+    "count": 13,
     "parentCity": "Bengaluru",
     "citySlug": "bengaluru"
   },
   {
-    "canonical": "Hoskote",
-    "slug": "hoskote",
-    "count": 12,
-    "parentCity": "Kolar",
-    "citySlug": "kolar"
+    "canonical": "Malur",
+    "slug": "malur",
+    "count": 13,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
   },
   {
-    "canonical": "Narsapura",
-    "slug": "narsapura",
+    "canonical": "Palladam",
+    "slug": "palladam",
+    "count": 13,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "Pappampatti",
+    "slug": "pappampatti",
+    "count": 13,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "Sulur",
+    "slug": "sulur",
+    "count": 13,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "Jatani",
+    "slug": "jatani",
     "count": 12,
-    "parentCity": "Kolar",
-    "citySlug": "kolar"
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Khorda",
+    "slug": "khorda",
+    "count": 12,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Manguli",
+    "slug": "manguli",
+    "count": 12,
+    "parentCity": "Cuttack",
+    "citySlug": "cuttack"
   },
   {
     "canonical": "Pataudi Road",
@@ -2417,46 +4135,74 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "gurugram"
   },
   {
-    "canonical": "Aslali",
-    "slug": "aslali",
+    "canonical": "Amravati Road",
+    "slug": "amravati-road",
     "count": 11,
-    "parentCity": "Ahmedabad",
-    "citySlug": "ahmedabad"
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
   },
   {
-    "canonical": "Ekarajapura",
-    "slug": "ekarajapura",
+    "canonical": "Chinchbhuwan",
+    "slug": "chinchbhuwan",
     "count": 11,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
   },
   {
-    "canonical": "Harohalli",
-    "slug": "harohalli",
+    "canonical": "Gondakhairi",
+    "slug": "gondakhairi",
     "count": 11,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
   },
   {
-    "canonical": "Kanakapura Road",
-    "slug": "kanakapura-road",
+    "canonical": "Panvel",
+    "slug": "panvel",
     "count": 11,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Navi Mumbai",
+    "citySlug": "navi-mumbai"
   },
   {
-    "canonical": "Sidlaghatta Road",
-    "slug": "sidlaghatta-road",
-    "count": 11,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
-  },
-  {
-    "canonical": "Narsapura",
-    "slug": "narsapura",
+    "canonical": "Bagalur",
+    "slug": "bagalur",
     "count": 10,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Hosur",
+    "citySlug": "hosur"
+  },
+  {
+    "canonical": "Kelamangalam",
+    "slug": "kelamangalam",
+    "count": 10,
+    "parentCity": "Hosur",
+    "citySlug": "hosur"
+  },
+  {
+    "canonical": "Pedda Ambarpet",
+    "slug": "pedda-ambarpet",
+    "count": 10,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Ramoji Film City",
+    "slug": "ramoji-film-city",
+    "count": 10,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Sholavaram",
+    "slug": "sholavaram",
+    "count": 10,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Uddanapalli",
+    "slug": "uddanapalli",
+    "count": 10,
+    "parentCity": "Hosur",
+    "citySlug": "hosur"
   },
   {
     "canonical": "Wagholi",
@@ -2473,11 +4219,25 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "delhi"
   },
   {
+    "canonical": "Bhakrota",
+    "slug": "bhakrota",
+    "count": 9,
+    "parentCity": "Jaipur",
+    "citySlug": "jaipur"
+  },
+  {
     "canonical": "Bharthal",
     "slug": "bharthal",
     "count": 9,
     "parentCity": "Delhi",
     "citySlug": "delhi"
+  },
+  {
+    "canonical": "Bidadi",
+    "slug": "bidadi",
+    "count": 9,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
   },
   {
     "canonical": "Chokkahalli",
@@ -2494,25 +4254,137 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "gurugram"
   },
   {
-    "canonical": "Kheda",
-    "slug": "kheda",
+    "canonical": "Harohalli",
+    "slug": "harohalli",
     "count": 9,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Kanakapura Road",
+    "slug": "kanakapura-road",
+    "count": 9,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Kistapur",
+    "slug": "kistapur",
+    "count": 9,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Mahindra World City",
+    "slug": "mahindra-world-city",
+    "count": 9,
+    "parentCity": "Jaipur",
+    "citySlug": "jaipur"
+  },
+  {
+    "canonical": "Pudur",
+    "slug": "pudur",
+    "count": 9,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Taloja",
+    "slug": "taloja",
+    "count": 9,
+    "parentCity": "Navi Mumbai",
+    "citySlug": "navi-mumbai"
+  },
+  {
+    "canonical": "Aluva",
+    "slug": "aluva",
+    "count": 8,
+    "parentCity": "Ernakulam",
+    "citySlug": "ernakulam"
+  },
+  {
+    "canonical": "Changodar",
+    "slug": "changodar",
+    "count": 8,
     "parentCity": "Ahmedabad",
     "citySlug": "ahmedabad"
   },
   {
-    "canonical": "Manesar",
-    "slug": "manesar",
-    "count": 9,
-    "parentCity": "Gurugram",
-    "citySlug": "gurugram"
+    "canonical": "Dhaneli",
+    "slug": "dhaneli",
+    "count": 8,
+    "parentCity": "Raipur",
+    "citySlug": "raipur"
   },
   {
-    "canonical": "Kelamangalam",
-    "slug": "kelamangalam",
+    "canonical": "Gachibowli",
+    "slug": "gachibowli",
     "count": 8,
-    "parentCity": "Hosur",
-    "citySlug": "hosur"
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Hoskote",
+    "slug": "hoskote",
+    "count": 8,
+    "parentCity": "Kolar",
+    "citySlug": "kolar"
+  },
+  {
+    "canonical": "Janla",
+    "slug": "janla",
+    "count": 8,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Kandlakoya",
+    "slug": "kandlakoya",
+    "count": 8,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Kaniyur",
+    "slug": "kaniyur",
+    "count": 8,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "KPHB",
+    "slug": "kphb",
+    "count": 8,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Kukatpally",
+    "slug": "kukatpally",
+    "count": 8,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Pirana",
+    "slug": "pirana",
+    "count": 8,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Poonamallee",
+    "slug": "poonamallee",
+    "count": 8,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Ring Road No. 3",
+    "slug": "ring-road-no-3",
+    "count": 8,
+    "parentCity": "Raipur",
+    "citySlug": "raipur"
   },
   {
     "canonical": "Tauru Road",
@@ -2522,11 +4394,46 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "gurugram"
   },
   {
-    "canonical": "Uddanapalli",
-    "slug": "uddanapalli",
-    "count": 8,
-    "parentCity": "Hosur",
-    "citySlug": "hosur"
+    "canonical": "Aluva",
+    "slug": "aluva",
+    "count": 7,
+    "parentCity": "Kochi",
+    "citySlug": "kochi"
+  },
+  {
+    "canonical": "Begumpet",
+    "slug": "begumpet",
+    "count": 7,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Dhamangaon",
+    "slug": "dhamangaon",
+    "count": 7,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Dharwad Road",
+    "slug": "dharwad-road",
+    "count": 7,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
+  },
+  {
+    "canonical": "Gamanagatti",
+    "slug": "gamanagatti",
+    "count": 7,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
+  },
+  {
+    "canonical": "Jetalpur",
+    "slug": "jetalpur",
+    "count": 7,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
   },
   {
     "canonical": "Kuruli",
@@ -2536,11 +4443,53 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "pune"
   },
   {
+    "canonical": "Maredpally",
+    "slug": "maredpally",
+    "count": 7,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Narsapura",
+    "slug": "narsapura",
+    "count": 7,
+    "parentCity": "Kolar",
+    "citySlug": "kolar"
+  },
+  {
+    "canonical": "Navagam",
+    "slug": "navagam",
+    "count": 7,
+    "parentCity": "Rajkot",
+    "citySlug": "rajkot"
+  },
+  {
+    "canonical": "Rajora",
+    "slug": "rajora",
+    "count": 7,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Rajpura",
+    "slug": "rajpura",
+    "count": 7,
+    "parentCity": "Rajpura",
+    "citySlug": "rajpura"
+  },
+  {
     "canonical": "Sankrail",
     "slug": "sankrail",
     "count": 7,
     "parentCity": "Kolkata",
     "citySlug": "kolkata"
+  },
+  {
+    "canonical": "Sikandarabad",
+    "slug": "sikandarabad",
+    "count": 7,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
   },
   {
     "canonical": "Sohna Road",
@@ -2550,18 +4499,102 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "gurugram"
   },
   {
-    "canonical": "Kherki Dhaula",
-    "slug": "kherki-dhaula",
-    "count": 6,
-    "parentCity": "Gurugram",
-    "citySlug": "gurugram"
+    "canonical": "Tarihala",
+    "slug": "tarihala",
+    "count": 7,
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
   },
   {
-    "canonical": "Pirana",
-    "slug": "pirana",
+    "canonical": "Tepla",
+    "slug": "tepla",
+    "count": 7,
+    "parentCity": "Rajpura",
+    "citySlug": "rajpura"
+  },
+  {
+    "canonical": "Transport Nagar",
+    "slug": "transport-nagar",
+    "count": 7,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
+    "canonical": "Dapode",
+    "slug": "dapode",
     "count": 6,
-    "parentCity": "Ahmedabad",
-    "citySlug": "ahmedabad"
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Dharwad Road",
+    "slug": "dharwad-road",
+    "count": 6,
+    "parentCity": "Hubli",
+    "citySlug": "hubli"
+  },
+  {
+    "canonical": "Gamanagatti",
+    "slug": "gamanagatti",
+    "count": 6,
+    "parentCity": "Hubli",
+    "citySlug": "hubli"
+  },
+  {
+    "canonical": "Gundlapochampally",
+    "slug": "gundlapochampally",
+    "count": 6,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Junabganj",
+    "slug": "junabganj",
+    "count": 6,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
+    "canonical": "Kalher",
+    "slug": "kalher",
+    "count": 6,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Kheda",
+    "slug": "kheda",
+    "count": 6,
+    "parentCity": "Kheda",
+    "citySlug": "kheda"
+  },
+  {
+    "canonical": "Mankoli",
+    "slug": "mankoli",
+    "count": 6,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Mohansarai",
+    "slug": "mohansarai",
+    "count": 6,
+    "parentCity": "Varanasi",
+    "citySlug": "varanasi"
+  },
+  {
+    "canonical": "Nadarganj",
+    "slug": "nadarganj",
+    "count": 6,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
+    "canonical": "Noida",
+    "slug": "noida",
+    "count": 6,
+    "parentCity": "Ghaziabad",
+    "citySlug": "ghaziabad"
   },
   {
     "canonical": "Ranihati",
@@ -2571,11 +4604,60 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "kolkata"
   },
   {
-    "canonical": "Bidadi",
-    "slug": "bidadi",
+    "canonical": "Sachendi",
+    "slug": "sachendi",
+    "count": 6,
+    "parentCity": "Kanpur",
+    "citySlug": "kanpur"
+  },
+  {
+    "canonical": "Sriperumbudur",
+    "slug": "sriperumbudur",
+    "count": 6,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Tarihala",
+    "slug": "tarihala",
+    "count": 6,
+    "parentCity": "Hubli",
+    "citySlug": "hubli"
+  },
+  {
+    "canonical": "Adaragunchi",
+    "slug": "adaragunchi",
     "count": 5,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Hubli",
+    "citySlug": "hubli"
+  },
+  {
+    "canonical": "Amane",
+    "slug": "amane",
+    "count": 5,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Bangalore Road",
+    "slug": "bangalore-road",
+    "count": 5,
+    "parentCity": "Hubli",
+    "citySlug": "hubli"
+  },
+  {
+    "canonical": "Chinhat",
+    "slug": "chinhat",
+    "count": 5,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
+    "canonical": "Dewa Road",
+    "slug": "dewa-road",
+    "count": 5,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
   },
   {
     "canonical": "Dhulagori",
@@ -2585,18 +4667,137 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "kolkata"
   },
   {
-    "canonical": "Alipur",
-    "slug": "alipur",
-    "count": 4,
-    "parentCity": "Delhi",
-    "citySlug": "delhi"
+    "canonical": "Jaulkedindori",
+    "slug": "jaulkedindori",
+    "count": 5,
+    "parentCity": "Nashik",
+    "citySlug": "nashik"
   },
   {
-    "canonical": "Budhpur",
-    "slug": "budhpur",
+    "canonical": "Kadodara",
+    "slug": "kadodara",
+    "count": 5,
+    "parentCity": "Surat",
+    "citySlug": "surat"
+  },
+  {
+    "canonical": "Karwar Road",
+    "slug": "karwar-road",
+    "count": 5,
+    "parentCity": "Hubli",
+    "citySlug": "hubli"
+  },
+  {
+    "canonical": "Lava",
+    "slug": "lava",
+    "count": 5,
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
+  },
+  {
+    "canonical": "Manesar",
+    "slug": "manesar",
+    "count": 5,
+    "parentCity": "Gurugram",
+    "citySlug": "gurugram"
+  },
+  {
+    "canonical": "Neelambur",
+    "slug": "neelambur",
+    "count": 5,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "Pahala",
+    "slug": "pahala",
+    "count": 5,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Panki",
+    "slug": "panki",
+    "count": 5,
+    "parentCity": "Kanpur",
+    "citySlug": "kanpur"
+  },
+  {
+    "canonical": "Pendurthi",
+    "slug": "pendurthi",
+    "count": 5,
+    "parentCity": "Visakhapatnam",
+    "citySlug": "visakhapatnam"
+  },
+  {
+    "canonical": "Pothur",
+    "slug": "pothur",
+    "count": 5,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Rajpura",
+    "slug": "rajpura",
+    "count": 5,
+    "parentCity": "Mohali",
+    "citySlug": "mohali"
+  },
+  {
+    "canonical": "Sanand",
+    "slug": "sanand",
+    "count": 5,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Sanathal",
+    "slug": "sanathal",
+    "count": 5,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Sarkhej",
+    "slug": "sarkhej",
+    "count": 5,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Tepla",
+    "slug": "tepla",
+    "count": 5,
+    "parentCity": "Mohali",
+    "citySlug": "mohali"
+  },
+  {
+    "canonical": "Wadi",
+    "slug": "wadi",
+    "count": 5,
+    "parentCity": "Nagpur",
+    "citySlug": "nagpur"
+  },
+  {
+    "canonical": "Bamanbore",
+    "slug": "bamanbore",
     "count": 4,
-    "parentCity": "Delhi",
-    "citySlug": "delhi"
+    "parentCity": "Rajkot",
+    "citySlug": "rajkot"
+  },
+  {
+    "canonical": "Cherlapally",
+    "slug": "cherlapally",
+    "count": 4,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Doddabalapura",
+    "slug": "doddabalapura",
+    "count": 4,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
   },
   {
     "canonical": "Dwarka Expressway",
@@ -2606,32 +4807,53 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "delhi"
   },
   {
-    "canonical": "Gundlapochampally",
-    "slug": "gundlapochampally",
+    "canonical": "Ganidmaisamma",
+    "slug": "ganidmaisamma",
     "count": 4,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
   },
   {
-    "canonical": "Noida",
-    "slug": "noida",
+    "canonical": "Indiranagar",
+    "slug": "indiranagar",
     "count": 4,
-    "parentCity": "Ghaziabad",
-    "citySlug": "ghaziabad"
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
   },
   {
-    "canonical": "Sanathal",
-    "slug": "sanathal",
+    "canonical": "Kallakal",
+    "slug": "kallakal",
     "count": 4,
-    "parentCity": "Ahmedabad",
-    "citySlug": "ahmedabad"
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
   },
   {
-    "canonical": "Sarkhej",
-    "slug": "sarkhej",
+    "canonical": "Mapusa",
+    "slug": "mapusa",
     "count": 4,
-    "parentCity": "Ahmedabad",
-    "citySlug": "ahmedabad"
+    "parentCity": "Mapusa",
+    "citySlug": "mapusa"
+  },
+  {
+    "canonical": "Nacharem",
+    "slug": "nacharem",
+    "count": 4,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Penukonda",
+    "slug": "penukonda",
+    "count": 4,
+    "parentCity": "Anantapur",
+    "citySlug": "anantapur"
+  },
+  {
+    "canonical": "Shoolagiri",
+    "slug": "shoolagiri",
+    "count": 4,
+    "parentCity": "Hosur",
+    "citySlug": "hosur"
   },
   {
     "canonical": "South Delhi",
@@ -2641,18 +4863,67 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "delhi"
   },
   {
-    "canonical": "Transport Nagar",
-    "slug": "transport-nagar",
+    "canonical": "Tippasandra",
+    "slug": "tippasandra",
     "count": 4,
+    "parentCity": "Bengaluru",
+    "citySlug": "bengaluru"
+  },
+  {
+    "canonical": "Uppal",
+    "slug": "uppal",
+    "count": 4,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Verna",
+    "slug": "verna",
+    "count": 4,
+    "parentCity": "South Goa",
+    "citySlug": "south-goa"
+  },
+  {
+    "canonical": "Alipur",
+    "slug": "alipur",
+    "count": 3,
+    "parentCity": "Delhi",
+    "citySlug": "delhi"
+  },
+  {
+    "canonical": "Banda Mailaram",
+    "slug": "banda-mailaram",
+    "count": 3,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Bijnor Road",
+    "slug": "bijnor-road",
+    "count": 3,
     "parentCity": "Lucknow",
     "citySlug": "lucknow"
   },
   {
-    "canonical": "Changodar",
-    "slug": "changodar",
+    "canonical": "Budhpur",
+    "slug": "budhpur",
     "count": 3,
-    "parentCity": "Ahmedabad",
-    "citySlug": "ahmedabad"
+    "parentCity": "Delhi",
+    "citySlug": "delhi"
+  },
+  {
+    "canonical": "Chandevalle",
+    "slug": "chandevalle",
+    "count": 3,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Choudwar",
+    "slug": "choudwar",
+    "count": 3,
+    "parentCity": "Cuttack",
+    "citySlug": "cuttack"
   },
   {
     "canonical": "Dadri",
@@ -2662,11 +4933,74 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "dadri"
   },
   {
-    "canonical": "Kallakal",
-    "slug": "kallakal",
+    "canonical": "Ghatkesar",
+    "slug": "ghatkesar",
     "count": 3,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Hazira",
+    "slug": "hazira",
+    "count": 3,
+    "parentCity": "Surat",
+    "citySlug": "surat"
+  },
+  {
+    "canonical": "Hitec City",
+    "slug": "hitec-city",
+    "count": 3,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Jubilee Hills",
+    "slug": "jubilee-hills",
+    "count": 3,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Kadakola",
+    "slug": "kadakola",
+    "count": 3,
+    "parentCity": "Mysore",
+    "citySlug": "mysore"
+  },
+  {
+    "canonical": "Madanpur",
+    "slug": "madanpur",
+    "count": 3,
+    "parentCity": "Guwahati",
+    "citySlug": "guwahati"
+  },
+  {
+    "canonical": "Madhapur",
+    "slug": "madhapur",
+    "count": 3,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Madhavaram",
+    "slug": "madhavaram",
+    "count": 3,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Malur",
+    "slug": "malur",
+    "count": 3,
+    "parentCity": "Hosur",
+    "citySlug": "hosur"
+  },
+  {
+    "canonical": "Malur",
+    "slug": "malur",
+    "count": 3,
+    "parentCity": "Kolar",
+    "citySlug": "kolar"
   },
   {
     "canonical": "Mundka",
@@ -2676,11 +5010,74 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "delhi"
   },
   {
+    "canonical": "Nanjangud",
+    "slug": "nanjangud",
+    "count": 3,
+    "parentCity": "Mysore",
+    "citySlug": "mysore"
+  },
+  {
+    "canonical": "Narol",
+    "slug": "narol",
+    "count": 3,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Oragadam",
+    "slug": "oragadam",
+    "count": 3,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Padubidri",
+    "slug": "padubidri",
+    "count": 3,
+    "parentCity": "Mangaluru",
+    "citySlug": "mangaluru"
+  },
+  {
+    "canonical": "Sengadu",
+    "slug": "sengadu",
+    "count": 3,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Shendra MIDC",
+    "slug": "shendra-midc",
+    "count": 3,
+    "parentCity": "Chhatrapati Sambhajinagar / Aurangabad",
+    "citySlug": "chhatrapati-sambhajinagar--aurangabad"
+  },
+  {
+    "canonical": "Tangi",
+    "slug": "tangi",
+    "count": 3,
+    "parentCity": "Cuttack",
+    "citySlug": "cuttack"
+  },
+  {
     "canonical": "Thally Road",
     "slug": "thally-road",
     "count": 3,
     "parentCity": "Hosur",
     "citySlug": "hosur"
+  },
+  {
+    "canonical": "Tiruvallur",
+    "slug": "tiruvallur",
+    "count": 3,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Tukkuguda",
+    "slug": "tukkuguda",
+    "count": 3,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
   },
   {
     "canonical": "Vazhakkulam",
@@ -2697,11 +5094,53 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "kochi"
   },
   {
+    "canonical": "Verna",
+    "slug": "verna",
+    "count": 3,
+    "parentCity": "Vasco Da Gama",
+    "citySlug": "vasco-da-gama"
+  },
+  {
+    "canonical": "Waluj",
+    "slug": "waluj",
+    "count": 3,
+    "parentCity": "Aurangabad",
+    "citySlug": "aurangabad"
+  },
+  {
+    "canonical": "Yadaram",
+    "slug": "yadaram",
+    "count": 3,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Yewai",
+    "slug": "yewai",
+    "count": 3,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Ambattur",
+    "slug": "ambattur",
+    "count": 2,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
     "canonical": "Angamaly",
     "slug": "angamaly",
     "count": 2,
     "parentCity": "Ernakulam",
     "citySlug": "ernakulam"
+  },
+  {
+    "canonical": "Ayodhya Road",
+    "slug": "ayodhya-road",
+    "count": 2,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
   },
   {
     "canonical": "Azadpur Mandi",
@@ -2711,11 +5150,11 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "delhi"
   },
   {
-    "canonical": "Banda Mailaram",
-    "slug": "banda-mailaram",
+    "canonical": "Bagru",
+    "slug": "bagru",
     "count": 2,
-    "parentCity": "Hyderabad",
-    "citySlug": "hyderabad"
+    "parentCity": "Jaipur",
+    "citySlug": "jaipur"
   },
   {
     "canonical": "Bijwasan",
@@ -2723,6 +5162,34 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "count": 2,
     "parentCity": "Delhi",
     "citySlug": "delhi"
+  },
+  {
+    "canonical": "Chandaka Road",
+    "slug": "chandaka-road",
+    "count": 2,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Chengalpattu",
+    "slug": "chengalpattu",
+    "count": 2,
+    "parentCity": "Chengalpattu",
+    "citySlug": "chengalpattu"
+  },
+  {
+    "canonical": "Chinhat",
+    "slug": "chinhat",
+    "count": 2,
+    "parentCity": "Barabanki",
+    "citySlug": "barabanki"
+  },
+  {
+    "canonical": "Chromepet",
+    "slug": "chromepet",
+    "count": 2,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
   },
   {
     "canonical": "Dadri",
@@ -2739,11 +5206,53 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "bhiwandi"
   },
   {
+    "canonical": "Dewa Road",
+    "slug": "dewa-road",
+    "count": 2,
+    "parentCity": "Barabanki",
+    "citySlug": "barabanki"
+  },
+  {
+    "canonical": "Dewas Naka",
+    "slug": "dewas-naka",
+    "count": 2,
+    "parentCity": "Dewas",
+    "citySlug": "dewas"
+  },
+  {
     "canonical": "Gaganpahad",
     "slug": "gaganpahad",
     "count": 2,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Gosaiganj",
+    "slug": "gosaiganj",
+    "count": 2,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
+  },
+  {
+    "canonical": "Gummidipoondi",
+    "slug": "gummidipoondi",
+    "count": 2,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Hebbal",
+    "slug": "hebbal",
+    "count": 2,
+    "parentCity": "Mysore",
+    "citySlug": "mysore"
+  },
+  {
+    "canonical": "Jankipuram",
+    "slug": "jankipuram",
+    "count": 2,
+    "parentCity": "Lucknow",
+    "citySlug": "lucknow"
   },
   {
     "canonical": "Jeedipalle",
@@ -2753,11 +5262,18 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "hyderabad"
   },
   {
-    "canonical": "Kistapur",
-    "slug": "kistapur",
+    "canonical": "Kalamassery",
+    "slug": "kalamassery",
     "count": 2,
-    "parentCity": "Hyderabad",
-    "citySlug": "hyderabad"
+    "parentCity": "Kochi",
+    "citySlug": "kochi"
+  },
+  {
+    "canonical": "Kherki Dhaula",
+    "slug": "kherki-dhaula",
+    "count": 2,
+    "parentCity": "Gurugram",
+    "citySlug": "gurugram"
   },
   {
     "canonical": "Kompally",
@@ -2767,6 +5283,20 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "bhiwandi"
   },
   {
+    "canonical": "Kothur",
+    "slug": "kothur",
+    "count": 2,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Lasudia Mori",
+    "slug": "lasudia-mori",
+    "count": 2,
+    "parentCity": "Dewas",
+    "citySlug": "dewas"
+  },
+  {
     "canonical": "Maheshtala",
     "slug": "maheshtala",
     "count": 2,
@@ -2774,11 +5304,81 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "kolkata"
   },
   {
-    "canonical": "Nadarganj",
-    "slug": "nadarganj",
+    "canonical": "Mapusa",
+    "slug": "mapusa",
+    "count": 2,
+    "parentCity": "North Goa",
+    "citySlug": "north-goa"
+  },
+  {
+    "canonical": "Margao",
+    "slug": "margao",
+    "count": 2,
+    "parentCity": "Margao",
+    "citySlug": "margao"
+  },
+  {
+    "canonical": "Medchal",
+    "slug": "medchal",
+    "count": 2,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Memaura Road",
+    "slug": "memaura-road",
     "count": 2,
     "parentCity": "Lucknow",
     "citySlug": "lucknow"
+  },
+  {
+    "canonical": "Mundra Port",
+    "slug": "mundra-port",
+    "count": 2,
+    "parentCity": "Mundra",
+    "citySlug": "mundra"
+  },
+  {
+    "canonical": "Navagam",
+    "slug": "navagam",
+    "count": 2,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Panvel",
+    "slug": "panvel",
+    "count": 2,
+    "parentCity": "Mumbai",
+    "citySlug": "mumbai"
+  },
+  {
+    "canonical": "Patancheru",
+    "slug": "patancheru",
+    "count": 2,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Peruvoyal",
+    "slug": "peruvoyal",
+    "count": 2,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
+  },
+  {
+    "canonical": "Pimplas, Sonale, Ranjnoli",
+    "slug": "pimplas-sonale-ranjnoli",
+    "count": 2,
+    "parentCity": "Bhiwandi",
+    "citySlug": "bhiwandi"
+  },
+  {
+    "canonical": "Ponneri",
+    "slug": "ponneri",
+    "count": 2,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
   },
   {
     "canonical": "Sathamrai",
@@ -2795,11 +5395,53 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "kolkata"
   },
   {
+    "canonical": "Tatibandh",
+    "slug": "tatibandh",
+    "count": 2,
+    "parentCity": "Raipur",
+    "citySlug": "raipur"
+  },
+  {
     "canonical": "Tauru Road",
     "slug": "tauru-road",
     "count": 2,
     "parentCity": "Bilaspur",
     "citySlug": "bilaspur"
+  },
+  {
+    "canonical": "Tulsi-2",
+    "slug": "tulsi-2",
+    "count": 2,
+    "parentCity": "Raipur",
+    "citySlug": "raipur"
+  },
+  {
+    "canonical": "Waluj",
+    "slug": "waluj",
+    "count": 2,
+    "parentCity": "Chhatrapati Sambhajinagar / Aurangabad",
+    "citySlug": "chhatrapati-sambhajinagar--aurangabad"
+  },
+  {
+    "canonical": "Amane",
+    "slug": "amane",
+    "count": 1,
+    "parentCity": "Hyderabad",
+    "citySlug": "hyderabad"
+  },
+  {
+    "canonical": "Ambad",
+    "slug": "ambad",
+    "count": 1,
+    "parentCity": "Nashik",
+    "citySlug": "nashik"
+  },
+  {
+    "canonical": "Ambattur",
+    "slug": "ambattur",
+    "count": 1,
+    "parentCity": "Ambattur",
+    "citySlug": "ambattur"
   },
   {
     "canonical": "Attibele",
@@ -2816,6 +5458,48 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "hyderabad"
   },
   {
+    "canonical": "Bagru",
+    "slug": "bagru",
+    "count": 1,
+    "parentCity": "Didwana-kuchaman",
+    "citySlug": "didwana-kuchaman"
+  },
+  {
+    "canonical": "Bamanbore",
+    "slug": "bamanbore",
+    "count": 1,
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
+  },
+  {
+    "canonical": "Bangalore Road",
+    "slug": "bangalore-road",
+    "count": 1,
+    "parentCity": "Mangaluru",
+    "citySlug": "mangaluru"
+  },
+  {
+    "canonical": "Bhosari",
+    "slug": "bhosari",
+    "count": 1,
+    "parentCity": "Pune",
+    "citySlug": "pune"
+  },
+  {
+    "canonical": "Bijnor Road",
+    "slug": "bijnor-road",
+    "count": 1,
+    "parentCity": "Lakhimpur Kheri",
+    "citySlug": "lakhimpur-kheri"
+  },
+  {
+    "canonical": "Bijoynagar",
+    "slug": "bijoynagar",
+    "count": 1,
+    "parentCity": "Guwahati",
+    "citySlug": "guwahati"
+  },
+  {
     "canonical": "Bijwasan",
     "slug": "bijwasan",
     "count": 1,
@@ -2826,8 +5510,22 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "canonical": "Changodar",
     "slug": "changodar",
     "count": 1,
+    "parentCity": "Bhavnagar",
+    "citySlug": "bhavnagar"
+  },
+  {
+    "canonical": "Changodar",
+    "slug": "changodar",
+    "count": 1,
     "parentCity": "Sanand",
     "citySlug": "sanand"
+  },
+  {
+    "canonical": "Chengalpattu",
+    "slug": "chengalpattu",
+    "count": 1,
+    "parentCity": "Chennai",
+    "citySlug": "chennai"
   },
   {
     "canonical": "Dadri",
@@ -2837,6 +5535,13 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "ghaziabad"
   },
   {
+    "canonical": "Dakachya",
+    "slug": "dakachya",
+    "count": 1,
+    "parentCity": "Dewas",
+    "citySlug": "dewas"
+  },
+  {
     "canonical": "Devaryamjal",
     "slug": "devaryamjal",
     "count": 1,
@@ -2844,11 +5549,53 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "jaipur"
   },
   {
-    "canonical": "Dobbaspet",
-    "slug": "dobbaspet",
+    "canonical": "Dhamangaon",
+    "slug": "dhamangaon",
     "count": 1,
-    "parentCity": "Tumkur",
-    "citySlug": "tumkur"
+    "parentCity": "Mumbai",
+    "citySlug": "mumbai"
+  },
+  {
+    "canonical": "Dhaturi",
+    "slug": "dhaturi",
+    "count": 1,
+    "parentCity": "Sonipat",
+    "citySlug": "sonipat"
+  },
+  {
+    "canonical": "Ettimadai",
+    "slug": "ettimadai",
+    "count": 1,
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "Ettimadai",
+    "slug": "ettimadai",
+    "count": 1,
+    "parentCity": "Palakkad",
+    "citySlug": "palakkad"
+  },
+  {
+    "canonical": "Farangipete",
+    "slug": "farangipete",
+    "count": 1,
+    "parentCity": "Mangaluru",
+    "citySlug": "mangaluru"
+  },
+  {
+    "canonical": "Gajuwaka",
+    "slug": "gajuwaka",
+    "count": 1,
+    "parentCity": "Anakapalli",
+    "citySlug": "anakapalli"
+  },
+  {
+    "canonical": "gangapada",
+    "slug": "gangapada",
+    "count": 1,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
   },
   {
     "canonical": "Ghevra",
@@ -2861,8 +5608,22 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "canonical": "Greater Noida",
     "slug": "greater-noida",
     "count": 1,
+    "parentCity": "Greater Noida",
+    "citySlug": "greater-noida"
+  },
+  {
+    "canonical": "Greater Noida",
+    "slug": "greater-noida",
+    "count": 1,
     "parentCity": "Noida",
     "citySlug": "noida"
+  },
+  {
+    "canonical": "Guma",
+    "slug": "guma",
+    "count": 1,
+    "parentCity": "Raipur",
+    "citySlug": "raipur"
   },
   {
     "canonical": "Hosur Road",
@@ -2872,25 +5633,25 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "hosur"
   },
   {
-    "canonical": "Kelamangalam",
-    "slug": "kelamangalam",
+    "canonical": "Kadodara",
+    "slug": "kadodara",
     "count": 1,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Ahmedabad",
+    "citySlug": "ahmedabad"
   },
   {
-    "canonical": "Kheda",
-    "slug": "kheda",
+    "canonical": "Karwar Road",
+    "slug": "karwar-road",
     "count": 1,
-    "parentCity": "Kheda",
-    "citySlug": "kheda"
+    "parentCity": "Dharwad",
+    "citySlug": "dharwad"
   },
   {
-    "canonical": "Kherki Dhaula",
-    "slug": "kherki-dhaula",
+    "canonical": "Khopoli",
+    "slug": "khopoli",
     "count": 1,
-    "parentCity": "Manesar",
-    "citySlug": "manesar"
+    "parentCity": "Navi Mumbai",
+    "citySlug": "navi-mumbai"
   },
   {
     "canonical": "Kompally",
@@ -2900,11 +5661,18 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "jaipur"
   },
   {
-    "canonical": "Kothur",
-    "slug": "kothur",
+    "canonical": "Maddukarai",
+    "slug": "maddukarai",
     "count": 1,
-    "parentCity": "Hyderabad",
-    "citySlug": "hyderabad"
+    "parentCity": "Coimbatore",
+    "citySlug": "coimbatore"
+  },
+  {
+    "canonical": "Maddukarai",
+    "slug": "maddukarai",
+    "count": 1,
+    "parentCity": "Palakkad",
+    "citySlug": "palakkad"
   },
   {
     "canonical": "Manesar",
@@ -2914,32 +5682,53 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "hyderabad"
   },
   {
-    "canonical": "Manesar",
-    "slug": "manesar",
+    "canonical": "Manguli",
+    "slug": "manguli",
     "count": 1,
-    "parentCity": "Manesar",
-    "citySlug": "manesar"
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
   },
   {
-    "canonical": "Nelamangala",
-    "slug": "nelamangala",
-    "count": 1,
-    "parentCity": "Tumkur",
-    "citySlug": "tumkur"
-  },
-  {
-    "canonical": "Noida",
-    "slug": "noida",
-    "count": 1,
-    "parentCity": "Indore",
-    "citySlug": "indore"
-  },
-  {
-    "canonical": "Noida",
-    "slug": "noida",
+    "canonical": "Medchal",
+    "slug": "medchal",
     "count": 1,
     "parentCity": "Jaipur",
     "citySlug": "jaipur"
+  },
+  {
+    "canonical": "Medchal",
+    "slug": "medchal",
+    "count": 1,
+    "parentCity": "Medchal",
+    "citySlug": "medchal"
+  },
+  {
+    "canonical": "Memaura Road",
+    "slug": "memaura-road",
+    "count": 1,
+    "parentCity": "Lakhimpur Kheri",
+    "citySlug": "lakhimpur-kheri"
+  },
+  {
+    "canonical": "Mohanlalganj",
+    "slug": "mohanlalganj",
+    "count": 1,
+    "parentCity": "Lakhimpur Kheri",
+    "citySlug": "lakhimpur-kheri"
+  },
+  {
+    "canonical": "Mundra Port",
+    "slug": "mundra-port",
+    "count": 1,
+    "parentCity": "Gandhidham",
+    "citySlug": "gandhidham"
+  },
+  {
+    "canonical": "Murthal",
+    "slug": "murthal",
+    "count": 1,
+    "parentCity": "Sonipat",
+    "citySlug": "sonipat"
   },
   {
     "canonical": "Noida",
@@ -2956,32 +5745,130 @@ export const FILTER_MICROMARKETS: MicromarketSummary[] = [
     "citySlug": "kochi"
   },
   {
-    "canonical": "Patancheru",
-    "slug": "patancheru",
+    "canonical": "Oragadam",
+    "slug": "oragadam",
+    "count": 1,
+    "parentCity": "Perambalur",
+    "citySlug": "perambalur"
+  },
+  {
+    "canonical": "Padgha",
+    "slug": "padgha",
     "count": 1,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
   },
   {
-    "canonical": "Sidlaghatta Road/Ekarajapura",
-    "slug": "sidlaghatta-road-ekarajapura",
+    "canonical": "Padgha",
+    "slug": "padgha",
     "count": 1,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Mumbai",
+    "citySlug": "mumbai"
   },
   {
-    "canonical": "Tukkuguda",
-    "slug": "tukkuguda",
+    "canonical": "Padubidri",
+    "slug": "padubidri",
+    "count": 1,
+    "parentCity": "Udupi",
+    "citySlug": "udupi"
+  },
+  {
+    "canonical": "Palsana",
+    "slug": "palsana",
+    "count": 1,
+    "parentCity": "Surat",
+    "citySlug": "surat"
+  },
+  {
+    "canonical": "Pedda Ambarpet",
+    "slug": "pedda-ambarpet",
+    "count": 1,
+    "parentCity": "Wanaparthy",
+    "citySlug": "wanaparthy"
+  },
+  {
+    "canonical": "Penukonda",
+    "slug": "penukonda",
+    "count": 1,
+    "parentCity": "Ananthapuramu",
+    "citySlug": "ananthapuramu"
+  },
+  {
+    "canonical": "Rajpura",
+    "slug": "rajpura",
+    "count": 1,
+    "parentCity": "Patiala",
+    "citySlug": "patiala"
+  },
+  {
+    "canonical": "Ramoji Film City",
+    "slug": "ramoji-film-city",
+    "count": 1,
+    "parentCity": "Wanaparthy",
+    "citySlug": "wanaparthy"
+  },
+  {
+    "canonical": "Sachin",
+    "slug": "sachin",
+    "count": 1,
+    "parentCity": "Surat",
+    "citySlug": "surat"
+  },
+  {
+    "canonical": "Sengadu",
+    "slug": "sengadu",
+    "count": 1,
+    "parentCity": "Perambalur",
+    "citySlug": "perambalur"
+  },
+  {
+    "canonical": "Shendra MIDC",
+    "slug": "shendra-midc",
+    "count": 1,
+    "parentCity": "Aurangabad",
+    "citySlug": "aurangabad"
+  },
+  {
+    "canonical": "Shoolagiri",
+    "slug": "shoolagiri",
+    "count": 1,
+    "parentCity": "Krishnagiri",
+    "citySlug": "krishnagiri"
+  },
+  {
+    "canonical": "Sriperumbudur",
+    "slug": "sriperumbudur",
+    "count": 1,
+    "parentCity": "Perambalur",
+    "citySlug": "perambalur"
+  },
+  {
+    "canonical": "Tangi",
+    "slug": "tangi",
+    "count": 1,
+    "parentCity": "Bhubaneswar",
+    "citySlug": "bhubaneswar"
+  },
+  {
+    "canonical": "Tepla",
+    "slug": "tepla",
+    "count": 1,
+    "parentCity": "Patiala",
+    "citySlug": "patiala"
+  },
+  {
+    "canonical": "Vasind",
+    "slug": "vasind",
     "count": 1,
     "parentCity": "Hyderabad",
     "citySlug": "hyderabad"
   },
   {
-    "canonical": "Uddanapalli",
-    "slug": "uddanapalli",
+    "canonical": "Vasind",
+    "slug": "vasind",
     "count": 1,
-    "parentCity": "Bengaluru",
-    "citySlug": "bengaluru"
+    "parentCity": "Mumbai",
+    "citySlug": "mumbai"
   },
   {
     "canonical": "Yellampet",
@@ -2998,25 +5885,25 @@ export const POPULAR_LOCATION_IDS: Record<'states' | 'cities' | 'micromarkets', 
   "states": [
     "states/karnataka",
     "states/maharashtra",
-    "states/uttar-pradesh",
-    "states/haryana",
     "states/tamil-nadu",
-    "states/telangana"
+    "states/telangana",
+    "states/gujarat",
+    "states/uttar-pradesh"
   ],
   "cities": [
     "cities/bengaluru",
     "cities/hyderabad",
-    "cities/gurugram",
-    "cities/lucknow",
     "cities/ahmedabad",
-    "cities/bhiwandi"
+    "cities/chennai",
+    "cities/gurugram",
+    "cities/lucknow"
   ],
   "micromarkets": [
     "micromarkets/bengaluru/nelamangala",
+    "micromarkets/bengaluru/yelahanka",
+    "micromarkets/hyderabad/medchal",
     "micromarkets/bengaluru/hoskote",
-    "micromarkets/bengaluru/hosur-road",
-    "micromarkets/bengaluru/whitefield",
-    "micromarkets/bengaluru/peenya"
+    "micromarkets/bengaluru/hosur-road"
   ]
 };
 
@@ -3028,7 +5915,7 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
     {
       "name": "Bengaluru",
       "slug": "bengaluru",
-      "listings": 635,
+      "listings": 712,
       "hasPage": true
     },
     {
@@ -3040,19 +5927,13 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
     {
       "name": "Mangaluru",
       "slug": "mangaluru",
-      "listings": 30,
+      "listings": 27,
       "hasPage": true
     },
     {
       "name": "Hubli",
       "slug": "hubli",
-      "listings": 16,
-      "hasPage": true
-    },
-    {
-      "name": "Kolar",
-      "slug": "kolar",
-      "listings": 16,
+      "listings": 26,
       "hasPage": true
     },
     {
@@ -3062,15 +5943,15 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": true
     },
     {
-      "name": "Mysore",
-      "slug": "mysore",
-      "listings": 8,
+      "name": "Kolar",
+      "slug": "kolar",
+      "listings": 11,
       "hasPage": true
     },
     {
-      "name": "Ballari",
-      "slug": "ballari",
-      "listings": 5,
+      "name": "Mysore",
+      "slug": "mysore",
+      "listings": 8,
       "hasPage": true
     },
     {
@@ -3078,6 +5959,18 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "slug": "shivamogga",
       "listings": 5,
       "hasPage": true
+    },
+    {
+      "name": "Ballari",
+      "slug": "ballari",
+      "listings": 4,
+      "hasPage": false
+    },
+    {
+      "name": "Udupi",
+      "slug": "udupi",
+      "listings": 4,
+      "hasPage": false
     },
     {
       "name": "Vijayapura",
@@ -3088,6 +5981,24 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
     {
       "name": "Belagavi",
       "slug": "belagavi",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Bidar",
+      "slug": "bidar",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Chitradurga",
+      "slug": "chitradurga",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Davanagere",
+      "slug": "davanagere",
       "listings": 1,
       "hasPage": false
     },
@@ -3108,7 +6019,7 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
     {
       "name": "Hyderabad",
       "slug": "hyderabad",
-      "listings": 166,
+      "listings": 194,
       "hasPage": true
     },
     {
@@ -3122,208 +6033,10 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "slug": "bhongir",
       "listings": 1,
       "hasPage": false
-    }
-  ],
-  "haryana": [
-    {
-      "name": "Gurugram",
-      "slug": "gurugram",
-      "listings": 137,
-      "hasPage": true
     },
     {
-      "name": "Sonipat",
-      "slug": "sonipat",
-      "listings": 7,
-      "hasPage": true
-    },
-    {
-      "name": "Dharuhera",
-      "slug": "dharuhera",
-      "listings": 5,
-      "hasPage": true
-    },
-    {
-      "name": "Karnal",
-      "slug": "karnal",
-      "listings": 5,
-      "hasPage": true
-    },
-    {
-      "name": "Palwal",
-      "slug": "palwal",
-      "listings": 4,
-      "hasPage": false
-    },
-    {
-      "name": "Faridabad",
-      "slug": "faridabad",
-      "listings": 3,
-      "hasPage": false
-    },
-    {
-      "name": "Bilaspur",
-      "slug": "bilaspur",
-      "listings": 2,
-      "hasPage": false
-    },
-    {
-      "name": "Manesar",
-      "slug": "manesar",
-      "listings": 2,
-      "hasPage": false
-    },
-    {
-      "name": "Rewari",
-      "slug": "rewari",
-      "listings": 2,
-      "hasPage": false
-    },
-    {
-      "name": "Ambala",
-      "slug": "ambala",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Mahendragarh",
-      "slug": "mahendragarh",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Rohtak",
-      "slug": "rohtak",
-      "listings": 1,
-      "hasPage": false
-    }
-  ],
-  "uttar-pradesh": [
-    {
-      "name": "Lucknow",
-      "slug": "lucknow",
-      "listings": 82,
-      "hasPage": true
-    },
-    {
-      "name": "Ghaziabad",
-      "slug": "ghaziabad",
-      "listings": 45,
-      "hasPage": true
-    },
-    {
-      "name": "Noida",
-      "slug": "noida",
-      "listings": 24,
-      "hasPage": true
-    },
-    {
-      "name": "Dadri",
-      "slug": "dadri",
-      "listings": 9,
-      "hasPage": true
-    },
-    {
-      "name": "Kanpur",
-      "slug": "kanpur",
-      "listings": 5,
-      "hasPage": true
-    },
-    {
-      "name": "Varanasi",
-      "slug": "varanasi",
-      "listings": 4,
-      "hasPage": false
-    },
-    {
-      "name": "Aligarh",
-      "slug": "aligarh",
-      "listings": 2,
-      "hasPage": false
-    },
-    {
-      "name": "Hapur",
-      "slug": "hapur",
-      "listings": 2,
-      "hasPage": false
-    },
-    {
-      "name": "Barabanki",
-      "slug": "barabanki",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Chandauli",
-      "slug": "chandauli",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Shamli",
-      "slug": "shamli",
-      "listings": 1,
-      "hasPage": false
-    }
-  ],
-  "tamil-nadu": [
-    {
-      "name": "Chennai",
-      "slug": "chennai",
-      "listings": 61,
-      "hasPage": true
-    },
-    {
-      "name": "Hosur",
-      "slug": "hosur",
-      "listings": 38,
-      "hasPage": true
-    },
-    {
-      "name": "Coimbatore",
-      "slug": "coimbatore",
-      "listings": 30,
-      "hasPage": true
-    },
-    {
-      "name": "Madurai",
-      "slug": "madurai",
-      "listings": 10,
-      "hasPage": true
-    },
-    {
-      "name": "Salem",
-      "slug": "salem",
-      "listings": 5,
-      "hasPage": true
-    },
-    {
-      "name": "Tiruppur",
-      "slug": "tiruppur",
-      "listings": 2,
-      "hasPage": false
-    },
-    {
-      "name": "Krishnagiri",
-      "slug": "krishnagiri",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Perambalur",
-      "slug": "perambalur",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Sivaganga",
-      "slug": "sivaganga",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Villupuram",
-      "slug": "villupuram",
+      "name": "Wanaparthy",
+      "slug": "wanaparthy",
       "listings": 1,
       "hasPage": false
     }
@@ -3332,24 +6045,42 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
     {
       "name": "Ahmedabad",
       "slug": "ahmedabad",
-      "listings": 60,
+      "listings": 94,
       "hasPage": true
     },
     {
       "name": "Rajkot",
       "slug": "rajkot",
-      "listings": 27,
+      "listings": 36,
       "hasPage": true
     },
     {
       "name": "Surat",
       "slug": "surat",
-      "listings": 15,
+      "listings": 13,
       "hasPage": true
     },
     {
-      "name": "Dahej",
-      "slug": "dahej",
+      "name": "Kheda",
+      "slug": "kheda",
+      "listings": 6,
+      "hasPage": true
+    },
+    {
+      "name": "Vadodara",
+      "slug": "vadodara",
+      "listings": 5,
+      "hasPage": true
+    },
+    {
+      "name": "Valsad",
+      "slug": "valsad",
+      "listings": 4,
+      "hasPage": false
+    },
+    {
+      "name": "Morbi",
+      "slug": "morbi",
       "listings": 3,
       "hasPage": false
     },
@@ -3360,21 +6091,15 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": false
     },
     {
-      "name": "Vadodara",
-      "slug": "vadodara",
-      "listings": 3,
-      "hasPage": false
-    },
-    {
-      "name": "Valsad",
-      "slug": "valsad",
-      "listings": 3,
-      "hasPage": false
-    },
-    {
       "name": "Bhavnagar",
       "slug": "bhavnagar",
-      "listings": 1,
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Jamnagar",
+      "slug": "jamnagar",
+      "listings": 2,
       "hasPage": false
     },
     {
@@ -3390,26 +6115,8 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": false
     },
     {
-      "name": "Jamnagar",
-      "slug": "jamnagar",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Kheda",
-      "slug": "kheda",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
       "name": "Mehsana",
       "slug": "mehsana",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Morbi",
-      "slug": "morbi",
       "listings": 1,
       "hasPage": false
     },
@@ -3426,13 +6133,375 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": false
     }
   ],
-  "maharashtra": [
+  "tamil-nadu": [
     {
-      "name": "Bhiwandi",
-      "slug": "bhiwandi",
-      "listings": 58,
+      "name": "Chennai",
+      "slug": "chennai",
+      "listings": 93,
       "hasPage": true
     },
+    {
+      "name": "Coimbatore",
+      "slug": "coimbatore",
+      "listings": 41,
+      "hasPage": true
+    },
+    {
+      "name": "Hosur",
+      "slug": "hosur",
+      "listings": 40,
+      "hasPage": true
+    },
+    {
+      "name": "Madurai",
+      "slug": "madurai",
+      "listings": 12,
+      "hasPage": true
+    },
+    {
+      "name": "Salem",
+      "slug": "salem",
+      "listings": 6,
+      "hasPage": true
+    },
+    {
+      "name": "Tiruchirappalli",
+      "slug": "tiruchirappalli",
+      "listings": 6,
+      "hasPage": true
+    },
+    {
+      "name": "Chengalpattu",
+      "slug": "chengalpattu",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Krishnagiri",
+      "slug": "krishnagiri",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Tiruppur",
+      "slug": "tiruppur",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Perambalur",
+      "slug": "perambalur",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Tirunelveli",
+      "slug": "tirunelveli",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Vellore",
+      "slug": "vellore",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Ambattur",
+      "slug": "ambattur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Pudukkottai",
+      "slug": "pudukkottai",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Sivaganga",
+      "slug": "sivaganga",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Sriperumbudur",
+      "slug": "sriperumbudur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Tiruvallur",
+      "slug": "tiruvallur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Villupuram",
+      "slug": "villupuram",
+      "listings": 1,
+      "hasPage": false
+    }
+  ],
+  "haryana": [
+    {
+      "name": "Gurugram",
+      "slug": "gurugram",
+      "listings": 66,
+      "hasPage": true
+    },
+    {
+      "name": "Faridabad",
+      "slug": "faridabad",
+      "listings": 4,
+      "hasPage": false
+    },
+    {
+      "name": "Karnal",
+      "slug": "karnal",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Palwal",
+      "slug": "palwal",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Bilaspur",
+      "slug": "bilaspur",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Sonipat",
+      "slug": "sonipat",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Ambala",
+      "slug": "ambala",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Bhiwani",
+      "slug": "bhiwani",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Mahendragarh",
+      "slug": "mahendragarh",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Rewari",
+      "slug": "rewari",
+      "listings": 1,
+      "hasPage": false
+    }
+  ],
+  "uttar-pradesh": [
+    {
+      "name": "Lucknow",
+      "slug": "lucknow",
+      "listings": 56,
+      "hasPage": true
+    },
+    {
+      "name": "Varanasi",
+      "slug": "varanasi",
+      "listings": 15,
+      "hasPage": true
+    },
+    {
+      "name": "Kanpur",
+      "slug": "kanpur",
+      "listings": 9,
+      "hasPage": true
+    },
+    {
+      "name": "Ghaziabad",
+      "slug": "ghaziabad",
+      "listings": 8,
+      "hasPage": true
+    },
+    {
+      "name": "Noida",
+      "slug": "noida",
+      "listings": 7,
+      "hasPage": true
+    },
+    {
+      "name": "Dadri",
+      "slug": "dadri",
+      "listings": 4,
+      "hasPage": false
+    },
+    {
+      "name": "Agra",
+      "slug": "agra",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Barabanki",
+      "slug": "barabanki",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Chandauli",
+      "slug": "chandauli",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Greater Noida",
+      "slug": "greater-noida",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Hapur",
+      "slug": "hapur",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Baghpat",
+      "slug": "baghpat",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Balrampur",
+      "slug": "balrampur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Bareilly",
+      "slug": "bareilly",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Farrukhabad",
+      "slug": "farrukhabad",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Ghazipur",
+      "slug": "ghazipur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Gorakhpur",
+      "slug": "gorakhpur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Lakhimpur Kheri",
+      "slug": "lakhimpur-kheri",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Raebareli",
+      "slug": "raebareli",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Shamli",
+      "slug": "shamli",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Sitapur",
+      "slug": "sitapur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Sultanpur",
+      "slug": "sultanpur",
+      "listings": 1,
+      "hasPage": false
+    }
+  ],
+  "bihar": [
+    {
+      "name": "Patna",
+      "slug": "patna",
+      "listings": 56,
+      "hasPage": true
+    },
+    {
+      "name": "Bhagalpur",
+      "slug": "bhagalpur",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Gopalganj",
+      "slug": "gopalganj",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Khagaria",
+      "slug": "khagaria",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Vaishali",
+      "slug": "vaishali",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Araria",
+      "slug": "araria",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Chapra",
+      "slug": "chapra",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Kaimur",
+      "slug": "kaimur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Nalanda",
+      "slug": "nalanda",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Sitamarhi",
+      "slug": "sitamarhi",
+      "listings": 1,
+      "hasPage": false
+    }
+  ],
+  "maharashtra": [
     {
       "name": "Pune",
       "slug": "pune",
@@ -3440,21 +6509,45 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": true
     },
     {
+      "name": "Bhiwandi",
+      "slug": "bhiwandi",
+      "listings": 54,
+      "hasPage": true
+    },
+    {
       "name": "Navi Mumbai",
       "slug": "navi-mumbai",
-      "listings": 39,
+      "listings": 40,
       "hasPage": true
     },
     {
       "name": "Nagpur",
       "slug": "nagpur",
-      "listings": 21,
+      "listings": 27,
+      "hasPage": true
+    },
+    {
+      "name": "Nashik",
+      "slug": "nashik",
+      "listings": 15,
       "hasPage": true
     },
     {
       "name": "Mumbai",
       "slug": "mumbai",
+      "listings": 12,
+      "hasPage": true
+    },
+    {
+      "name": "Chhatrapati Sambhajinagar / Aurangabad",
+      "slug": "chhatrapati-sambhajinagar--aurangabad",
       "listings": 11,
+      "hasPage": true
+    },
+    {
+      "name": "Solapur",
+      "slug": "solapur",
+      "listings": 7,
       "hasPage": true
     },
     {
@@ -3470,20 +6563,26 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": true
     },
     {
-      "name": "Chhatrapati Sambhajinagar / Aurangabad",
-      "slug": "chhatrapati-sambhajinagar--aurangabad",
-      "listings": 3,
-      "hasPage": false
-    },
-    {
-      "name": "Solapur",
-      "slug": "solapur",
-      "listings": 3,
+      "name": "Latur",
+      "slug": "latur",
+      "listings": 4,
       "hasPage": false
     },
     {
       "name": "Ahmednagar",
       "slug": "ahmednagar",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Jalgaon",
+      "slug": "jalgaon",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Nanded",
+      "slug": "nanded",
       "listings": 2,
       "hasPage": false
     },
@@ -3494,8 +6593,20 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": false
     },
     {
-      "name": "Jalgaon",
-      "slug": "jalgaon",
+      "name": "Akola",
+      "slug": "akola",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Buldhana",
+      "slug": "buldhana",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Jalna",
+      "slug": "jalna",
       "listings": 1,
       "hasPage": false
     },
@@ -3506,57 +6617,17 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": false
     }
   ],
-  "delhi": [
-    {
-      "name": "Delhi",
-      "slug": "delhi",
-      "listings": 58,
-      "hasPage": true
-    },
-    {
-      "name": "New Delhi",
-      "slug": "new-delhi",
-      "listings": 2,
-      "hasPage": false
-    }
-  ],
-  "west-bengal": [
-    {
-      "name": "Kolkata",
-      "slug": "kolkata",
-      "listings": 51,
-      "hasPage": true
-    },
-    {
-      "name": "Kharagpur",
-      "slug": "kharagpur",
-      "listings": 1,
-      "hasPage": false
-    },
-    {
-      "name": "Siliguri",
-      "slug": "siliguri",
-      "listings": 1,
-      "hasPage": false
-    }
-  ],
   "andhra-pradesh": [
     {
       "name": "Vijayawada",
       "slug": "vijayawada",
-      "listings": 50,
+      "listings": 47,
       "hasPage": true
     },
     {
       "name": "Visakhapatnam",
       "slug": "visakhapatnam",
-      "listings": 28,
-      "hasPage": true
-    },
-    {
-      "name": "Guntur",
-      "slug": "guntur",
-      "listings": 9,
+      "listings": 29,
       "hasPage": true
     },
     {
@@ -3566,15 +6637,21 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": true
     },
     {
-      "name": "Tirupati",
-      "slug": "tirupati",
-      "listings": 3,
-      "hasPage": false
+      "name": "Guntur",
+      "slug": "guntur",
+      "listings": 6,
+      "hasPage": true
     },
     {
       "name": "Nellore",
       "slug": "nellore",
-      "listings": 2,
+      "listings": 6,
+      "hasPage": true
+    },
+    {
+      "name": "Tirupati",
+      "slug": "tirupati",
+      "listings": 3,
       "hasPage": false
     },
     {
@@ -3588,28 +6665,96 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "slug": "ananthapuramu",
       "listings": 1,
       "hasPage": false
+    },
+    {
+      "name": "Kakinada",
+      "slug": "kakinada",
+      "listings": 1,
+      "hasPage": false
     }
   ],
-  "bihar": [
+  "west-bengal": [
     {
-      "name": "Patna",
-      "slug": "patna",
-      "listings": 42,
+      "name": "Kolkata",
+      "slug": "kolkata",
+      "listings": 46,
       "hasPage": true
+    },
+    {
+      "name": "Kharagpur",
+      "slug": "kharagpur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Malda",
+      "slug": "malda",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Siliguri",
+      "slug": "siliguri",
+      "listings": 1,
+      "hasPage": false
+    }
+  ],
+  "delhi": [
+    {
+      "name": "Delhi",
+      "slug": "delhi",
+      "listings": 45,
+      "hasPage": true
+    },
+    {
+      "name": "New Delhi",
+      "slug": "new-delhi",
+      "listings": 3,
+      "hasPage": false
     }
   ],
   "madhya-pradesh": [
     {
       "name": "Indore",
       "slug": "indore",
-      "listings": 35,
+      "listings": 45,
       "hasPage": true
     },
     {
       "name": "Bhopal",
       "slug": "bhopal",
-      "listings": 7,
+      "listings": 20,
       "hasPage": true
+    },
+    {
+      "name": "Jabalpur",
+      "slug": "jabalpur",
+      "listings": 6,
+      "hasPage": true
+    },
+    {
+      "name": "Dewas",
+      "slug": "dewas",
+      "listings": 4,
+      "hasPage": false
+    },
+    {
+      "name": "Chhindwara",
+      "slug": "chhindwara",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Barwani",
+      "slug": "barwani",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Burhanpur",
+      "slug": "burhanpur",
+      "listings": 2,
+      "hasPage": false
     },
     {
       "name": "Gwalior",
@@ -3618,14 +6763,68 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": false
     },
     {
-      "name": "Jabalpur",
-      "slug": "jabalpur",
+      "name": "Itarsi",
+      "slug": "itarsi",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Khandwa",
+      "slug": "khandwa",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Seoni",
+      "slug": "seoni",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Ujjain",
+      "slug": "ujjain",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Dhar",
+      "slug": "dhar",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Guna",
+      "slug": "guna",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Harda",
+      "slug": "harda",
       "listings": 1,
       "hasPage": false
     },
     {
       "name": "Narmadapuram",
       "slug": "narmadapuram",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Narsinghpur",
+      "slug": "narsinghpur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Neemuch",
+      "slug": "neemuch",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Rajgarh",
+      "slug": "rajgarh",
       "listings": 1,
       "hasPage": false
     },
@@ -3640,40 +6839,58 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "slug": "satna",
       "listings": 1,
       "hasPage": false
-    }
-  ],
-  "rajasthan": [
-    {
-      "name": "Jaipur",
-      "slug": "jaipur",
-      "listings": 33,
-      "hasPage": true
     },
     {
-      "name": "Bhiwadi",
-      "slug": "bhiwadi",
-      "listings": 8,
-      "hasPage": true
+      "name": "Sehore",
+      "slug": "sehore",
+      "listings": 1,
+      "hasPage": false
     },
     {
-      "name": "Jodhpur",
-      "slug": "jodhpur",
-      "listings": 6,
-      "hasPage": true
+      "name": "Shajapur",
+      "slug": "shajapur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Tikamgarh",
+      "slug": "tikamgarh",
+      "listings": 1,
+      "hasPage": false
     }
   ],
   "odisha": [
     {
       "name": "Bhubaneswar",
       "slug": "bhubaneswar",
-      "listings": 23,
+      "listings": 27,
       "hasPage": true
     },
     {
       "name": "Cuttack",
       "slug": "cuttack",
-      "listings": 8,
+      "listings": 20,
       "hasPage": true
+    }
+  ],
+  "assam": [
+    {
+      "name": "Guwahati",
+      "slug": "guwahati",
+      "listings": 20,
+      "hasPage": true
+    },
+    {
+      "name": "Jorhat",
+      "slug": "jorhat",
+      "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Barpeta",
+      "slug": "barpeta",
+      "listings": 1,
+      "hasPage": false
     }
   ],
   "chhattisgarh": [
@@ -3684,17 +6901,109 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": true
     }
   ],
-  "assam": [
+  "rajasthan": [
     {
-      "name": "Guwahati",
-      "slug": "guwahati",
-      "listings": 13,
+      "name": "Jaipur",
+      "slug": "jaipur",
+      "listings": 18,
       "hasPage": true
     },
     {
-      "name": "Jorhat",
-      "slug": "jorhat",
+      "name": "Jodhpur",
+      "slug": "jodhpur",
+      "listings": 9,
+      "hasPage": true
+    },
+    {
+      "name": "Bhiwadi",
+      "slug": "bhiwadi",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Bikaner",
+      "slug": "bikaner",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Dholpur",
+      "slug": "dholpur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Didwana-kuchaman",
+      "slug": "didwana-kuchaman",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Phalodi",
+      "slug": "phalodi",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Sirohi",
+      "slug": "sirohi",
+      "listings": 1,
+      "hasPage": false
+    }
+  ],
+  "kerala": [
+    {
+      "name": "Kochi",
+      "slug": "kochi",
+      "listings": 16,
+      "hasPage": true
+    },
+    {
+      "name": "Ernakulam",
+      "slug": "ernakulam",
+      "listings": 12,
+      "hasPage": true
+    },
+    {
+      "name": "Palakkad",
+      "slug": "palakkad",
+      "listings": 5,
+      "hasPage": true
+    },
+    {
+      "name": "Thiruvananthapuram",
+      "slug": "thiruvananthapuram",
+      "listings": 5,
+      "hasPage": true
+    },
+    {
+      "name": "Kollam",
+      "slug": "kollam",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Kozhikode",
+      "slug": "kozhikode",
       "listings": 2,
+      "hasPage": false
+    },
+    {
+      "name": "Irinjalakuda",
+      "slug": "irinjalakuda",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Thrippunithura",
+      "slug": "thrippunithura",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Thrissur",
+      "slug": "thrissur",
+      "listings": 1,
       "hasPage": false
     }
   ],
@@ -3702,7 +7011,7 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
     {
       "name": "Ranchi",
       "slug": "ranchi",
-      "listings": 12,
+      "listings": 15,
       "hasPage": true
     },
     {
@@ -3710,30 +7019,54 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "slug": "jamshedpur",
       "listings": 6,
       "hasPage": true
-    }
-  ],
-  "kerala": [
-    {
-      "name": "Ernakulam",
-      "slug": "ernakulam",
-      "listings": 10,
-      "hasPage": true
     },
     {
-      "name": "Kochi",
-      "slug": "kochi",
-      "listings": 10,
-      "hasPage": true
-    },
-    {
-      "name": "Kollam",
-      "slug": "kollam",
-      "listings": 2,
+      "name": "Chatra",
+      "slug": "chatra",
+      "listings": 1,
       "hasPage": false
     },
     {
-      "name": "Palakkad",
-      "slug": "palakkad",
+      "name": "Dhanbad",
+      "slug": "dhanbad",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Medininagar",
+      "slug": "medininagar",
+      "listings": 1,
+      "hasPage": false
+    }
+  ],
+  "uttarakhand": [
+    {
+      "name": "Dehradun",
+      "slug": "dehradun",
+      "listings": 13,
+      "hasPage": true
+    },
+    {
+      "name": "Rudrapur",
+      "slug": "rudrapur",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
+      "name": "Haridwar",
+      "slug": "haridwar",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Kashipur",
+      "slug": "kashipur",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Ramnagar",
+      "slug": "ramnagar",
       "listings": 1,
       "hasPage": false
     }
@@ -3742,13 +7075,19 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
     {
       "name": "Ludhiana",
       "slug": "ludhiana",
-      "listings": 9,
+      "listings": 10,
       "hasPage": true
     },
     {
       "name": "Mohali",
       "slug": "mohali",
-      "listings": 6,
+      "listings": 8,
+      "hasPage": true
+    },
+    {
+      "name": "Rajpura",
+      "slug": "rajpura",
+      "listings": 8,
       "hasPage": true
     },
     {
@@ -3758,21 +7097,9 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": false
     },
     {
-      "name": "Tepla",
-      "slug": "tepla",
-      "listings": 4,
-      "hasPage": false
-    },
-    {
-      "name": "Rajpura",
-      "slug": "rajpura",
-      "listings": 2,
-      "hasPage": false
-    },
-    {
       "name": "Patiala",
       "slug": "patiala",
-      "listings": 1,
+      "listings": 3,
       "hasPage": false
     }
   ],
@@ -3784,20 +7111,44 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": true
     },
     {
+      "name": "Mapusa",
+      "slug": "mapusa",
+      "listings": 4,
+      "hasPage": false
+    },
+    {
+      "name": "South Goa",
+      "slug": "south-goa",
+      "listings": 4,
+      "hasPage": false
+    },
+    {
+      "name": "Vasco Da Gama",
+      "slug": "vasco-da-gama",
+      "listings": 3,
+      "hasPage": false
+    },
+    {
       "name": "Goa",
       "slug": "goa",
       "listings": 2,
       "hasPage": false
     },
     {
-      "name": "Mapusa",
-      "slug": "mapusa",
+      "name": "Margao",
+      "slug": "margao",
       "listings": 2,
       "hasPage": false
     },
     {
-      "name": "Margao",
-      "slug": "margao",
+      "name": "Mormugao",
+      "slug": "mormugao",
+      "listings": 1,
+      "hasPage": false
+    },
+    {
+      "name": "Panaji",
+      "slug": "panaji",
       "listings": 1,
       "hasPage": false
     }
@@ -3806,7 +7157,7 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
     {
       "name": "Puducherry",
       "slug": "puducherry",
-      "listings": 5,
+      "listings": 6,
       "hasPage": true
     }
   ],
@@ -3818,19 +7169,19 @@ export const STATE_CITIES: Record<string, { name: string; slug: string; listings
       "hasPage": false
     }
   ],
-  "uttarakhand": [
-    {
-      "name": "Rudrapur",
-      "slug": "rudrapur",
-      "listings": 3,
-      "hasPage": false
-    }
-  ],
   "jammu-and-kashmir": [
     {
       "name": "Jammu",
       "slug": "jammu",
       "listings": 2,
+      "hasPage": false
+    }
+  ],
+  "himachal-pradesh": [
+    {
+      "name": "Shimla",
+      "slug": "shimla",
+      "listings": 1,
       "hasPage": false
     }
   ],
