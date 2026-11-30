@@ -4,7 +4,9 @@ import { build } from 'esbuild';
 import { locationTypeCombos } from '../scripts/lib/locations.mjs';
 
 const bundled = await build({
-  entryPoints: ['src/loaders/locationLoader.ts'], bundle: true, write: false,
+  stdin: { contents: `export * from './src/loaders/locationLoader';
+    export * from './src/lib/locationListingSeed';`, resolveDir: process.cwd(), loader: 'ts' },
+  bundle: true, write: false,
   platform: 'node', format: 'esm', drop: ['console'],
   define: { '__DEV_SERVER__': 'true', 'import.meta.env': JSON.stringify({ SSR: false, VITE_API_BASE_URL: 'https://fixture.invalid' }) },
 });
@@ -112,6 +114,18 @@ test('type links and static routes include hybrid stock and normalized location 
   assert.deepEqual(await loader.cityTypeStaticPaths(), ['/listings/city/new-town/peb', '/listings/city/new-town/rcc']);
   const typed = await loader.cityTypeListingsLoader({ params: { city: 'new-town', type: 'peb' } });
   assert.equal(typed.pagination.totalItems, 1);
+});
+
+test('legacy location seeds put approved-photo cards first before cutting the first page', async () => {
+  const { createLocationListingSeed } = await freshLoader();
+  const warehouses = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, size: 10000,
+    warehouseType: 'PEB', location: { city: 'Bengaluru', state: 'Karnataka' },
+    image: i < 3 ? `https://fixture.test/${i + 1}.jpg` : '' }));
+  const seed = createLocationListingSeed({ type: 'city', canonical: 'Bengaluru', slug: 'bengaluru', warehouses });
+  assert.deepEqual(seed.warehouses.slice(0, 5).map(row => row.id), [3, 2, 1, 30, 29]);
+  assert.equal(seed.pagination.totalItems, 30);
+  assert.equal(seed.warehouses.length, seed.pagination.pageSize);
+  assert.deepEqual(warehouses.map(row => row.id), Array.from({ length: 30 }, (_, i) => i + 1));
 });
 
 test('sitemap type routes follow the same hybrid and whitespace matching as the API', () => {

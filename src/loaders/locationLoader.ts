@@ -15,7 +15,7 @@ import type { ListingsLoaderData } from './warehouseLoader';
 import { getLocationPageContent, locationPages, type LocationPageContent } from '@/data/locationPages';
 import { getLocations, locationStats, locationOverviewPath, locationPath, type LocationKind, type LocationStats } from '@/services/locationsAPI';
 import { orderForDisplay } from '@/lib/warehouseCardData';
-import { bestTierOnePhoto, reportsQualityTiers } from '@/lib/warehouseImages';
+import { bestTierOnePhoto, reportsQualityTiers, preferredWarehouseImages } from '@/lib/warehouseImages';
 import { resolveStateCities } from '@/lib/stateCities';
 import {
   buildableMicromarkets,
@@ -71,13 +71,20 @@ export function getAllWarehouses(inventory: WarehouseInventory = 'published'): P
 async function fetchAllWarehouses(inventory: WarehouseInventory): Promise<Warehouse[]> {
   const all: Warehouse[] = [];
   let page = 1;
+  let total: number | undefined;
   while (true) {
-    const resp = await warehouseAPI.getWarehouses(page, FETCH_PAGE_SIZE, undefined, undefined, inventory);
+    const resp = await warehouseAPI.getWarehouses(page, FETCH_PAGE_SIZE, { sort: 'id' }, undefined, inventory);
+    if (page === 1) total = resp.pagination.totalItems;
+    if (!Number.isSafeInteger(total) || resp.pagination.totalItems !== total) throw new Error('Warehouse inventory changed during pagination; retry');
     all.push(...resp.data);
     if (page >= resp.pagination.totalPages || resp.data.length === 0) break;
     page += 1;
   }
-  return all;
+  if (all.length !== total || new Set(all.map(row => row.id)).size !== total) throw new Error('Incomplete warehouse inventory; retry');
+  // Full-inventory consumers still receive photo buckets, after a stable walk.
+  const withPhotos: Warehouse[] = [], withoutPhotos: Warehouse[] = [];
+  for (const warehouse of all) (preferredWarehouseImages(warehouse).images.length ? withPhotos : withoutPhotos).push(warehouse);
+  return [...withPhotos, ...withoutPhotos];
 }
 
 // ----- public types + summaries ---------------------------------------------

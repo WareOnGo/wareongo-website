@@ -55,6 +55,17 @@ test('capped builds accept a backend that supports the cutoff', async t => {
   assert.equal((await fetchInventory('https://backend.example/warehouses?maxId=2893', {}, true)).status, 200);
 });
 
+test('catalogue walks cannot silently accept a backend that ignores stable ID ordering', async t => {
+  for (const version of ['3', '4']) {
+    t.mock.method(globalThis, 'fetch', async () => Response.json({ data: [] }, {
+      headers: { 'X-Wareongo-Cache': 'bypass', 'X-Wareongo-Listing-Filters': version },
+    }));
+    const read = fetchInventory('https://backend.example/warehouses?sort=id', {}, true);
+    if (version === '3') await assert.rejects(read, /sort=id/);
+    else assert.equal((await read).status, 200);
+  }
+});
+
 test('fresh reads retain bounded retries and the bypass on every attempt', async t => {
   const timer = setTimeout;
   t.mock.method(globalThis, 'setTimeout', callback => timer(callback, 0));

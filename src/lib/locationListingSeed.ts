@@ -26,7 +26,8 @@ export function createLocationListingSeed(data: LocationListingsLoaderData, page
     // Older cached loader payloads contain the entire inventory. Paint their
     // first page immediately, then refresh against the API (timestamp zero).
     ...(page ?? {
-      warehouses: inventory.sort((a, b) => b.id - a.id).slice(0, DEFAULT_PAGE_SIZE),
+      warehouses: inventory.sort((a, b) => Number(Boolean(b.image)) - Number(Boolean(a.image))
+        || b.id - a.id).slice(0, DEFAULT_PAGE_SIZE),
       pagination: { currentPage: 1, pageSize: DEFAULT_PAGE_SIZE, totalItems: inventory.length,
         totalPages: Math.ceil(inventory.length / DEFAULT_PAGE_SIZE) },
       fetchedAt: 0,

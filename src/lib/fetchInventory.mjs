@@ -27,5 +27,10 @@ export async function fetchInventory(url, init = {}, fresh = false) {
     await response.body?.cancel().catch(() => {});
     throw new Error('Deploy backend maxId support before rebuilding the website. The warehouse cutoff was not acknowledged.');
   }
+  if (response.ok && new URL(url).pathname.endsWith('/warehouses') && new URL(url).searchParams.get('sort') === 'id'
+    && !(Number(response.headers.get('X-Wareongo-Listing-Filters')) >= 4)) {
+    await response.body?.cancel().catch(() => {});
+    throw new Error('Deploy backend sort=id support before rebuilding the website. Stable catalogue ordering was not acknowledged.');
+  }
   return response;
 }

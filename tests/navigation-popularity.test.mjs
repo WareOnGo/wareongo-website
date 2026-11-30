@@ -109,10 +109,10 @@ async function generatorHarness(t) {
     "  fs.appendFileSync('requests.jsonl', JSON.stringify({ endpoint, cache: init.cache, headers: Object.fromEntries(init.headers) }) + '\\n');",
     "  if (!['/warehouses', '/locations', '/micromarkets'].includes(endpoint)) throw new Error('Unexpected request: ' + url);",
     "  const broken = endpoint === '/locations' && fixture.failure;",
-    "  const body = endpoint === '/warehouses' ? { data: fixture.warehouses, pagination: { totalPages: 1 } }",
+    "  const body = endpoint === '/warehouses' ? { data: [...fixture.warehouses].sort((a, b) => b.id - a.id), pagination: { totalPages: 1, totalItems: fixture.warehouses.length } }",
     "    : { data: endpoint === '/locations' ? fixture.locations : fixture.micromarkets };",
     "  return new Response(JSON.stringify(body), { status: broken === 'http' ? 400 : 200,",
-    "    headers: broken === 'stale' ? {} : { 'X-Wareongo-Cache': 'bypass', 'X-Wareongo-Listing-Filters': fixture.failure === 'legacy-filters' ? '1' : '2' } });",
+    "    headers: broken === 'stale' ? {} : { 'X-Wareongo-Cache': 'bypass', 'X-Wareongo-Listing-Filters': fixture.failure === 'legacy-filters' ? '1' : '4' } });",
     "};",
   ].join('\n'));
   return {

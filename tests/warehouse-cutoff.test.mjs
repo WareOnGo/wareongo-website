@@ -8,7 +8,7 @@ import { highestWarehouseId } from '../scripts/lib/warehouse-build.mjs';
 import { fetchAllWarehouses } from '../scripts/lib/locations.mjs';
 import { generateWarehouseRouteMap } from '../scripts/generate-warehouse-route-map.mjs';
 
-const headers = { 'X-Wareongo-Cache': 'bypass', 'X-Wareongo-Listing-Filters': '3' };
+const headers = { 'X-Wareongo-Cache': 'bypass', 'X-Wareongo-Listing-Filters': '4' };
 const row = id => ({ id, city: 'Bengaluru', state: 'Karnataka', address: `Warehouse ${id}`,
   totalSpaceSqft: [10000], warehouseType: 'PEB', photos: [] });
 
@@ -25,12 +25,13 @@ test('a build starts uncapped, then pins later pages so inserts cannot shift its
   const requests = [];
   t.mock.method(globalThis, 'fetch', async input => {
     const url = new URL(input);
+    assert.equal(url.searchParams.get('sort'), 'id');
     requests.push(url);
     const live = requests.length === 1 ? rows : [{ id: 505 }, { id: 504 }, ...rows];
     const eligible = live.filter(w => !url.searchParams.has('maxId') || w.id <= Number(url.searchParams.get('maxId')));
     const page = Number(url.searchParams.get('page'));
     return Response.json({ data: eligible.slice((page - 1) * 500, page * 500),
-      pagination: { totalPages: Math.ceil(eligible.length / 500) } }, { headers });
+      pagination: { totalPages: Math.ceil(eligible.length / 500), totalItems: eligible.length } }, { headers });
   });
   assert.deepEqual(await fetchAllWarehouses(), rows);
   assert.equal(requests[0].searchParams.has('maxId'), false);
@@ -38,6 +39,33 @@ test('a build starts uncapped, then pins later pages so inserts cannot shift its
   requests.length = 0;
   assert.deepEqual(await fetchAllWarehouses(500), rows.filter(w => w.id <= 500));
   assert.equal(requests[0].searchParams.get('maxId'), '500', 'post-build generators reuse the cutoff from page one');
+});
+
+test('builds retain the newest warehouse without photos and cannot be reordered by approval changes', async t => {
+  const rows = Array.from({ length: 502 }, (_, i) => ({ ...row(502 - i), images: i ? [{ originalUrl: 'https://fixture.test/photo.jpg' }] : [] }));
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async input => {
+    const url = new URL(input); calls++;
+    const changed = rows.map(w => calls > 1 && w.id < 20 ? { ...w, images: [] } : w);
+    const eligible = changed.filter(w => !url.searchParams.has('maxId') || w.id <= Number(url.searchParams.get('maxId')));
+    if (url.searchParams.get('sort') !== 'id') eligible.sort((a, b) => b.images.length - a.images.length || b.id - a.id);
+    const page = Number(url.searchParams.get('page'));
+    return Response.json({ data: eligible.slice((page - 1) * 500, page * 500),
+      pagination: { totalItems: eligible.length, totalPages: Math.ceil(eligible.length / 500) } }, { headers });
+  });
+  assert.deepEqual((await fetchAllWarehouses()).map(w => w.id), rows.map(w => w.id));
+  assert.equal(calls, 2);
+});
+
+test('builds refuse duplicate, missing or changing inventory instead of publishing gaps', async t => {
+  for (const second of [{ data: [row(3)], totalItems: 3 }, { data: [], totalItems: 3 }, { data: [row(1)], totalItems: 4 }]) {
+    t.mock.method(globalThis, 'fetch', async input => {
+      const page = Number(new URL(input).searchParams.get('page'));
+      return Response.json({ data: page === 1 ? [row(3), row(2)] : second.data,
+        pagination: { totalPages: 2, totalItems: page === 1 ? 3 : second.totalItems } }, { headers });
+    });
+    await assert.rejects(fetchAllWarehouses(), /inventory/i);
+  }
 });
 
 async function client(maxId, { dev = false, ssr = false, mode = 'production' } = {}) {

@@ -42,6 +42,17 @@ test('featured spaces use local photos, prefer sheds and cover the size bands ab
   assert.deepEqual(featuredMarketListings(shown.filter(item => item.size < 20000), 25).map(item => item.id), [5, 2]);
 });
 
+test('photo buckets outrank shed preference without reviving rejected legacy photos', () => {
+  const stock = [warehouse(1, 8000, '25', 'PEB'), warehouse(2, 8000, '25'),
+    { ...warehouse(10, 8000, '25'), images: [] },
+    { ...warehouse(11, 8000, '25', 'PEB'), photos: [] },
+    warehouse(3, 8000, '25', 'RCC')];
+  const listings = marketListings(stock, 'Peenya');
+  assert.deepEqual(listings.map(row => row.id), [2, 3, 1, 10, 11]);
+  assert.ok(listings.slice(0, 3).every(row => row.image));
+  assert.ok(listings.slice(3).every(row => !row.image));
+});
+
 test('inventory reads all pages with exact city/tag filters and refuses an incomplete snapshot', async () => {
   const original = warehouseAPI.getWarehouses;
   const calls = [];
@@ -52,10 +63,25 @@ test('inventory reads all pages with exact city/tag filters and refuses an incom
     };
     assert.equal((await readMarketInventory('Bengaluru', 'Peenya')).length, 2);
     assert.deepEqual(calls.map(args => args[0]), [1, 2]);
-    assert.deepEqual(calls[0][2], { city: 'Bengaluru', micromarket: 'peenya', locationMatch: 'exact' });
+    assert.deepEqual(calls[0][2], { city: 'Bengaluru', micromarket: 'peenya', locationMatch: 'exact', sort: 'id' });
     assert.equal(calls[0][4], 'live');
     warehouseAPI.getWarehouses = async () => ({ data: [], pagination: { totalItems: 1, totalPages: 1 } });
     await assert.rejects(readMarketInventory('Bengaluru', 'Peenya'), /Incomplete inventory/);
+  } finally { warehouseAPI.getWarehouses = original; }
+});
+
+test('market inventory rejects a newly added page even when collected IDs match the original total', async () => {
+  const original = warehouseAPI.getWarehouses;
+  const stock = Array.from({ length: 200 }, (_, i) => warehouse(202 - i, 6000, '25'));
+  try {
+    // An older warehouse becomes visible after page one, adding a third page.
+    // The first two pages still contain 200 distinct IDs, so counts must be
+    // checked on every response before using this inventory for rents/cards.
+    warehouseAPI.getWarehouses = async page => ({
+      data: stock.slice((page - 1) * 100, page * 100),
+      pagination: { totalItems: page === 1 ? 200 : 201, totalPages: page === 1 ? 2 : 3 },
+    });
+    await assert.rejects(readMarketInventory('Bengaluru', 'Peenya'), /inventory/i);
   } finally { warehouseAPI.getWarehouses = original; }
 });
 
@@ -261,7 +287,7 @@ test('the shed loader reads Bangalore once, counts only sheds and labels untagge
     const page = getMicromarketAdPage('sheds');
     const data = await loadMicromarketAdInventory(page, undefined, true);
     assert.equal(calls.length, 1, 'one city-wide read serves the page, its rent rows and its markers');
-    assert.deepEqual(calls[0][2], { city: 'Bengaluru', locationMatch: 'exact' });
+    assert.deepEqual(calls[0][2], { city: 'Bengaluru', locationMatch: 'exact', sort: 'id' });
     assert.equal(data.listingCount, 12);
     assert.equal(data.marketCounts.peenya, 1);
     assert.equal(data.marketCounts.budigere, 10);

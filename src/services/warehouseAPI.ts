@@ -99,6 +99,8 @@ class WarehouseAPI {
     page: number = 1, 
     pageSize: number = 10,
     filters?: {
+      /** Stable ordering for complete catalogue walks; visitors default to photos first. */
+      sort?: 'images' | 'id';
       city?: string;
       state?: string;
       locationMatch?: 'exact' | 'partial';
@@ -121,6 +123,7 @@ class WarehouseAPI {
 
       // Add filters if provided
       if (filters) {
+        if (filters.sort) params.append('sort', filters.sort);
         if (filters.city) {
           params.append('city', filters.city);
         }
