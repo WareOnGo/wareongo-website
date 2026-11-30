@@ -193,7 +193,8 @@ class WarehouseAPI {
           headers: {
             'Content-Type': 'application/json',
           },
-        }
+        },
+        { build: import.meta.env.SSR }
       );
 
       // Handle different HTTP status codes
@@ -302,7 +303,7 @@ class WarehouseAPI {
       const response = await fetchRead(`${this.baseURL}/warehouses/${id}/specifications`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
-      });
+      }, { build: import.meta.env.SSR });
       if (!response.ok) return null;
       const data = await response.json();
       return data && typeof data === 'object' ? (data as WarehouseSpecifications) : null;

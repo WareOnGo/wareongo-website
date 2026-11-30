@@ -246,10 +246,17 @@ Validation: `node --test tests/overview-content-fetch.test.mjs`, plus the siblin
 ## Build connection budget and read retries
 
 Static generation renders five pages concurrently. Public warehouse and content
-reads retry network failures and HTTP 429/500/502/503/504 at most twice, with
+reads retry network failures and HTTP 429/500/502/503/504/520 at most twice, with
 backoff and jitter. Other HTTP errors, including 404, return immediately. The
 last failure still reaches the existing build guards; it is never replaced by
 empty published data. No website environment variable is required for this.
+
+Fresh inventory and prerendered warehouse reads allow five attempts, waiting
+5, 10, 20 and 40 seconds plus jitter when no longer `Retry-After` is supplied.
+They honour `Retry-After` values up to 60 seconds per wait and stop for longer
+cooldowns instead of retrying early. Build 429 logs include the endpoint without
+query parameters, cooldown and edge request ID to help diagnose persistent
+throttling. These waits remain cancellable, and persistent errors fail the build.
 
 Pagination uses that same three-attempt limit without additional React Query
 retries. Its loading skeleton stays visible during automatic retries, and

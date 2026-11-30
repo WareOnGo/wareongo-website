@@ -13,7 +13,7 @@ export async function fetchInventory(url, init = {}, fresh = false) {
   if (!fresh) return fetchRead(url, init);
   const headers = new Headers(init.headers);
   headers.set('Cache-Control', 'no-cache, no-store');
-  const response = await fetchRead(url, { ...init, headers, cache: 'no-store' });
+  const response = await fetchRead(url, { ...init, headers, cache: 'no-store' }, { build: true });
   if (response.ok && response.headers.get('X-Wareongo-Cache') !== 'bypass') {
     await response.body?.cancel().catch(() => {});
     throw new Error(`Backend did not confirm fresh inventory for ${new URL(url).pathname}. Deploy the backend cache-bypass change before rebuilding the website.`);

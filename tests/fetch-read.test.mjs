@@ -121,6 +121,81 @@ test('a long Retry-After returns the response without retrying early', async t =
   assert.equal(fetch.mock.callCount(), 1);
 });
 
+test('build throttling gets five spaced attempts and preserves the final failure and diagnostic headers', async t => {
+  const delays = fastBackoff(t);
+  const warnings = t.mock.method(console, 'warn', () => {});
+  const failures = [];
+  const fetch = t.mock.method(globalThis, 'fetch', async () => {
+    const response = new Response('rate limited', { status: 429, headers: { server: 'cloudflare', 'cf-ray': 'fixture-ray' } });
+    failures.push(response);
+    return response;
+  });
+  const response = await fetchRead(`${url}?secret=never-log-this`, { headers: { Authorization: 'never-log-this' } }, { build: true });
+  assert.equal(fetch.mock.callCount(), 5);
+  assert.deepEqual(delays, [5000, 10000, 20000, 40000]);
+  assert.ok(failures.slice(0, -1).every(failure => failure.bodyUsed));
+  assert.equal(response, failures.at(-1));
+  assert.equal(await response.text(), 'rate limited');
+  assert.equal(warnings.mock.callCount(), 5);
+  assert.deepEqual(warnings.mock.calls.at(-1).arguments[1], {
+    endpoint: url, attempt: 5, retryAfter: null, server: 'cloudflare', requestId: 'fixture-ray', retryInMs: null,
+  });
+  assert.ok(!JSON.stringify(warnings.mock.calls.map(call => call.arguments)).includes('never-log-this'));
+});
+
+test('build reads honour both numeric and date Retry-After values up to one minute', async t => {
+  const delays = fastBackoff(t);
+  t.mock.method(console, 'warn', () => {});
+  const now = Date.parse('2026-12-01T00:00:00Z');
+  t.mock.method(Date, 'now', () => now);
+  for (const retryAfter of ['60', new Date(now + 60000).toUTCString()]) {
+    const failure = new Response('busy', { status: 429, headers: { 'Retry-After': retryAfter } });
+    const success = new Response('ok');
+    const responses = [failure, success];
+    const fetch = t.mock.method(globalThis, 'fetch', async () => responses.shift());
+    assert.equal(await fetchRead(url, {}, { build: true }), success);
+    assert.equal(fetch.mock.callCount(), 2);
+    assert.equal(failure.bodyUsed, true);
+  }
+  assert.deepEqual(delays, [60000, 60000]);
+});
+
+test('build reads do not retry earlier than a cooldown beyond their budget', async t => {
+  const delays = fastBackoff(t);
+  t.mock.method(console, 'warn', () => {});
+  const response = new Response('busy', { status: 429, headers: { 'Retry-After': '61' } });
+  const fetch = t.mock.method(globalThis, 'fetch', async () => response);
+  assert.equal(await fetchRead(url, {}, { build: true }), response);
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.deepEqual(delays, []);
+  assert.equal(await response.text(), 'busy');
+});
+
+test('aborting a build cooldown prevents another request', async t => {
+  const controller = new AbortController();
+  t.mock.method(console, 'warn', () => {});
+  const timer = setTimeout;
+  t.mock.method(globalThis, 'setTimeout', (callback, ms) => {
+    assert.ok(ms >= 5000);
+    queueMicrotask(() => controller.abort());
+    return timer(callback, ms);
+  });
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('busy', { status: 429 }));
+  await assert.rejects(fetchRead(url, { signal: controller.signal }, { build: true }), { name: 'AbortError' });
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test('build retries still exclude permanent failures and mutations', async t => {
+  const delays = fastBackoff(t);
+  for (const [status, init] of [[404, {}], [503, { method: 'POST', body: 'enquiry' }]]) {
+    const response = new Response('failure', { status });
+    const fetch = t.mock.method(globalThis, 'fetch', async () => response);
+    assert.equal(await fetchRead(url, init, { build: true }), response);
+    assert.equal(fetch.mock.callCount(), 1);
+  }
+  assert.deepEqual(delays, []);
+});
+
 test('mutation requests are never retried', async t => {
   const init = { method: 'POST', body: 'enquiry' };
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 500 }));
