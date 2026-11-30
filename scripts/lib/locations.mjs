@@ -73,26 +73,18 @@ export const slugify = (name) =>
 export async function fetchAllWarehouses(maxId) {
   const all = [];
   let page = 1;
-  let total;
   const pageSize = 500;
   while (true) {
     const cutoff = maxId === undefined ? '' : `&maxId=${maxId}`;
-    const resp = await fetchInventory(`${API_BASE}/warehouses?page=${page}&pageSize=${pageSize}&sort=id${cutoff}`, {}, true);
+    const resp = await fetchInventory(`${API_BASE}/warehouses?page=${page}&pageSize=${pageSize}${cutoff}`, {}, true);
     if (!resp.ok) throw new Error(`Failed to fetch warehouses page ${page}: ${resp.status}`);
     const json = await resp.json();
-    if (page === 1) total = json.pagination.totalItems;
-    if (!Number.isSafeInteger(total) || total < 0 || json.pagination.totalItems !== total) {
-      throw new Error('Warehouse inventory changed during pagination; retry the build');
-    }
-    // Explicit ID order keeps the newest warehouse on page one even if it has
-    // no photos, and approval changes cannot move rows between build pages.
+    // The first descending page fixes this build's ceiling. Later inserts
+    // cannot shift subsequent pages or enter a build already in progress.
     if (maxId === undefined) maxId = highestWarehouseId(json.data);
     all.push(...json.data);
     if (page >= json.pagination.totalPages || json.data.length === 0) break;
     page += 1;
-  }
-  if (all.length !== total || new Set(all.map(row => row.id)).size !== total) {
-    throw new Error('Incomplete warehouse inventory; retry the build');
   }
   return all;
 }

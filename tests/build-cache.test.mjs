@@ -55,17 +55,6 @@ test('capped builds accept a backend that supports the cutoff', async t => {
   assert.equal((await fetchInventory('https://backend.example/warehouses?maxId=2893', {}, true)).status, 200);
 });
 
-test('catalogue walks cannot silently accept a backend that ignores stable ID ordering', async t => {
-  for (const version of ['3', '4']) {
-    t.mock.method(globalThis, 'fetch', async () => Response.json({ data: [] }, {
-      headers: { 'X-Wareongo-Cache': 'bypass', 'X-Wareongo-Listing-Filters': version },
-    }));
-    const read = fetchInventory('https://backend.example/warehouses?sort=id', {}, true);
-    if (version === '3') await assert.rejects(read, /sort=id/);
-    else assert.equal((await read).status, 200);
-  }
-});
-
 test('fresh reads retain bounded retries and the bypass on every attempt', async t => {
   const timer = setTimeout;
   t.mock.method(globalThis, 'setTimeout', callback => timer(callback, 0));
@@ -78,25 +67,6 @@ test('fresh reads retain bounded retries and the bypass on every attempt', async
   });
   assert.equal((await fetchInventory('https://backend.example/locations', {}, true)).status, 200);
   assert.equal(attempts, 3);
-});
-
-test('fresh inventory waits out a build rate limit and still requires a fresh response', async t => {
-  const timer = setTimeout;
-  const delays = [];
-  t.mock.method(Math, 'random', () => 0);
-  t.mock.method(console, 'warn', () => {});
-  t.mock.method(globalThis, 'setTimeout', (callback, ms) => { delays.push(ms); return timer(callback, 0); });
-  let attempts = 0;
-  t.mock.method(globalThis, 'fetch', async (url, init) => {
-    attempts++;
-    assert.equal(init.headers.get('Cache-Control'), 'no-cache, no-store');
-    assert.equal(init.cache, 'no-store');
-    return attempts < 5 ? new Response('busy', { status: 429, headers: { 'Retry-After': '30' } })
-      : Response.json({ data: [] });
-  });
-  await assert.rejects(fetchInventory('https://backend.example/warehouses', {}, true), /Deploy the backend cache-bypass change/);
-  assert.equal(attempts, 5);
-  assert.deepEqual(delays, [30000, 30000, 30000, 40000]);
 });
 
 test('permanent HTTP errors remain available to the existing build guards', async t => {

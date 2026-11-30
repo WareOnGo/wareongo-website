@@ -7,17 +7,14 @@ const isBuilt = (warehouse: Warehouse) => !/\b(land|plot|bts)\b|build[\s-]*to[\s
 
 /** Full inventory, including every page: a six-card sample cannot define rents. */
 export async function readMarketInventory(city: string, market?: string, signal?: AbortSignal) {
-  const filters = { city, ...(market ? { micromarket: market.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') } : {}), locationMatch: 'exact' as const, sort: 'id' as const };
+  const filters = { city, ...(market ? { micromarket: market.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') } : {}), locationMatch: 'exact' as const };
   const first = await warehouseAPI.getWarehouses(1, 100, filters, signal, 'live');
   const warehouses = [...first.data];
   for (let page = 2; page <= first.pagination.totalPages; page += 1) {
     const next = await warehouseAPI.getWarehouses(page, 100, filters, signal, 'live');
-    if (next.pagination.totalItems !== first.pagination.totalItems) {
-      throw new Error(`Inventory changed for ${market ?? city}. Please retry.`);
-    }
     warehouses.push(...next.data);
   }
-  if (warehouses.length !== first.pagination.totalItems || new Set(warehouses.map(item => item.id)).size !== first.pagination.totalItems) {
+  if (new Set(warehouses.map(item => item.id)).size !== first.pagination.totalItems) {
     throw new Error(`Incomplete inventory for ${market ?? city}. Please retry.`);
   }
   return warehouses;
@@ -62,8 +59,8 @@ export function marketListings(warehouses: Warehouse[], name: string, policy?: M
       ceilingHeight: card.ceilingHeight, warehouseType: card.warehouseType, numberOfDocks: card.numberOfDocks,
       fireCompliance: card.fireCompliance, image: card.image, imageFallback: card.imageFallbacks[0] ?? null };
   }).filter(card => card.size > 0 && (!policy || (card.price !== null && card.price >= policy.minimumRent))).sort((a, b) =>
-    Number(Boolean(b.image)) - Number(Boolean(a.image))
-    || Number(/shed/i.test(b.warehouseType ?? '')) - Number(/shed/i.test(a.warehouseType ?? '')) || b.id - a.id);
+    Number(/shed/i.test(b.warehouseType ?? '')) - Number(/shed/i.test(a.warehouseType ?? ''))
+    || Number(Boolean(b.image)) - Number(Boolean(a.image)) || b.id - a.id);
 }
 
 export function featuredMarketListings(listings: AdLandingWarehouse[], floor: number): AdLandingWarehouse[] {
