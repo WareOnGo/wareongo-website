@@ -114,7 +114,7 @@ export default function LocationListings() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: heading,
-    ...(warehouseType ? {} : { alternateName: hub?.alternateNames ?? [`Godowns for Rent in ${canonical}`] }),
+    ...(warehouseType ? {} : { alternateName: hub?.alternateNames.length ? hub.alternateNames : [`Godowns for Rent in ${canonical}`] }),
     ...(ldKeywords ? { keywords: ldKeywords } : {}),
     description: descriptionFor(pagination.totalItems),
     url: `${SITE_URL}${catalogueSeo(path, search).path}`,

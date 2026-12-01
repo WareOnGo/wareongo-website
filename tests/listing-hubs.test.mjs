@@ -77,7 +77,8 @@ test('all 231 headers render exact copy, filled counts, visible FAQs and matchin
       assert.equal(doc.querySelector('meta[name="description"]').content, hub.metaDescription.replaceAll('{listings}', '1,234'));
       assert.equal(doc.querySelector('[data-listing-content-line]')?.textContent ?? '', hub.contentLine);
       const schemas = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent));
-      assert.deepEqual(schemas.find(s => s['@type'] === 'CollectionPage').alternateName, hub.alternateNames);
+      assert.deepEqual(schemas.find(s => s['@type'] === 'CollectionPage').alternateName,
+        hub.alternateNames.length ? hub.alternateNames : [`Godowns for Rent in ${hub.name}`], hub.path);
       const faqs = schemas.find(s => s['@type'] === 'FAQPage').mainEntity;
       assert.ok(faqs.some(f => f.name === 'Existing inventory question?'));
       if (hub.faqQuestion) {
