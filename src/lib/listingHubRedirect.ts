@@ -1,8 +1,10 @@
 import redirects from '@/data/listingHubRedirects.json';
 
+const targets: Record<string, string> = redirects;
+
 export function listingHubRedirect(path: string, search = ''): string | undefined {
-  const target = (redirects as Record<string, string>)[path];
+  const target = targets[path];
   if (target) return target + search;
-  const oldCity = '/listings/city/chhatrapati-sambhajinagar--aurangabad';
-  return path.startsWith(oldCity + '/') ? '/listings/city/aurangabad' + path.slice(oldCity.length) + search : undefined;
+  const cityPath = path.split('/').slice(0, 4).join('/');
+  return targets[cityPath] ? targets[cityPath] + path.slice(cityPath.length) + search : undefined;
 }

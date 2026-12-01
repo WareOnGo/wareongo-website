@@ -13,8 +13,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "KA"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/maharashtra",
@@ -29,8 +28,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Maharastra",
       "MH"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/uttar-pradesh",
@@ -44,8 +42,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "UP"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/tamil-nadu",
@@ -60,8 +57,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Tamilnadu",
       "TN"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/telangana",
@@ -77,8 +73,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Telengana",
       "TG",
       "TS"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/gujarat",
@@ -93,8 +88,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Gujrat",
       "GJ"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/haryana",
@@ -109,8 +103,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Hariyana",
       "HR"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/madhya-pradesh",
@@ -124,8 +117,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "MP"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/andhra-pradesh",
@@ -140,8 +132,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Andra Pradesh",
       "AP"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/bihar",
@@ -153,8 +144,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/state/delhi",
@@ -169,8 +159,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "New Delhi",
       "Delhi NCR"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/rajasthan",
@@ -184,8 +173,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "RJ"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/west-bengal",
@@ -200,8 +188,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Bengal",
       "WB"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/odisha",
@@ -216,8 +203,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Orissa",
       "OD"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/kerala",
@@ -232,8 +218,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Keralam",
       "KL"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/punjab",
@@ -248,8 +233,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Panjab",
       "PB"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/assam",
@@ -263,8 +247,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Asom is another name for Assam. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Asom"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/goa",
@@ -276,8 +259,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/state/jharkhand",
@@ -292,8 +274,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Jharkand",
       "JH"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/chhattisgarh",
@@ -309,8 +290,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Chattisgarh",
       "Chhatisgarh",
       "CG"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/uttarakhand",
@@ -325,8 +305,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Uttaranchal",
       "Uttrakhand"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/state/puducherry",
@@ -342,8 +321,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Puducherry",
       "Pondy",
       "Pondi"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru",
@@ -360,8 +338,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Banglore",
       "Bangaluru",
       "BLR"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hyderabad",
@@ -375,8 +352,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "HYD"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/gurugram",
@@ -390,8 +366,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Gurugram is another name for Gurgaon. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Gurugram"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ahmedabad",
@@ -406,8 +381,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Ahmadabad",
       "Ahemdabad"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/lucknow",
@@ -421,8 +395,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "LKO"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/chennai",
@@ -434,8 +407,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/patna",
@@ -449,8 +421,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Pataliputra"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bhiwandi",
@@ -465,8 +436,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Bhivandi",
       "Biwandi"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/delhi",
@@ -480,8 +450,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Delhi NCR is another name for Delhi. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Delhi NCR"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/pune",
@@ -495,8 +464,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Poona is another name for Pune. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Poona"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/indore",
@@ -508,8 +476,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/kolkata",
@@ -523,8 +490,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Calcutta is another name for Kolkata. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Calcutta"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/vijayawada",
@@ -538,8 +504,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Vijaywada"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ghaziabad",
@@ -553,8 +518,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "GZB"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/coimbatore",
@@ -568,8 +532,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Kovai is another name for Coimbatore. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Kovai"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hosur",
@@ -581,8 +544,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "SIPCOT Hosur sits inside this city.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/navi-mumbai",
@@ -594,8 +556,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/rajkot",
@@ -607,8 +568,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/jaipur",
@@ -620,8 +580,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/mangaluru",
@@ -637,8 +596,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Mangaluru",
       "Manglore",
       "Kudla"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/dharwad",
@@ -650,8 +608,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/nagpur",
@@ -663,8 +620,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/visakhapatnam",
@@ -681,8 +637,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Vishakhapatnam",
       "Visakhapattanam",
       "Vishakapatnam"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bhubaneswar",
@@ -697,8 +652,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Bhubaneswar",
       "BBSR"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/guwahati",
@@ -712,8 +666,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Gauhati"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hubli",
@@ -727,8 +680,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Hubballi is another name for Hubli. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Hubballi"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/noida",
@@ -740,8 +692,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/raipur",
@@ -753,8 +704,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/cuttack",
@@ -769,8 +719,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Cuttak",
       "Kataka"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bhopal",
@@ -782,8 +731,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/surat",
@@ -795,8 +743,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/kochi",
@@ -810,8 +757,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Cochin is another name for Kochi. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Cochin"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ranchi",
@@ -823,8 +769,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/nashik",
@@ -838,8 +783,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Nasik is another name for Nashik. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Nasik"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/varanasi",
@@ -855,8 +799,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Banaras",
       "Benares",
       "Kashi"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/dehradun",
@@ -870,8 +813,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Dehra Dun"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ernakulam",
@@ -883,8 +825,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/madurai",
@@ -896,8 +837,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/mumbai",
@@ -911,8 +851,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Bombay is another name for Mumbai. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Bombay"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/tumakuru",
@@ -926,8 +865,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Tumakuru is another name for Tumkur. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Tumakuru"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/jodhpur",
@@ -939,8 +877,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/kolar",
@@ -952,8 +889,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/guntur",
@@ -965,8 +901,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/kanpur",
@@ -978,8 +913,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/ludhiana",
@@ -991,8 +925,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bhiwadi",
@@ -1004,8 +937,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/dadri",
@@ -1017,8 +949,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/north-goa",
@@ -1030,8 +961,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/sonipat",
@@ -1045,8 +975,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Sonepat is another name for Sonipat. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Sonepat"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/anantapur",
@@ -1062,8 +991,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Anantapuramu",
       "Ananthapuramu",
       "Ananthapur"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/mohali",
@@ -1078,8 +1006,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "SAS Nagar",
       "Sahibzada Ajit Singh Nagar"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/mysore",
@@ -1093,8 +1020,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Mysuru is another name for Mysore. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Mysuru"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/rajpura",
@@ -1106,8 +1032,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/jabalpur",
@@ -1119,8 +1044,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/solapur",
@@ -1134,8 +1058,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Sholapur is another name for Solapur. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Sholapur"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/aurangabad",
@@ -1149,8 +1072,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Sambhajinagar is another name for Aurangabad. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Sambhajinagar"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/jamshedpur",
@@ -1164,8 +1086,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Tatanagar is another name for Jamshedpur. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Tatanagar"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/kheda",
@@ -1179,8 +1100,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Kaira"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/kolhapur",
@@ -1192,8 +1112,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/nellore",
@@ -1205,8 +1124,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/puducherry",
@@ -1222,8 +1140,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Puducherry",
       "Pondy",
       "Pondi"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/salem",
@@ -1235,8 +1152,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/tiruchirappalli",
@@ -1251,8 +1167,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Tiruchirappalli",
       "Tiruchi"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ballari",
@@ -1268,8 +1183,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Ballari",
       "Ballary",
       "Bellari"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/dharuhera",
@@ -1283,8 +1197,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Dharuheda"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/karnal",
@@ -1296,8 +1209,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/palakkad",
@@ -1309,8 +1221,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/shivamogga",
@@ -1324,8 +1235,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Shimoga is another name for Shivamogga. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Shimoga"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/thiruvananthapuram",
@@ -1340,8 +1250,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Thiruvananthapuram",
       "TVM"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/vadodara",
@@ -1355,8 +1264,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Baroda is another name for Vadodara. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Baroda"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/tiruppur",
@@ -1370,8 +1278,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Tirupur"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/nelamangala",
@@ -1385,8 +1292,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Neelamangala"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/yelahanka",
@@ -1400,8 +1306,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Yalahanka"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hyderabad/medchal",
@@ -1413,8 +1318,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/hoskote",
@@ -1428,8 +1332,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Hosakote is another name for Hoskote in Bangalore. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Hosakote"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/hosur-road",
@@ -1441,8 +1344,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/whitefield",
@@ -1454,8 +1356,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/peenya",
@@ -1467,8 +1368,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Peenya Industrial Area sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/devanahalli",
@@ -1483,8 +1383,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Devanhalli",
       "Devnahalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/bidrahalli",
@@ -1498,8 +1397,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Bidarahalli is another name for Bidrahalli in Bangalore. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Bidarahalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/budigere",
@@ -1513,8 +1411,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Budigere Cross is another name for Budigere in Bangalore. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Budigere Cross"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/cheemasandra",
@@ -1528,8 +1425,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Chimasandra"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hyderabad/kompally",
@@ -1543,8 +1439,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Kompalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/rampura",
@@ -1556,8 +1451,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/marathalli",
@@ -1571,8 +1465,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Marathalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/varthur",
@@ -1586,8 +1479,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Varthuru"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/dobbaspet",
@@ -1606,8 +1498,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Dobaspete",
       "Dabbaspete",
       "Dobespet"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/jakkur",
@@ -1621,8 +1512,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Jakkuru"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/sarjapura",
@@ -1636,8 +1526,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Sarjapura"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/begur",
@@ -1651,8 +1540,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Beguru"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/bommanahalli",
@@ -1666,8 +1554,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Bomanahalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/hebbal",
@@ -1679,8 +1566,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/hsr",
@@ -1694,8 +1580,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. HSR Layout is another name for HSR in Bangalore. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "HSR Layout"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/kudlu-gate",
@@ -1709,8 +1594,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Kudlu is another name for Kudlu Gate in Bangalore. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Kudlu"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hyderabad/devaryamjal",
@@ -1724,8 +1608,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Devarayamjal is another name for Devaryamjal in Hyderabad. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Devarayamjal"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/makali",
@@ -1739,8 +1622,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Makkali"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/budihal",
@@ -1752,8 +1634,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/jigani",
@@ -1765,8 +1646,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Jigani KIADB Industrial Area sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/jp-nagar",
@@ -1778,8 +1658,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/shamshabad",
@@ -1793,8 +1672,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Shamsabad"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/t-begur",
@@ -1808,8 +1686,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "T. Begur"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/yeshwanthpur",
@@ -1825,8 +1702,7 @@ export const listingHubs: ListingHubCopy[] = [
       "Yesvantpur",
       "Yeshwantpur",
       "Yeswanthpur"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/patna/mehdiganj",
@@ -1838,8 +1714,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Sampatchek sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/pune/chakan",
@@ -1851,8 +1726,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Chakan MIDC sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/dharwad/bangalore-road",
@@ -1864,8 +1738,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/narsapura",
@@ -1879,8 +1752,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Narasapura is another name for Narsapura in Bangalore. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Narasapura"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/dharwad/adaragunchi",
@@ -1894,8 +1766,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Adargunchi"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/kolkata/dankuni",
@@ -1907,8 +1778,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/ahmedabad/kheda",
@@ -1922,8 +1792,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Kaira is another name for Kheda in Ahmedabad. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Kaira"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/malur",
@@ -1935,8 +1804,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Malur Industrial Area sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bhiwandi/padgha",
@@ -1948,8 +1816,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Vasind sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/ahmedabad/aslali",
@@ -1963,8 +1830,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Asalali"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/mangaluru/baikampady",
@@ -1976,8 +1842,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Baikampady Industrial Area sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/banashankari",
@@ -1992,8 +1857,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Banshankari",
       "Banasankari"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/koramangala",
@@ -2005,8 +1869,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/kumbalgodu",
@@ -2021,8 +1884,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Kumbalagodu",
       "Kumbalgudu"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/chennai/red-hills",
@@ -2037,8 +1899,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Redhills",
       "Puzhal"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/bommasandra",
@@ -2052,8 +1913,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Bomasandra"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/indore/dewas-naka",
@@ -2065,8 +1925,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Lasudia Mori sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/ernakulam/aluva",
@@ -2078,8 +1937,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/bannerghatta",
@@ -2094,8 +1952,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Bannerughatta",
       "Bannergatta"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/visakhapatnam/gajuwaka",
@@ -2107,8 +1964,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/soukya-road",
@@ -2120,8 +1976,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/attibele",
@@ -2135,8 +1990,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Attibelle"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/indore/dakachya",
@@ -2150,8 +2004,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Dakachiya"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/ekarajapura",
@@ -2163,8 +2016,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Sidlaghatta Road sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/dasanapura",
@@ -2178,8 +2030,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Dasanpura"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/dharwad/dharwad-road",
@@ -2191,8 +2042,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Gamanagatti and Tarihala sit inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/magadi-road",
@@ -2204,8 +2054,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/cuttack/manguli",
@@ -2217,8 +2066,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/navi-mumbai/panvel",
@@ -2230,8 +2078,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/coimbatore/pappampatti",
@@ -2243,8 +2090,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Palladam and Sulur sit inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/rajpura/rajpura",
@@ -2256,8 +2102,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Tepla sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bhubaneswar/khorda",
@@ -2272,8 +2117,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Khordha",
       "Khurda"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/gurugram/pataudi-road",
@@ -2287,8 +2131,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Pataudi is another name for Pataudi Road in Gurgaon. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Pataudi"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/nagpur/amravati-road",
@@ -2300,8 +2143,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Chinchbhuwan and Gondakhairi sit inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/gurugram/manesar",
@@ -2313,8 +2155,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "IMT Manesar sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/pedda-ambarpet",
@@ -2329,8 +2170,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Pedda Amberpet",
       "Peddamberpet"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hosur/bagalur",
@@ -2344,8 +2184,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Bagaluru"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ahmedabad/changodar",
@@ -2357,8 +2196,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Changodar GIDC sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hosur/kelamangalam",
@@ -2370,8 +2208,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/chennai/sholavaram",
@@ -2385,8 +2222,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Solavaram"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/gurugram/tauru-road",
@@ -2401,8 +2237,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Taoru",
       "Tauru"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hosur/uddanapalli",
@@ -2416,8 +2251,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Udanapalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/pune/wagholi",
@@ -2429,8 +2263,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/delhi/bamnoli",
@@ -2442,8 +2275,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/delhi/bharthal",
@@ -2455,8 +2287,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/bidadi",
@@ -2468,8 +2299,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Bidadi Industrial Area sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/chokkahalli",
@@ -2484,8 +2314,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Chokahalli",
       "Chokkanahalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/gurugram/farukh-nagar",
@@ -2500,8 +2329,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Farukhnagar",
       "Farrukhnagar"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/harohalli",
@@ -2513,8 +2341,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Harohalli KIADB Industrial Area sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/kanakapura-road",
@@ -2526,8 +2353,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/jaipur/mahindra-world-city",
@@ -2541,8 +2367,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. MWC Jaipur is another name for Mahindra World City in Jaipur. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "MWC Jaipur"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/rajkot/navagam",
@@ -2554,8 +2379,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/ghaziabad/noida",
@@ -2567,8 +2391,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/pudur",
@@ -2580,8 +2403,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Kistapur sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/navi-mumbai/taloja",
@@ -2593,8 +2415,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Taloja MIDC sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/lucknow/chinhat",
@@ -2606,8 +2427,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Dewa Road sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bhiwandi/dhamangaon",
@@ -2619,8 +2439,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/raipur/dhaneli",
@@ -2632,8 +2451,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Ring Road No. 3 sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/gachibowli",
@@ -2645,8 +2463,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bhubaneswar/janla",
@@ -2658,8 +2475,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/kandlakoya",
@@ -2671,8 +2487,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/coimbatore/kaniyur",
@@ -2684,8 +2499,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/kukatpally",
@@ -2699,8 +2513,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Kukkatpally"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ahmedabad/pirana",
@@ -2712,8 +2525,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/chennai/poonamallee",
@@ -2727,8 +2539,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Poonamalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bhiwandi/dapode",
@@ -2742,8 +2553,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Dapoda"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ahmedabad/jetalpur",
@@ -2755,8 +2565,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Rajora sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bhiwandi/kalher",
@@ -2768,8 +2577,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/gurugram/kherki-dhaula",
@@ -2783,8 +2591,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Kherki Daula is another name for Kherki Dhaula in Gurgaon. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Kherki Daula"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/pune/kuruli",
@@ -2796,8 +2603,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/kolkata/sankrail",
@@ -2809,8 +2615,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Sankrail Industrial Park sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/gurugram/sohna-road",
@@ -2824,8 +2629,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Sohna is another name for Sohna Road in Gurgaon. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Sohna"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/chennai/sriperumbudur",
@@ -2839,8 +2643,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Sriperambudur"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/lucknow/transport-nagar",
@@ -2852,8 +2655,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bhiwandi/amane",
@@ -2867,8 +2669,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Aamne"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/dadri/dadri",
@@ -2880,8 +2681,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/gundlapochampally",
@@ -2895,8 +2695,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Gundla Pochampally"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/lucknow/junabganj",
@@ -2908,8 +2707,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/surat/kadodara",
@@ -2921,8 +2719,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hubli/karwar-road",
@@ -2934,8 +2731,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/north-goa/mapusa",
@@ -2949,8 +2745,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Mhapsa is another name for Mapusa in North Goa. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Mhapsa"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/varanasi/mohansarai",
@@ -2964,8 +2759,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Mohan Sarai"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/lucknow/nadarganj",
@@ -2977,8 +2771,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Nadarganj Industrial Area sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/kolkata/ranihati",
@@ -2990,8 +2783,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/kanpur/sachendi",
@@ -3003,8 +2795,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/ernakulam/vazhakkulam",
@@ -3018,8 +2809,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Vazhakulam"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/rajkot/bamanbore",
@@ -3031,8 +2821,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/cherlapally",
@@ -3047,8 +2836,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Cherlapalli",
       "Charlapalli"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/kolkata/dhulagori",
@@ -3063,8 +2851,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Dhulagarh",
       "Dhulaguri"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/bengaluru/indiranagar",
@@ -3078,8 +2865,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Indira Nagar"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/nashik/jaulkedindori",
@@ -3094,8 +2880,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Jaulke Dindori",
       "Jaulke"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hyderabad/nacharem",
@@ -3109,8 +2894,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Nacharam is another name for Nacharem in Hyderabad. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Nacharam"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/coimbatore/neelambur",
@@ -3122,8 +2906,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bhubaneswar/pahala",
@@ -3135,8 +2918,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/kanpur/panki",
@@ -3148,8 +2930,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Panki Industrial Area sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/visakhapatnam/pendurthi",
@@ -3163,8 +2944,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Pendurti"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/anantapur/penukonda",
@@ -3176,8 +2956,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/chennai/pothur",
@@ -3189,8 +2968,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/ahmedabad/sanand",
@@ -3202,8 +2980,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Sanand GIDC sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/ahmedabad/sanathal",
@@ -3218,8 +2995,7 @@ export const listingHubs: ListingHubCopy[] = [
     "alternateNames": [
       "Sanathal Chokdi",
       "Santhal"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/ahmedabad/sarkhej",
@@ -3231,8 +3007,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/cuttack/tangi",
@@ -3244,8 +3019,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/bengaluru/tippasandra",
@@ -3259,8 +3033,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "",
     "alternateNames": [
       "Thippasandra"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/hyderabad/uppal",
@@ -3274,8 +3047,7 @@ export const listingHubs: ListingHubCopy[] = [
     "faqAnswer": "Yes. Uppal Kalan is another name for Uppal in Hyderabad. All warehouse listings for the area are on this page, whichever name you search.",
     "alternateNames": [
       "Uppal Kalan"
-    ],
-    "status": "PUBLISHED"
+    ]
   },
   {
     "path": "/listings/city/nagpur/wadi",
@@ -3287,8 +3059,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Lava sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/aurangabad/waluj",
@@ -3300,8 +3071,7 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Waluj MIDC sits inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   },
   {
     "path": "/listings/city/hyderabad/secunderabad",
@@ -3313,7 +3083,6 @@ export const listingHubs: ListingHubCopy[] = [
     "contentLine": "Begumpet and Marredpally sit inside this micromarket.",
     "faqQuestion": "",
     "faqAnswer": "",
-    "alternateNames": [],
-    "status": "PUBLISHED"
+    "alternateNames": []
   }
 ];

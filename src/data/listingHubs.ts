@@ -12,7 +12,6 @@ export interface ListingHubCopy {
   faqQuestion: string;
   faqAnswer: string;
   alternateNames: string[];
-  status?: string;
 }
 
 const byPath = new Map(listingHubs.map(hub => [hub.path, hub]));

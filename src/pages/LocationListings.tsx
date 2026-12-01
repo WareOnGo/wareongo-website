@@ -74,11 +74,12 @@ export default function LocationListings() {
   // "godown" synonym on base pages only — exact-match for "godown for rent in {city}"
   // queries (Search Console shows them); Google bolds the matching phrase in the snippet.
   const godownClause = warehouseType ? '' : ` Also listed as godowns for rent in ${canonical}.`;
-  const seoDescription = (cmsContent?.metaDescription?.trim() && fillListingCount(cmsContent.metaDescription.trim(), total)) || (showStats
+  const descriptionTemplate = cmsContent?.metaDescription?.trim();
+  const fallbackDescription = showStats
     ? `${countNoun} for rent in ${titlePlace}${sizeRange ? `, ${sizeRange}` : ''}. Transparent pricing, curated shortlist in 4 hours.${godownClause}`
-    : `${descSubject} for rent in ${titlePlace}. Verified listings with transparent pricing. Get custom options, expert guidance & site visit within 48 hours.${godownClause}`);
-  const descriptionFor = (count: number) => cmsContent?.metaDescription?.trim()
-    ? fillListingCount(cmsContent.metaDescription.trim(), count) : seoDescription;
+    : `${descSubject} for rent in ${titlePlace}. Verified listings with transparent pricing. Get custom options, expert guidance & site visit within 48 hours.${godownClause}`;
+  const descriptionFor = (count: number) => descriptionTemplate
+    ? fillListingCount(descriptionTemplate, count) : fallbackDescription;
 
   // Machine-readable synonyms + micro-markets. "Godown" matches North-Indian query
   // phrasing; hub localities (curated in cityHubs.ts / stateHubs.ts) associate

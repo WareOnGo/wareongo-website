@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
 import { createStaticRouting } from '../scripts/lib/static-routing.mjs';
+import { validateListingHubs } from '../scripts/lib/listing-hubs.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { outputFiles } = await build({
@@ -13,6 +14,7 @@ const { outputFiles } = await build({
   stdin: { contents: `
     export * from './src/data/listingHubs';
     export * from './src/lib/locationNavigation';
+    export { listingHubRedirect } from './src/lib/listingHubRedirect';
     export { listingHubs } from './src/data/listingHubs.generated';
     import { createMemoryRouter, RouterProvider } from 'react-router-dom';
     import { renderToString } from 'react-dom/server';
@@ -40,7 +42,18 @@ const { outputFiles } = await build({
 });
 const compiled = { exports: {} };
 new Function('require', 'module', 'exports', outputFiles[0].text)(createRequire(import.meta.url), compiled, compiled.exports);
-const { renderHub, listingHubs, fillListingCount, listingHubFaqs, createLocationCatalogue, searchLocations } = compiled.exports;
+const { renderHub, listingHubs, fillListingCount, listingHubFaqs, createLocationCatalogue, searchLocations, listingHubRedirect } = compiled.exports;
+
+test('build input permits unpublished headers and rejects malformed copy before generating files', () => {
+  assert.deepEqual(validateListingHubs([]), []);
+  assert.equal(validateListingHubs(listingHubs), listingHubs);
+  for (const malformed of [null, {}, [null], [listingHubs[0], listingHubs[0]],
+    ...[{ name: undefined }, { seoTitle: {} }, { h1: ' ' }, { contentLine: null },
+      { kind: 'unknown' }, { kind: 'STATE', path: '/listings/city/delhi' },
+      { path: '/listings/state/-invalid' }, { alternateNames: [3] },
+      { faqQuestion: 'Question?', faqAnswer: ' ' }].map(extra => [{ ...listingHubs[0], ...extra }]),
+  ]) assert.throws(() => validateListingHubs(malformed), /listing header|Listing headers/);
+});
 
 const seedFor = hub => {
   const parts = hub.path.split('/');
@@ -130,11 +143,15 @@ test('every approved merge and the Secunderabad rename is a direct HTTP 301 pres
     const response = await resolver(new URL(`https://wareongo.com${old}?utm_source=test`));
     assert.equal(response.status, 301, old);
     assert.equal(response.headers.location, `${destination}?utm_source=test`);
+    assert.equal(listingHubRedirect(old, '?utm_source=test'), response.headers.location);
   }
   assert.equal(redirects['/listings/city/hyderabad/sikandarabad'], '/listings/city/hyderabad/secunderabad');
   for (const type of ['peb', 'rcc']) {
     const response = await resolver(new URL(`https://wareongo.com/listings/city/chhatrapati-sambhajinagar--aurangabad/${type}?page=2`));
     assert.equal(response.status, 301);
     assert.equal(response.headers.location, `/listings/city/aurangabad/${type}?page=2`);
+    assert.equal(listingHubRedirect(`/listings/city/chhatrapati-sambhajinagar--aurangabad/${type}`, '?page=2'), response.headers.location);
   }
+  assert.equal(listingHubRedirect('/listings/city/aurangabad'), undefined);
+  assert.equal(listingHubRedirect('/listings/city/hyderabad/secunderabad'), undefined);
 });
