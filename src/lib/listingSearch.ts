@@ -101,7 +101,7 @@ export function filtersFromSearchParams(input: URLSearchParams, preset = DEFAULT
     city,
     // Preserve saved slugs outside the build's options: zero results must not
     // silently become an unfiltered city when a locality disappears.
-    micromarket: city && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(search.get('micromarket')?.toLowerCase() ?? '')
+    micromarket: /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(search.get('micromarket')?.toLowerCase() ?? '')
       ? search.get('micromarket')!.toLowerCase() : '',
     // The switch is a positive requirement: off includes all NOC statuses.
     fireCompliance: search.get('fire')?.trim().toLowerCase() === 'yes' ? 'yes' : '',
@@ -114,15 +114,19 @@ export function filtersFromSearchParams(input: URLSearchParams, preset = DEFAULT
 
 /** The backend owns exact geography, aliases, locality matching and paging. */
 export function toApiFilters(filters: WarehouseFilters): ListingsFilters {
-  const city = filters.city && filters.city !== 'all' ? filters.city : undefined;
+  const micromarket = filters.micromarket || undefined;
+  // Parent geography organizes URLs and filter choices; it must not trim a
+  // micromarket's inventory at city or state borders.
+  const city = !micromarket && filters.city && filters.city !== 'all' ? filters.city : undefined;
+  const state = !micromarket && filters.state ? filters.state : undefined;
   const ranges = selectedAreaPresets(filters);
   const min = ranges.length === 1 ? ranges[0].min : filters.minSqft;
   const max = ranges.length === 1 ? ranges[0].max : filters.maxSqft;
   const apiFilters = {
     city,
-    state: filters.state || undefined,
-    locationMatch: city || filters.state ? 'exact' as const : undefined,
-    micromarket: city && filters.micromarket ? filters.micromarket : undefined,
+    state,
+    locationMatch: city || state || micromarket ? 'exact' as const : undefined,
+    micromarket,
     warehouseType: options(filters.warehouseTypes, WAREHOUSE_TYPE_OPTIONS).join(',') || undefined,
     fireNocAvailable: filters.fireCompliance === 'yes' ? true : undefined,
     spaceRanges: ranges.length > 1 ? ranges.map(range => range.value).join(',') : undefined,
@@ -150,7 +154,7 @@ export function writeListingSearch(
   [...FILTER_KEYS, ...PAGING_KEYS].forEach(key => next.delete(key));
   for (const [key, value, initial] of [
     ['state', filters.state, preset.state], ['city', filters.city, preset.city],
-    ['micromarket', filters.city ? filters.micromarket : '', preset.micromarket],
+    ['micromarket', filters.micromarket, preset.micromarket],
     ['type', options(filters.warehouseTypes, WAREHOUSE_TYPE_OPTIONS).join(','), preset.warehouseTypes.join(',')],
   ]) {
     if (value !== initial) next.set(key, value === 'all' ? '' : value);

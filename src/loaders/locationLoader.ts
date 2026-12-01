@@ -117,7 +117,7 @@ export interface LocationListingsLoaderData {
   warehouses: ReturnType<typeof transformWarehouseData>[];
   // Counts for the link block on base location pages (e.g. "12 PEB / 47 RCC").
   typeCounts?: { PEB: number; RCC: number };
-  // Micromarket pages only: the city its listings actually sit in, for the
+  // Micromarket pages only: the parent city organizing its URL, for the
   // "…, Bengaluru" context in the heading plus a breadcrumb/link up to it.
   parentCity?: { canonical: string; slug: string } | null;
   // Retained for older overview bundles reading this deploy's loader data.

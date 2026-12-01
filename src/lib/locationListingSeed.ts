@@ -1,6 +1,6 @@
 import type { LocationListingSeed, LocationListingsLoaderData } from '@/loaders/locationLoader';
 import type { ListingsLoaderData } from '@/loaders/warehouseLoader';
-import { DEFAULT_FILTERS, DEFAULT_PAGE_SIZE, type WarehouseFilters } from './listingSearch';
+import { DEFAULT_FILTERS, DEFAULT_PAGE_SIZE, toApiFilters, type WarehouseFilters } from './listingSearch';
 import { canonicalListingLocation, countListingTypes, matchesListingType } from './listingLocation.mjs';
 
 export const locationListingPreset = (data: LocationListingsLoaderData): WarehouseFilters => ({
@@ -14,9 +14,10 @@ export const locationListingPreset = (data: LocationListingsLoaderData): Warehou
 /** Grid-only metadata. Overview inventories and their statistics stay intact. */
 export function createLocationListingSeed(data: LocationListingsLoaderData, page?: ListingsLoaderData): LocationListingSeed {
   const filters = locationListingPreset(data);
+  const { city, state } = toApiFilters(filters);
   const inventory = data.warehouses.filter(w =>
-    (!filters.city || canonicalListingLocation(w.location.city, 'city') === filters.city) &&
-    (!filters.state || canonicalListingLocation(w.location.state, 'state') === filters.state) &&
+    (!city || canonicalListingLocation(w.location.city, 'city') === city) &&
+    (!state || canonicalListingLocation(w.location.state, 'state') === state) &&
     (!filters.warehouseTypes.length || filters.warehouseTypes.some(type => matchesListingType(w.warehouseType, type))),
   );
   const sizes = inventory.map(w => w.size).filter(size => typeof size === 'number' && size > 0);

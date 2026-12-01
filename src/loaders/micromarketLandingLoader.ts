@@ -2,12 +2,13 @@ import type { LoaderFunctionArgs } from 'react-router-dom';
 import { AD_MIN_SIZE, getMicromarketAdPage, type MicromarketAdPage, type AdLandingWarehouse, type MicromarketLandingData, type AdInventoryRule } from '@/data/micromarketAdPages';
 import { getMicromarkets, fetchMicromarkets } from '@/services/micromarketsAPI';
 import { warehouseAPI, transformWarehouseData, parseRatePerSqft, type Warehouse } from '@/services/warehouseAPI';
+import { canonicalListingLocation } from '@/lib/listingLocation.mjs';
 
 const isBuilt = (warehouse: Warehouse) => !/\b(land|plot|bts)\b|build[\s-]*to[\s-]*suit/i.test(warehouse.warehouseType ?? '');
 
 /** Full inventory, including every page: a six-card sample cannot define rents. */
 export async function readMarketInventory(city: string, market?: string, signal?: AbortSignal) {
-  const filters = { city, ...(market ? { micromarket: market.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') } : {}), locationMatch: 'exact' as const };
+  const filters = { ...(market ? { micromarket: market.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') } : { city }), locationMatch: 'exact' as const };
   const first = await warehouseAPI.getWarehouses(1, 100, filters, signal, 'live');
   const warehouses = [...first.data];
   for (let page = 2; page <= first.pagination.totalPages; page += 1) {
@@ -52,9 +53,13 @@ export function marketListings(warehouses: Warehouse[], name: string, policy?: M
     const tags = new Set((warehouse.micromarket ?? []).map(tagKey));
     const locality = page && page.slug !== 'peenya'
       ? (page.cardLocalities ?? ['Chokkahalli', 'Soukya Road', 'Ekarajapura', 'Budihal', 'T Begur', 'Kelamangalam', 'Uddanapalli', 'Jigani', 'Bommasandra', 'Hosur Road']).find(tag => tags.has(tagKey(tag))) ?? name : name;
-    // City pages outside Bangalore show their state under the locality, or their city under a named area if the layout asks.
-    const region = page && page.citySlug !== 'bengaluru' ? page.cardRegion === 'city' && locality !== name ? page.city : page.state : page?.city;
-    return { id: card.id, locality, address: card.address, city: page?.city, state: page?.state, region,
+    // Micromarkets can cross borders. Property URLs and location labels must
+    // retain the warehouse's geography, including when it is unknown.
+    const city = canonicalListingLocation(warehouse.city, 'city') ?? '';
+    const state = canonicalListingLocation(warehouse.state, 'state') ?? '';
+    // City pages outside Bangalore show the state unless their layout asks for a named area's city.
+    const region = page && page.citySlug !== 'bengaluru' ? page.cardRegion === 'city' && locality !== name ? city : state : city || state;
+    return { id: card.id, locality, address: card.address, city, state, region,
       size: card.size, price: card.price,
       ceilingHeight: card.ceilingHeight, warehouseType: card.warehouseType, numberOfDocks: card.numberOfDocks,
       fireCompliance: card.fireCompliance, image: card.image, imageFallback: card.imageFallbacks[0] ?? null };
@@ -85,11 +90,19 @@ export async function micromarketLandingLoader({ params, request }: LoaderFuncti
 
 export async function loadMicromarketAdInventory(page: MicromarketAdPage, signal?: AbortSignal, preview = false): Promise<MicromarketLandingData> {
   const sources = new Map<string, Promise<Warehouse[]>>();
+  const source = (city: string, market?: string) => {
+    const key = JSON.stringify([market ? null : city, market]);
+    if (!sources.has(key)) sources.set(key, readMarketInventory(city, market, signal));
+    return sources.get(key)!;
+  };
   const read = async (rule: AdInventoryRule) => {
     const city = rule.city ?? page.city;
-    const key = JSON.stringify([city, rule.market]);
-    if (!sources.has(key)) sources.set(key, readMarketInventory(city, rule.market, signal));
-    return selectAdInventory(await sources.get(key), rule);
+    // Combined micromarket pages read each tag across borders. Explicit city
+    // inventories still serve city pages and their local breakdowns.
+    const stock = !rule.market && !rule.city && rule.includeAny?.length
+      ? (await Promise.all(rule.includeAny.map(market => source(city, market)))).flat()
+      : await source(city, rule.market);
+    return selectAdInventory(stock, rule);
   };
   const [markets, own, inventories, mapStock] = await Promise.all([
     preview ? fetchMicromarkets(signal) : getMicromarkets(),

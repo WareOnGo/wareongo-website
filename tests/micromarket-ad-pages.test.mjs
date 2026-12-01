@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 const { outputFiles } = await build({
   stdin: { contents: `export * from './src/loaders/micromarketLandingLoader';
     export * from './src/data/micromarketAdPages';
+    export { warehousePath } from './src/lib/warehouseSlug';
     export { warehouseAPI } from './src/services/warehouseAPI';`,
   resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
   bundle: true, write: false, platform: 'node', format: 'cjs',
@@ -16,7 +17,7 @@ const { outputFiles } = await build({
 const compiled = { exports: {} };
 new Function('require', 'module', 'exports', outputFiles[0].text)(createRequire(import.meta.url), compiled, compiled.exports);
 const { marketRentRange, marketListings, featuredMarketListings, readMarketInventory, AD_MIN_SIZE,
-  micromarketLandingLoader, warehouseAPI, getMicromarketAdPage, micromarketAdContent, marketText, selectAdInventory, loadMicromarketAdInventory } = compiled.exports;
+  micromarketLandingLoader, warehouseAPI, warehousePath, getMicromarketAdPage, micromarketAdContent, marketText, selectAdInventory, loadMicromarketAdInventory } = compiled.exports;
 
 const warehouse = (id, size, rate, type = 'Shed') => ({ id, totalSpaceSqft: [size], ratePerSqft: rate,
   warehouseType: type, city: 'Bangalore', state: 'Karnataka', address: 'Peenya', micromarket: ['Peenya'],
@@ -42,21 +43,48 @@ test('featured spaces use local photos, prefer sheds and cover the size bands ab
   assert.deepEqual(featuredMarketListings(shown.filter(item => item.size < 20000), 25).map(item => item.id), [5, 2]);
 });
 
-test('inventory reads all pages with exact city/tag filters and refuses an incomplete snapshot', async () => {
+test('micromarket inventory reads across city borders on every page and refuses an incomplete snapshot', async () => {
   const original = warehouseAPI.getWarehouses;
   const calls = [];
   try {
     warehouseAPI.getWarehouses = async (...args) => {
       calls.push(args);
-      return { data: [warehouse(args[0], 6000, '25')], pagination: { totalItems: 2, totalPages: 2 } };
+      return { data: [{ ...warehouse(args[0], 6000, '25'), city: args[0] === 1 ? 'Bengaluru' : 'Bengaluru Rural' }],
+        pagination: { totalItems: 2, totalPages: 2 } };
     };
     assert.equal((await readMarketInventory('Bengaluru', 'Peenya')).length, 2);
     assert.deepEqual(calls.map(args => args[0]), [1, 2]);
-    assert.deepEqual(calls[0][2], { city: 'Bengaluru', micromarket: 'peenya', locationMatch: 'exact' });
+    for (const call of calls) assert.deepEqual(call[2], { micromarket: 'peenya', locationMatch: 'exact' });
     assert.equal(calls[0][4], 'live');
+    calls.length = 0;
+    await readMarketInventory('Hosur');
+    assert.deepEqual(calls[0][2], { city: 'Hosur', locationMatch: 'exact' });
     warehouseAPI.getWarehouses = async () => ({ data: [], pagination: { totalItems: 1, totalPages: 1 } });
     await assert.rejects(readMarketInventory('Bengaluru', 'Peenya'), /Incomplete inventory/);
   } finally { warehouseAPI.getWarehouses = original; }
+});
+
+test('combined micromarket pages fetch their tag union across cities and count overlapping listings once', async t => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ data: [] }));
+  const stock = [
+    { ...warehouse(1, 8000, '25'), micromarket: ['Hosur Road', 'Jigani'] },
+    { ...warehouse(2, 9000, '30'), city: 'Hosur', state: 'Tamil Nadu', micromarket: ['Bommasandra'] },
+    { ...warehouse(3, 8000, '25'), city: '', micromarket: ['Jigani'] },
+    { ...warehouse(4, 8000, '25'), micromarket: ['Hosur Road', 'Attibele'] },
+    warehouse(5, 8000, '25'),
+  ];
+  const calls = [];
+  t.mock.method(warehouseAPI, 'getWarehouses', async (_page, _size, filters) => {
+    calls.push(filters);
+    assert.equal(filters.city, undefined);
+    const data = stock.filter(item => item.micromarket.some(tag => tag.toLowerCase().replaceAll(' ', '-') === filters.micromarket));
+    return { data, pagination: { totalItems: data.length, totalPages: 1 } };
+  });
+  const data = await loadMicromarketAdInventory(getMicromarketAdPage('electronic-city-jigani-bommasandra'), undefined, true);
+  assert.equal(data.listingCount, 3);
+  assert.deepEqual(data.listings.map(item => item.id).sort(), [1, 2, 3]);
+  assert.ok(calls.some(filters => filters.micromarket === 'bommasandra'));
+  assert.equal(calls.filter(filters => filters.micromarket === 'hosur-road').length, 1);
 });
 
 test('combined southern stock is a deduplicated union with neighboring areas excluded', () => {
@@ -72,6 +100,25 @@ test('combined southern stock is a deduplicated union with neighboring areas exc
   assert.deepEqual(selectAdInventory([...stock, stock[1]], page.inventory).map(item => item.id), [1, 2, 3]);
   const stretch = page.rentGuide.markets.find(row => row.slug === 'electronic-city-stretch');
   assert.deepEqual(selectAdInventory(stock.filter(item => item.micromarket.includes('Hosur Road')), stretch.inventory).map(item => item.id), [1]);
+});
+
+test('border ad cards retain each warehouse city and state in labels and canonical property links', () => {
+  const page = getMicromarketAdPage('hoskote');
+  const stock = [
+    { ...warehouse(1, 8000, '30', 'PEB'), city: 'Kolar', state: 'Karnataka' },
+    { ...warehouse(2, 9000, '30', 'RCC'), city: 'Hosur', state: 'Tamil Nadu' },
+    { ...warehouse(3, 10000, '30'), city: '', state: '' },
+    { ...warehouse(4, 12000, '30'), city: 'Bangalore', state: 'Karnataka' },
+  ];
+  const cards = marketListings(stock, page.name, undefined, page);
+  for (const row of stock) {
+    const card = cards.find(item => item.id === row.id);
+    const city = row.city === 'Bangalore' ? 'Bengaluru' : row.city;
+    assert.equal(card.city, city);
+    assert.equal(card.state, row.state);
+    assert.equal(card.region, city);
+    assert.equal(warehousePath(card), warehousePath({ ...row, size: row.totalSpaceSqft[0] }));
+  }
 });
 
 test('Hoskote and Nelamangala exclude neighboring tags while rent subareas stay inside their parent', () => {
@@ -188,7 +235,7 @@ test('Hyderabad is a standalone city page with its own map, Telangana cards, one
   // A named area shows its city, as in the review ("Kompally · Hyderabad"); the city itself shows the state.
   assert.deepEqual(cards.map(card => [card.locality, card.region]), [['Hyderabad', 'Telangana'], ['Kompally', 'Hyderabad']]);
   const hosur = getMicromarketAdPage('hosur', 'hosur');
-  assert.equal(marketListings([{ ...warehouse(3, 9000, '25'), city: 'Hosur', micromarket: ['Kelamangalam'] }], hosur.place, { minimumRent: 18 }, hosur)[0].region, 'Tamil Nadu');
+  assert.equal(marketListings([{ ...warehouse(3, 9000, '25'), city: 'Hosur', state: 'Tamil Nadu', micromarket: ['Kelamangalam'] }], hosur.place, { minimumRent: 18 }, hosur)[0].region, 'Tamil Nadu');
   assert.deepEqual(page.areaCards, [{ title: '', body: page.areaCards[0].body }]);
   const base = JSON.parse(readFileSync(new URL('../src/data/ad-pages/bangalore.json', import.meta.url)));
   const content = micromarketAdContent(base, page, { listingCount: 184, rentRange: '₹17 to ₹126', rentRows: [] });

@@ -4,7 +4,9 @@ import { build } from 'esbuild';
 import { locationTypeCombos } from '../scripts/lib/locations.mjs';
 
 const bundled = await build({
-  entryPoints: ['src/loaders/locationLoader.ts'], bundle: true, write: false,
+  stdin: { contents: `export * from './src/loaders/locationLoader.ts';
+    export { createLocationListingSeed } from './src/lib/locationListingSeed.ts';`, resolveDir: process.cwd() },
+  bundle: true, write: false,
   platform: 'node', format: 'esm', drop: ['console'],
   define: { '__DEV_SERVER__': 'true', 'import.meta.env': JSON.stringify({ SSR: false, VITE_API_BASE_URL: 'https://fixture.invalid' }) },
 });
@@ -14,8 +16,10 @@ const row = (id, city, warehouseType, size = 10000) => ({ id, city, state: 'Karn
   address: `Warehouse ${id}`, totalSpaceSqft: [size], photos: [], micromarket: ['Nelamangala'] });
 
 function mockInventory(t, inventory, filtered, markets = [], locations = { cities: [], states: [] }) {
+  const requests = [];
   t.mock.method(globalThis, 'fetch', async input => {
     const url = new URL(input);
+    requests.push(url);
     if (url.pathname === '/micromarkets') return Response.json({ data: markets });
     if (url.pathname === '/locations') return Response.json({ data: locations });
     if (url.pathname === '/warehouses') {
@@ -24,23 +28,37 @@ function mockInventory(t, inventory, filtered, markets = [], locations = { citie
     }
     return new Response('{}', { status: 404 });
   });
+  return requests;
 }
 
-test('micromarket grid counts and size summary stay inside its city; overview membership stays intact', async t => {
+test('micromarket grids, counts and size summaries include border listings from the overview membership', async t => {
   const inventory = [row(1, ' Bangalore ', 'PEB'), row(2, 'Bengaluru', 'PEB'), row(3, 'Bengaluru', 'PEB'),
-    row(4, 'Bengaluru', 'RCC'), row(5, 'Bengaluru', 'RCC'), row(6, 'Delhi', 'PEB', 999000)];
-  mockInventory(t, inventory, inventory.slice(0, 5).reverse(), [{ name: 'Nelamangala', slug: 'nelamangala',
+    row(4, 'Bengaluru', 'RCC'), row(5, 'Bengaluru', 'RCC'), row(6, 'Bengaluru Rural', 'PEB', 999000),
+    { ...row(7, 'Hosur', 'PEB'), state: 'Tamil Nadu' }, row(8, '', 'PEB'),
+    { ...row(9, 'Bengaluru', 'RCC'), micromarket: ['Other Market'] }];
+  const requests = mockInventory(t, inventory, inventory.slice(0, 8).reverse(), [{ name: 'Nelamangala', slug: 'nelamangala',
     parentCity: 'Bengaluru', citySlug: 'bengaluru', parentState: 'Karnataka', stateSlug: 'karnataka',
-    hasPage: true, listings: 6, listingIds: [1, 2, 3, 4, 5, 6], peers: [] }]);
+    hasPage: true, listings: 8, listingIds: [1, 2, 3, 4, 5, 6, 7, 8], peers: [] }]);
   const loader = await freshLoader();
   const overview = await loader.micromarketOverviewLoader({ params: { state: 'karnataka', city: 'bengaluru', micromarket: 'nelamangala' } });
-  assert.equal(overview.warehouses.length, 6);
-  assert.deepEqual(overview.typeCounts, { PEB: 4, RCC: 2 });
+  assert.equal(overview.warehouses.length, 8);
+  assert.deepEqual(overview.typeCounts, { PEB: 6, RCC: 2 });
   const grid = await loader.cityTypeListingsLoader({ params: { city: 'bengaluru', type: 'nelamangala' } });
-  assert.deepEqual(grid.warehouses.map(w => w.id), [5, 4, 3, 2, 1]);
-  assert.equal(grid.pagination.totalItems, 5);
-  assert.equal(grid.summary.maxSize, 10000);
-  assert.deepEqual(grid.typeCounts, { PEB: 3, RCC: 2 });
+  const pageRequests = requests.filter(url => url.searchParams.has('micromarket'));
+  assert.equal(pageRequests.length, 1);
+  assert.equal(pageRequests[0].searchParams.get('micromarket'), 'nelamangala');
+  assert.equal(pageRequests[0].searchParams.has('city'), false);
+  assert.equal(pageRequests[0].searchParams.has('state'), false);
+  assert.deepEqual(grid.warehouses.map(w => w.id), [8, 7, 6, 5, 4, 3, 2, 1]);
+  assert.equal(grid.pagination.totalItems, 8);
+  assert.equal(grid.summary.maxSize, 999000);
+  assert.deepEqual(grid.typeCounts, { PEB: 6, RCC: 2 });
+  const fallback = loader.createLocationListingSeed(overview);
+  assert.deepEqual(fallback.warehouses.map(w => w.id), grid.warehouses.map(w => w.id));
+  assert.deepEqual(fallback.typeCounts, grid.typeCounts);
+  assert.equal(fallback.summary.minSize, grid.summary.minSize);
+  assert.equal(fallback.summary.maxSize, grid.summary.maxSize);
+  assert.deepEqual(new Set(fallback.summary.cities), new Set(grid.summary.cities));
   assert.ok(grid.overviewFaqs.length > 0);
   assert.deepEqual(grid.overviewFaqs, overview.content.faqs);
   assert.deepEqual(grid.overview.content, overview.content);
@@ -80,6 +98,28 @@ test('city and state grids include their complete published editorial data; type
     assert.equal(typed.overview, undefined, 'general market copy belongs to the base location page');
     assert.equal(typed.cmsMetadata, undefined, 'type pages keep their construction-specific metadata');
   }
+});
+
+test('a backend that still requires city fails the micromarket loader instead of publishing a partial grid', async t => {
+  const inventory = [row(1, 'Bengaluru', 'PEB'), row(2, 'Bengaluru Rural', 'PEB')];
+  const requests = mockInventory(t, inventory, inventory, [{ name: 'Nelamangala', slug: 'nelamangala',
+    parentCity: 'Bengaluru', citySlug: 'bengaluru', parentState: 'Karnataka', stateSlug: 'karnataka',
+    hasPage: true, listings: 2, listingIds: [1, 2], peers: [] }]);
+  const readInventory = globalThis.fetch;
+  let rejected = 0;
+  t.mock.method(globalThis, 'fetch', async input => {
+    const url = new URL(input);
+    if (url.pathname === '/warehouses' && url.searchParams.has('micromarket')) {
+      assert.equal(url.searchParams.has('city'), false);
+      rejected++;
+      return Response.json({ error: 'city is required with micromarket' }, { status: 400 });
+    }
+    return readInventory(input);
+  });
+  const loader = await freshLoader();
+  await assert.rejects(loader.cityTypeListingsLoader({ params: { city: 'bengaluru', type: 'nelamangala' } }), /HTTP error.*400/);
+  assert.equal(rejected, 1);
+  assert.equal(requests.some(url => url.searchParams.has('city')), false, 'no city-scoped fallback');
 });
 
 test('published city and state metadata survives the editorial inventory threshold', async t => {

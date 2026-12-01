@@ -142,12 +142,20 @@ test('cities and their micromarkets use descending inventory order with alphabet
   }
 });
 
-test('micromarket URLs are scoped to the selected city, including city aliases', () => {
+test('micromarket URLs retain parent context but query inventory without city or state constraints', () => {
   const state = read('city=bangalore&micromarket=WHITEFIELD&type=BTS');
   assert.equal(state.filters.micromarket, 'whitefield');
-  assert.deepEqual(toApiFilters(state.filters), { city: 'Bengaluru', locationMatch: 'exact', micromarket: 'whitefield', warehouseType: 'BTS' });
+  assert.equal(state.filters.city, 'Bengaluru');
+  assert.deepEqual(toApiFilters(state.filters), { locationMatch: 'exact', micromarket: 'whitefield', warehouseType: 'BTS' });
   assert.deepEqual(readListingSearch(writeListingSearch(new URLSearchParams('utm_source=test'), state)).filters, state.filters);
-  assert.equal(read('micromarket=whitefield').filters.micromarket, '');
+  const standalone = read('micromarket=whitefield&fire=yes&minSqft=50000&page=2');
+  assert.equal(standalone.filters.micromarket, 'whitefield');
+  assert.deepEqual(toApiFilters(standalone.filters), { locationMatch: 'exact', micromarket: 'whitefield', fireNocAvailable: true, minSpace: 50000 });
+  assert.deepEqual(readListingSearch(writeListingSearch(new URLSearchParams(), standalone)), standalone);
+  assert.deepEqual(toApiFilters(read('city=Bengaluru&state=Karnataka&micromarket=whitefield').filters), {
+    locationMatch: 'exact', micromarket: 'whitefield',
+  });
+  assert.equal(read('micromarket=bad/slug').filters.micromarket, '');
   assert.equal(read('city=Ahmedabad&micromarket=whitefield').filters.micromarket, 'whitefield');
   assert.equal(read('city=Bengaluru&micromarket=unknown-locality').filters.micromarket, 'unknown-locality');
   assert.deepEqual(micromarketsForCity(''), []);
