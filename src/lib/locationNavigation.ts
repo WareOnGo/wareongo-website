@@ -1,3 +1,6 @@
+import hubNames from '@/data/listingHubNames.generated.json';
+import retiredHubs from '@/data/listingHubRedirects.json';
+
 /** Shared by browsing today and a possible header search later. No UI or API dependency. */
 export type LocationCategory = 'states' | 'cities' | 'micromarkets';
 
@@ -30,10 +33,11 @@ export const LOCATION_CATEGORIES: { key: LocationCategory; label: string; singul
   { key: 'micromarkets', label: 'Micromarkets', singular: 'micromarket' },
 ];
 
-const CITY_ALIASES: Record<string, string[]> = {
-  bengaluru: ['bangalore'], mumbai: ['bombay'], kolkata: ['calcutta'],
-  chennai: ['madras'], gurugram: ['gurgaon'],
-};
+const namesByPath: Record<string, string[]> = hubNames;
+const mergedNames: Record<string, string[]> = {};
+for (const [oldPath, target] of Object.entries(retiredHubs)) {
+  (mergedNames[target] ??= []).push(oldPath.split('/').pop()!.replace(/-+/g, ' '));
+}
 
 // Existing listing slugs can contain consecutive hyphens. Do not rewrite URLs.
 const validSlug = (slug: string) => /^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?$/.test(slug);
@@ -59,13 +63,16 @@ export function createLocationCatalogue(source: {
       if (seen.has(id)) continue;
       seen.add(id);
       const citySlug = market?.citySlug ?? (category === 'cities' ? place.slug : '');
+      const href = market ? `/listings/city/${market.citySlug}/${place.slug}`
+        : `/listings/${category === 'cities' ? 'city' : 'state'}/${place.slug}`;
+      if (Object.prototype.hasOwnProperty.call(retiredHubs, href)) continue;
       catalogue[category].push({
         id, category, label: place.canonical, slug: place.slug, count: place.count,
-        href: market ? `/listings/city/${market.citySlug}/${place.slug}`
-          : `/listings/${category === 'cities' ? 'city' : 'state'}/${place.slug}`,
+        href,
         ...(market ? { parentLabel: market.parentCity } : {}),
         searchText: normalize([place.canonical, place.slug, market?.parentCity ?? '',
-          ...(CITY_ALIASES[citySlug] ?? [])].join(' ')),
+          ...(namesByPath[href] ?? []), ...(mergedNames[href] ?? []),
+          ...(namesByPath[`/listings/city/${citySlug}`] ?? [])].join(' ')),
       });
     }
     catalogue[category].sort((a, b) => a.label.localeCompare(b.label, 'en')

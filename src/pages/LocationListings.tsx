@@ -12,6 +12,7 @@ import type { LocationListingSeed } from '@/loaders/locationLoader';
 import { readLocationListingSeed } from '@/lib/locationListingSeed';
 import { ListingsView } from './Listings';
 import { catalogueSeo } from '@/lib/catalogueSeo';
+import { getListingHubCopy, fillListingCount, listingHubFaqs } from '@/data/listingHubs';
 
 export default function LocationListings() {
   const loaded = useLoaderData() as LocationListingSeed | null;
@@ -36,7 +37,8 @@ export default function LocationListings() {
       : canonical;
   // Published CMS fields own base hub metadata. Construction-type variants
   // keep their specific copy rather than inheriting the broader city's text.
-  const cmsContent = warehouseType ? undefined : (data.cmsMetadata ?? data.overview?.content);
+  const hub = warehouseType ? undefined : getListingHubCopy(basePath);
+  const cmsContent = hub ?? (warehouseType ? undefined : (data.cmsMetadata ?? data.overview?.content));
   const generatedHeading = `${headingPrefix} for Rent in ${titlePlace}`;
   const heading = cmsContent?.h1?.trim() || generatedHeading;
   // "Godowns" on base pages only — Search Console shows "godown for rent in {city}"
@@ -72,9 +74,11 @@ export default function LocationListings() {
   // "godown" synonym on base pages only — exact-match for "godown for rent in {city}"
   // queries (Search Console shows them); Google bolds the matching phrase in the snippet.
   const godownClause = warehouseType ? '' : ` Also listed as godowns for rent in ${canonical}.`;
-  const seoDescription = cmsContent?.metaDescription?.trim() || (showStats
+  const seoDescription = (cmsContent?.metaDescription?.trim() && fillListingCount(cmsContent.metaDescription.trim(), total)) || (showStats
     ? `${countNoun} for rent in ${titlePlace}${sizeRange ? `, ${sizeRange}` : ''}. Transparent pricing, curated shortlist in 4 hours.${godownClause}`
     : `${descSubject} for rent in ${titlePlace}. Verified listings with transparent pricing. Get custom options, expert guidance & site visit within 48 hours.${godownClause}`);
+  const descriptionFor = (count: number) => cmsContent?.metaDescription?.trim()
+    ? fillListingCount(cmsContent.metaDescription.trim(), count) : seoDescription;
 
   // Machine-readable synonyms + micro-markets. "Godown" matches North-Indian query
   // phrasing; hub localities (curated in cityHubs.ts / stateHubs.ts) associate
@@ -109,9 +113,9 @@ export default function LocationListings() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: heading,
-    ...(warehouseType ? {} : { alternateName: `Godowns for Rent in ${canonical}` }),
+    ...(warehouseType ? {} : { alternateName: hub?.alternateNames ?? [`Godowns for Rent in ${canonical}`] }),
     ...(ldKeywords ? { keywords: ldKeywords } : {}),
-    description: seoDescription,
+    description: descriptionFor(pagination.totalItems),
     url: `${SITE_URL}${catalogueSeo(path, search).path}`,
     isPartOf: { '@id': WEBSITE_ID },
     provider: { '@id': ORG_ID },
@@ -127,7 +131,8 @@ export default function LocationListings() {
     },
   });
 
-  const faqs = data.overview?.content.faqs ?? data.overviewFaqs;
+  const faqs = listingHubFaqs(data.overview?.content.faqs ?? data.overviewFaqs, hub);
+  const overview = data.overview && { ...data.overview, content: { ...data.overview.content, faqs } };
 
   return <ListingsView key={path} initialData={data} preset={data.filters}
     listId={`location:${type}:${slug}:${warehouseType || 'all'}`}
@@ -149,22 +154,22 @@ export default function LocationListings() {
           </>
         )}
       </p>
-      {data.overview ? (
+      {overview ? (
         <section id="listing-overview" aria-labelledby="listing-overview-title" className="mt-8 sm:mt-10 scroll-mt-24">
-          <EditorialLocationContent data={data.overview} embedded />
+          <EditorialLocationContent data={overview} embedded />
         </section>
-      ) : data.overviewFaqs?.length ? (
+      ) : faqs.length ? (
         <section aria-labelledby="listing-faq-title" data-analytics-section="faq" className="mt-8 sm:mt-10">
           <div className="max-w-4xl mx-auto">
             <p className="ui-eyebrow text-wareongo-slate mb-3">About warehousing in {titlePlace}</p>
             <h2 id="listing-faq-title" className="ui-section-title text-wareongo-blue mb-6">Frequently Asked Questions</h2>
-            <FAQAccordion items={data.overviewFaqs} defaultOpenIndex={null} />
+            <FAQAccordion items={faqs} defaultOpenIndex={null} />
             {data.overviewPath && <Link to={data.overviewPath} className="inline-flex min-h-11 items-center mt-4 text-sm text-wareongo-blue hover:underline">Read the {canonical} overview →</Link>}
           </div>
         </section>
       ) : null}
     </div>}
-    head={results => <PageHead title={seoTitle} description={seoDescription} path={path}>
+    head={results => <PageHead title={seoTitle} description={descriptionFor(results.pagination.totalItems)} path={path}>
       <script type="application/ld+json">{serializeEditorialLd(collectionLd(results))}</script>
       {faqs && faqs.length > 0 && <script type="application/ld+json">{serializeEditorialLd(editorialFaqLd(faqs))}</script>}
     </PageHead>}
@@ -199,6 +204,7 @@ export default function LocationListings() {
                 <span className="md:block">in {titlePlace}</span>
               </> : heading}
             </h1>
+            {hub?.contentLine && <p className="mt-4 text-base leading-relaxed text-wareongo-slate" data-listing-content-line>{hub.contentLine}</p>}
 
             {/* Micromarkets have no PEB/RCC variants — they link up to their city instead. */}
             {isMicromarket && parentCity && parentCity.canonical !== canonical && (

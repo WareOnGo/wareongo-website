@@ -65,6 +65,7 @@ test('the actual audit command rejects empty and truncated coverage before repor
   for (const name of ['scripts/check-hub-metadata.mjs', 'scripts/lib/hub-metadata-coverage.mjs']) await fs.copyFile(path.join(repo, name), path.join(directory, name));
   await fs.writeFile(path.join(directory, 'src/data/locationPages.ts'), 'export const getLocationPageContent = () => undefined;');
   await fs.writeFile(path.join(directory, 'src/data/micromarkets.ts'), 'export const getMicromarketContent = () => undefined;');
+  await fs.writeFile(path.join(directory, 'src/data/listingHubs.ts'), 'export const getListingHubCopy = () => undefined; export const fillListingCount = text => text;');
   await fs.writeFile(path.join(directory, 'src/lib/listingSearch.ts'), 'export const DEFAULT_PAGE_SIZE = 21;');
   await fs.writeFile(path.join(directory, 'src/data/locations.generated.ts'), `
     export const CITIES = [{ slug: 'delhi' }]; export const STATES = [{ slug: 'delhi' }];

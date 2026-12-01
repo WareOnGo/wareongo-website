@@ -1,0 +1,882 @@
+{
+  "/listings/state/karnataka": [
+    "Karnataka",
+    "KA"
+  ],
+  "/listings/state/maharashtra": [
+    "Maharashtra",
+    "Maharastra",
+    "MH"
+  ],
+  "/listings/state/uttar-pradesh": [
+    "Uttar Pradesh",
+    "UP"
+  ],
+  "/listings/state/tamil-nadu": [
+    "Tamil Nadu",
+    "Tamilnadu",
+    "TN"
+  ],
+  "/listings/state/telangana": [
+    "Telangana",
+    "Telengana",
+    "TG",
+    "TS"
+  ],
+  "/listings/state/gujarat": [
+    "Gujarat",
+    "Gujrat",
+    "GJ"
+  ],
+  "/listings/state/haryana": [
+    "Haryana",
+    "Hariyana",
+    "HR"
+  ],
+  "/listings/state/madhya-pradesh": [
+    "Madhya Pradesh",
+    "MP"
+  ],
+  "/listings/state/andhra-pradesh": [
+    "Andhra Pradesh",
+    "Andra Pradesh",
+    "AP"
+  ],
+  "/listings/state/bihar": [
+    "Bihar"
+  ],
+  "/listings/state/delhi": [
+    "Delhi",
+    "New Delhi",
+    "Delhi NCR"
+  ],
+  "/listings/state/rajasthan": [
+    "Rajasthan",
+    "RJ"
+  ],
+  "/listings/state/west-bengal": [
+    "West Bengal",
+    "Bengal",
+    "WB"
+  ],
+  "/listings/state/odisha": [
+    "Odisha",
+    "Orissa",
+    "OD"
+  ],
+  "/listings/state/kerala": [
+    "Kerala",
+    "Keralam",
+    "KL"
+  ],
+  "/listings/state/punjab": [
+    "Punjab",
+    "Panjab",
+    "PB"
+  ],
+  "/listings/state/assam": [
+    "Assam",
+    "Asom"
+  ],
+  "/listings/state/goa": [
+    "Goa"
+  ],
+  "/listings/state/jharkhand": [
+    "Jharkhand",
+    "Jharkand",
+    "JH"
+  ],
+  "/listings/state/chhattisgarh": [
+    "Chhattisgarh",
+    "Chattisgarh",
+    "Chhatisgarh",
+    "CG"
+  ],
+  "/listings/state/uttarakhand": [
+    "Uttarakhand",
+    "Uttaranchal",
+    "Uttrakhand"
+  ],
+  "/listings/state/puducherry": [
+    "Pondicherry",
+    "Puducherry",
+    "Pondy",
+    "Pondi"
+  ],
+  "/listings/city/bengaluru": [
+    "Bangalore",
+    "Bengaluru",
+    "Banglore",
+    "Bangaluru",
+    "BLR"
+  ],
+  "/listings/city/hyderabad": [
+    "Hyderabad",
+    "HYD"
+  ],
+  "/listings/city/gurugram": [
+    "Gurgaon",
+    "Gurugram"
+  ],
+  "/listings/city/ahmedabad": [
+    "Ahmedabad",
+    "Ahmadabad",
+    "Ahemdabad"
+  ],
+  "/listings/city/lucknow": [
+    "Lucknow",
+    "LKO"
+  ],
+  "/listings/city/chennai": [
+    "Chennai"
+  ],
+  "/listings/city/patna": [
+    "Patna",
+    "Pataliputra"
+  ],
+  "/listings/city/bhiwandi": [
+    "Bhiwandi",
+    "Bhivandi",
+    "Biwandi"
+  ],
+  "/listings/city/delhi": [
+    "Delhi",
+    "Delhi NCR"
+  ],
+  "/listings/city/pune": [
+    "Pune",
+    "Poona"
+  ],
+  "/listings/city/indore": [
+    "Indore"
+  ],
+  "/listings/city/kolkata": [
+    "Kolkata",
+    "Calcutta"
+  ],
+  "/listings/city/vijayawada": [
+    "Vijayawada",
+    "Vijaywada"
+  ],
+  "/listings/city/ghaziabad": [
+    "Ghaziabad",
+    "GZB"
+  ],
+  "/listings/city/coimbatore": [
+    "Coimbatore",
+    "Kovai"
+  ],
+  "/listings/city/hosur": [
+    "Hosur"
+  ],
+  "/listings/city/navi-mumbai": [
+    "Navi Mumbai"
+  ],
+  "/listings/city/rajkot": [
+    "Rajkot"
+  ],
+  "/listings/city/jaipur": [
+    "Jaipur"
+  ],
+  "/listings/city/mangaluru": [
+    "Mangalore",
+    "Mangaluru",
+    "Manglore",
+    "Kudla"
+  ],
+  "/listings/city/dharwad": [
+    "Dharwad"
+  ],
+  "/listings/city/nagpur": [
+    "Nagpur"
+  ],
+  "/listings/city/visakhapatnam": [
+    "Vizag",
+    "Visakhapatnam",
+    "Vishakhapatnam",
+    "Visakhapattanam",
+    "Vishakapatnam"
+  ],
+  "/listings/city/bhubaneswar": [
+    "Bhubaneshwar",
+    "Bhubaneswar",
+    "BBSR"
+  ],
+  "/listings/city/guwahati": [
+    "Guwahati",
+    "Gauhati"
+  ],
+  "/listings/city/hubli": [
+    "Hubli",
+    "Hubballi"
+  ],
+  "/listings/city/noida": [
+    "Noida"
+  ],
+  "/listings/city/raipur": [
+    "Raipur"
+  ],
+  "/listings/city/cuttack": [
+    "Cuttack",
+    "Cuttak",
+    "Kataka"
+  ],
+  "/listings/city/bhopal": [
+    "Bhopal"
+  ],
+  "/listings/city/surat": [
+    "Surat"
+  ],
+  "/listings/city/kochi": [
+    "Kochi",
+    "Cochin"
+  ],
+  "/listings/city/ranchi": [
+    "Ranchi"
+  ],
+  "/listings/city/nashik": [
+    "Nashik",
+    "Nasik"
+  ],
+  "/listings/city/varanasi": [
+    "Varanasi",
+    "Banaras",
+    "Benares",
+    "Kashi"
+  ],
+  "/listings/city/dehradun": [
+    "Dehradun",
+    "Dehra Dun"
+  ],
+  "/listings/city/ernakulam": [
+    "Ernakulam"
+  ],
+  "/listings/city/madurai": [
+    "Madurai"
+  ],
+  "/listings/city/mumbai": [
+    "Mumbai",
+    "Bombay"
+  ],
+  "/listings/city/tumakuru": [
+    "Tumkur",
+    "Tumakuru"
+  ],
+  "/listings/city/jodhpur": [
+    "Jodhpur"
+  ],
+  "/listings/city/kolar": [
+    "Kolar"
+  ],
+  "/listings/city/guntur": [
+    "Guntur"
+  ],
+  "/listings/city/kanpur": [
+    "Kanpur"
+  ],
+  "/listings/city/ludhiana": [
+    "Ludhiana"
+  ],
+  "/listings/city/bhiwadi": [
+    "Bhiwadi"
+  ],
+  "/listings/city/dadri": [
+    "Dadri"
+  ],
+  "/listings/city/north-goa": [
+    "North Goa"
+  ],
+  "/listings/city/sonipat": [
+    "Sonipat",
+    "Sonepat"
+  ],
+  "/listings/city/anantapur": [
+    "Anantapur",
+    "Anantapuramu",
+    "Ananthapuramu",
+    "Ananthapur"
+  ],
+  "/listings/city/mohali": [
+    "Mohali",
+    "SAS Nagar",
+    "Sahibzada Ajit Singh Nagar"
+  ],
+  "/listings/city/mysore": [
+    "Mysore",
+    "Mysuru"
+  ],
+  "/listings/city/rajpura": [
+    "Rajpura"
+  ],
+  "/listings/city/jabalpur": [
+    "Jabalpur"
+  ],
+  "/listings/city/solapur": [
+    "Solapur",
+    "Sholapur"
+  ],
+  "/listings/city/aurangabad": [
+    "Aurangabad",
+    "Sambhajinagar"
+  ],
+  "/listings/city/jamshedpur": [
+    "Jamshedpur",
+    "Tatanagar"
+  ],
+  "/listings/city/kheda": [
+    "Kheda",
+    "Kaira"
+  ],
+  "/listings/city/kolhapur": [
+    "Kolhapur"
+  ],
+  "/listings/city/nellore": [
+    "Nellore"
+  ],
+  "/listings/city/puducherry": [
+    "Pondicherry",
+    "Puducherry",
+    "Pondy",
+    "Pondi"
+  ],
+  "/listings/city/salem": [
+    "Salem"
+  ],
+  "/listings/city/tiruchirappalli": [
+    "Trichy",
+    "Tiruchirappalli",
+    "Tiruchi"
+  ],
+  "/listings/city/ballari": [
+    "Bellary",
+    "Ballari",
+    "Ballary",
+    "Bellari"
+  ],
+  "/listings/city/dharuhera": [
+    "Dharuhera",
+    "Dharuheda"
+  ],
+  "/listings/city/karnal": [
+    "Karnal"
+  ],
+  "/listings/city/palakkad": [
+    "Palakkad"
+  ],
+  "/listings/city/shivamogga": [
+    "Shivamogga",
+    "Shimoga"
+  ],
+  "/listings/city/thiruvananthapuram": [
+    "Trivandrum",
+    "Thiruvananthapuram",
+    "TVM"
+  ],
+  "/listings/city/vadodara": [
+    "Vadodara",
+    "Baroda"
+  ],
+  "/listings/city/tiruppur": [
+    "Tiruppur",
+    "Tirupur"
+  ],
+  "/listings/city/bengaluru/nelamangala": [
+    "Nelamangala",
+    "Neelamangala"
+  ],
+  "/listings/city/bengaluru/yelahanka": [
+    "Yelahanka",
+    "Yalahanka"
+  ],
+  "/listings/city/hyderabad/medchal": [
+    "Medchal"
+  ],
+  "/listings/city/bengaluru/hoskote": [
+    "Hoskote",
+    "Hosakote"
+  ],
+  "/listings/city/bengaluru/hosur-road": [
+    "Hosur Road"
+  ],
+  "/listings/city/bengaluru/whitefield": [
+    "Whitefield"
+  ],
+  "/listings/city/bengaluru/peenya": [
+    "Peenya"
+  ],
+  "/listings/city/bengaluru/devanahalli": [
+    "Devanahalli",
+    "Devanhalli",
+    "Devnahalli"
+  ],
+  "/listings/city/bengaluru/bidrahalli": [
+    "Bidrahalli",
+    "Bidarahalli"
+  ],
+  "/listings/city/bengaluru/budigere": [
+    "Budigere",
+    "Budigere Cross"
+  ],
+  "/listings/city/bengaluru/cheemasandra": [
+    "Cheemasandra",
+    "Chimasandra"
+  ],
+  "/listings/city/hyderabad/kompally": [
+    "Kompally",
+    "Kompalli"
+  ],
+  "/listings/city/bengaluru/rampura": [
+    "Rampura"
+  ],
+  "/listings/city/bengaluru/marathalli": [
+    "Marathahalli",
+    "Marathalli"
+  ],
+  "/listings/city/bengaluru/varthur": [
+    "Varthur",
+    "Varthuru"
+  ],
+  "/listings/city/bengaluru/dobbaspet": [
+    "Dabaspet",
+    "Dobbaspet",
+    "Dabbaspet",
+    "Dobaspet",
+    "Dobaspete",
+    "Dabbaspete",
+    "Dobespet"
+  ],
+  "/listings/city/bengaluru/jakkur": [
+    "Jakkur",
+    "Jakkuru"
+  ],
+  "/listings/city/bengaluru/sarjapura": [
+    "Sarjapur",
+    "Sarjapura"
+  ],
+  "/listings/city/bengaluru/begur": [
+    "Begur",
+    "Beguru"
+  ],
+  "/listings/city/bengaluru/bommanahalli": [
+    "Bommanahalli",
+    "Bomanahalli"
+  ],
+  "/listings/city/bengaluru/hebbal": [
+    "Hebbal"
+  ],
+  "/listings/city/bengaluru/hsr": [
+    "HSR",
+    "HSR Layout"
+  ],
+  "/listings/city/bengaluru/kudlu-gate": [
+    "Kudlu Gate",
+    "Kudlu"
+  ],
+  "/listings/city/hyderabad/devaryamjal": [
+    "Devaryamjal",
+    "Devarayamjal"
+  ],
+  "/listings/city/bengaluru/makali": [
+    "Makali",
+    "Makkali"
+  ],
+  "/listings/city/bengaluru/budihal": [
+    "Budihal"
+  ],
+  "/listings/city/bengaluru/jigani": [
+    "Jigani"
+  ],
+  "/listings/city/bengaluru/jp-nagar": [
+    "JP Nagar"
+  ],
+  "/listings/city/hyderabad/shamshabad": [
+    "Shamshabad",
+    "Shamsabad"
+  ],
+  "/listings/city/bengaluru/t-begur": [
+    "T Begur",
+    "T. Begur"
+  ],
+  "/listings/city/bengaluru/yeshwanthpur": [
+    "Yeshwanthpur",
+    "Yesvantpur",
+    "Yeshwantpur",
+    "Yeswanthpur"
+  ],
+  "/listings/city/patna/mehdiganj": [
+    "Mehdiganj"
+  ],
+  "/listings/city/pune/chakan": [
+    "Chakan"
+  ],
+  "/listings/city/dharwad/bangalore-road": [
+    "Bangalore Road"
+  ],
+  "/listings/city/bengaluru/narsapura": [
+    "Narsapura",
+    "Narasapura"
+  ],
+  "/listings/city/dharwad/adaragunchi": [
+    "Adaragunchi",
+    "Adargunchi"
+  ],
+  "/listings/city/kolkata/dankuni": [
+    "Dankuni"
+  ],
+  "/listings/city/ahmedabad/kheda": [
+    "Kheda",
+    "Kaira"
+  ],
+  "/listings/city/bengaluru/malur": [
+    "Malur"
+  ],
+  "/listings/city/bhiwandi/padgha": [
+    "Padgha"
+  ],
+  "/listings/city/ahmedabad/aslali": [
+    "Aslali",
+    "Asalali"
+  ],
+  "/listings/city/mangaluru/baikampady": [
+    "Baikampady"
+  ],
+  "/listings/city/bengaluru/banashankari": [
+    "Banashankari",
+    "Banshankari",
+    "Banasankari"
+  ],
+  "/listings/city/bengaluru/koramangala": [
+    "Koramangala"
+  ],
+  "/listings/city/bengaluru/kumbalgodu": [
+    "Kumbalgodu",
+    "Kumbalagodu",
+    "Kumbalgudu"
+  ],
+  "/listings/city/chennai/red-hills": [
+    "Red Hills",
+    "Redhills",
+    "Puzhal"
+  ],
+  "/listings/city/bengaluru/bommasandra": [
+    "Bommasandra",
+    "Bomasandra"
+  ],
+  "/listings/city/indore/dewas-naka": [
+    "Dewas Naka"
+  ],
+  "/listings/city/ernakulam/aluva": [
+    "Aluva"
+  ],
+  "/listings/city/bengaluru/bannerghatta": [
+    "Bannerghatta",
+    "Bannerughatta",
+    "Bannergatta"
+  ],
+  "/listings/city/visakhapatnam/gajuwaka": [
+    "Gajuwaka"
+  ],
+  "/listings/city/bengaluru/soukya-road": [
+    "Soukya Road"
+  ],
+  "/listings/city/bengaluru/attibele": [
+    "Attibele",
+    "Attibelle"
+  ],
+  "/listings/city/indore/dakachya": [
+    "Dakachya",
+    "Dakachiya"
+  ],
+  "/listings/city/bengaluru/ekarajapura": [
+    "Ekarajapura"
+  ],
+  "/listings/city/bengaluru/dasanapura": [
+    "Dasanapura",
+    "Dasanpura"
+  ],
+  "/listings/city/dharwad/dharwad-road": [
+    "Dharwad Road"
+  ],
+  "/listings/city/bengaluru/magadi-road": [
+    "Magadi Road"
+  ],
+  "/listings/city/cuttack/manguli": [
+    "Manguli"
+  ],
+  "/listings/city/navi-mumbai/panvel": [
+    "Panvel"
+  ],
+  "/listings/city/coimbatore/pappampatti": [
+    "Pappampatti"
+  ],
+  "/listings/city/rajpura/rajpura": [
+    "Rajpura and Tepla"
+  ],
+  "/listings/city/bhubaneswar/khorda": [
+    "Khorda",
+    "Khordha",
+    "Khurda"
+  ],
+  "/listings/city/gurugram/pataudi-road": [
+    "Pataudi Road",
+    "Pataudi"
+  ],
+  "/listings/city/nagpur/amravati-road": [
+    "Amravati Road"
+  ],
+  "/listings/city/gurugram/manesar": [
+    "Manesar"
+  ],
+  "/listings/city/hyderabad/pedda-ambarpet": [
+    "Pedda Ambarpet",
+    "Pedda Amberpet",
+    "Peddamberpet"
+  ],
+  "/listings/city/hosur/bagalur": [
+    "Bagalur",
+    "Bagaluru"
+  ],
+  "/listings/city/ahmedabad/changodar": [
+    "Changodar"
+  ],
+  "/listings/city/hosur/kelamangalam": [
+    "Kelamangalam"
+  ],
+  "/listings/city/chennai/sholavaram": [
+    "Sholavaram",
+    "Solavaram"
+  ],
+  "/listings/city/gurugram/tauru-road": [
+    "Tauru Road",
+    "Taoru",
+    "Tauru"
+  ],
+  "/listings/city/hosur/uddanapalli": [
+    "Uddanapalli",
+    "Udanapalli"
+  ],
+  "/listings/city/pune/wagholi": [
+    "Wagholi"
+  ],
+  "/listings/city/delhi/bamnoli": [
+    "Bamnoli"
+  ],
+  "/listings/city/delhi/bharthal": [
+    "Bharthal"
+  ],
+  "/listings/city/bengaluru/bidadi": [
+    "Bidadi"
+  ],
+  "/listings/city/bengaluru/chokkahalli": [
+    "Chokkahalli",
+    "Chokahalli",
+    "Chokkanahalli"
+  ],
+  "/listings/city/gurugram/farukh-nagar": [
+    "Farukh Nagar",
+    "Farukhnagar",
+    "Farrukhnagar"
+  ],
+  "/listings/city/bengaluru/harohalli": [
+    "Harohalli"
+  ],
+  "/listings/city/bengaluru/kanakapura-road": [
+    "Kanakapura Road"
+  ],
+  "/listings/city/jaipur/mahindra-world-city": [
+    "Mahindra World City",
+    "MWC Jaipur"
+  ],
+  "/listings/city/rajkot/navagam": [
+    "Navagam"
+  ],
+  "/listings/city/ghaziabad/noida": [
+    "Noida"
+  ],
+  "/listings/city/hyderabad/pudur": [
+    "Pudur"
+  ],
+  "/listings/city/navi-mumbai/taloja": [
+    "Taloja"
+  ],
+  "/listings/city/lucknow/chinhat": [
+    "Chinhat"
+  ],
+  "/listings/city/bhiwandi/dhamangaon": [
+    "Dhamangaon"
+  ],
+  "/listings/city/raipur/dhaneli": [
+    "Dhaneli"
+  ],
+  "/listings/city/hyderabad/gachibowli": [
+    "Gachibowli"
+  ],
+  "/listings/city/bhubaneswar/janla": [
+    "Janla"
+  ],
+  "/listings/city/hyderabad/kandlakoya": [
+    "Kandlakoya"
+  ],
+  "/listings/city/coimbatore/kaniyur": [
+    "Kaniyur"
+  ],
+  "/listings/city/hyderabad/kukatpally": [
+    "Kukatpally",
+    "Kukkatpally"
+  ],
+  "/listings/city/ahmedabad/pirana": [
+    "Pirana"
+  ],
+  "/listings/city/chennai/poonamallee": [
+    "Poonamallee",
+    "Poonamalli"
+  ],
+  "/listings/city/bhiwandi/dapode": [
+    "Dapode",
+    "Dapoda"
+  ],
+  "/listings/city/ahmedabad/jetalpur": [
+    "Jetalpur"
+  ],
+  "/listings/city/bhiwandi/kalher": [
+    "Kalher"
+  ],
+  "/listings/city/gurugram/kherki-dhaula": [
+    "Kherki Dhaula",
+    "Kherki Daula"
+  ],
+  "/listings/city/pune/kuruli": [
+    "Kuruli"
+  ],
+  "/listings/city/kolkata/sankrail": [
+    "Sankrail"
+  ],
+  "/listings/city/gurugram/sohna-road": [
+    "Sohna Road",
+    "Sohna"
+  ],
+  "/listings/city/chennai/sriperumbudur": [
+    "Sriperumbudur",
+    "Sriperambudur"
+  ],
+  "/listings/city/lucknow/transport-nagar": [
+    "Transport Nagar"
+  ],
+  "/listings/city/bhiwandi/amane": [
+    "Amane",
+    "Aamne"
+  ],
+  "/listings/city/dadri/dadri": [
+    "Dadri"
+  ],
+  "/listings/city/hyderabad/gundlapochampally": [
+    "Gundlapochampally",
+    "Gundla Pochampally"
+  ],
+  "/listings/city/lucknow/junabganj": [
+    "Junabganj"
+  ],
+  "/listings/city/surat/kadodara": [
+    "Kadodara"
+  ],
+  "/listings/city/hubli/karwar-road": [
+    "Karwar Road"
+  ],
+  "/listings/city/north-goa/mapusa": [
+    "Mapusa",
+    "Mhapsa"
+  ],
+  "/listings/city/varanasi/mohansarai": [
+    "Mohansarai",
+    "Mohan Sarai"
+  ],
+  "/listings/city/lucknow/nadarganj": [
+    "Nadarganj"
+  ],
+  "/listings/city/kolkata/ranihati": [
+    "Ranihati"
+  ],
+  "/listings/city/kanpur/sachendi": [
+    "Sachendi"
+  ],
+  "/listings/city/ernakulam/vazhakkulam": [
+    "Vazhakkulam",
+    "Vazhakulam"
+  ],
+  "/listings/city/rajkot/bamanbore": [
+    "Bamanbore"
+  ],
+  "/listings/city/hyderabad/cherlapally": [
+    "Cherlapally",
+    "Cherlapalli",
+    "Charlapalli"
+  ],
+  "/listings/city/kolkata/dhulagori": [
+    "Dhulagori",
+    "Dhulagarh",
+    "Dhulaguri"
+  ],
+  "/listings/city/bengaluru/indiranagar": [
+    "Indiranagar",
+    "Indira Nagar"
+  ],
+  "/listings/city/nashik/jaulkedindori": [
+    "Jaulkedindori",
+    "Jaulke Dindori",
+    "Jaulke"
+  ],
+  "/listings/city/hyderabad/nacharem": [
+    "Nacharem",
+    "Nacharam"
+  ],
+  "/listings/city/coimbatore/neelambur": [
+    "Neelambur"
+  ],
+  "/listings/city/bhubaneswar/pahala": [
+    "Pahala"
+  ],
+  "/listings/city/kanpur/panki": [
+    "Panki"
+  ],
+  "/listings/city/visakhapatnam/pendurthi": [
+    "Pendurthi",
+    "Pendurti"
+  ],
+  "/listings/city/anantapur/penukonda": [
+    "Penukonda"
+  ],
+  "/listings/city/chennai/pothur": [
+    "Pothur"
+  ],
+  "/listings/city/ahmedabad/sanand": [
+    "Sanand"
+  ],
+  "/listings/city/ahmedabad/sanathal": [
+    "Sanathal",
+    "Sanathal Chokdi",
+    "Santhal"
+  ],
+  "/listings/city/ahmedabad/sarkhej": [
+    "Sarkhej"
+  ],
+  "/listings/city/cuttack/tangi": [
+    "Tangi"
+  ],
+  "/listings/city/bengaluru/tippasandra": [
+    "Tippasandra",
+    "Thippasandra"
+  ],
+  "/listings/city/hyderabad/uppal": [
+    "Uppal",
+    "Uppal Kalan"
+  ],
+  "/listings/city/nagpur/wadi": [
+    "Wadi"
+  ],
+  "/listings/city/aurangabad/waluj": [
+    "Waluj"
+  ],
+  "/listings/city/hyderabad/secunderabad": [
+    "Secunderabad"
+  ]
+}

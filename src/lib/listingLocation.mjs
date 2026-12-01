@@ -3,6 +3,7 @@
 const CITY_ALIASES = {
   bangalore: 'Bengaluru', bombay: 'Mumbai', calcutta: 'Kolkata',
   madras: 'Chennai', gurgaon: 'Gurugram',
+  'chhatrapati sambhajinagar / aurangabad': 'Aurangabad',
 };
 
 export function canonicalListingLocation(raw, type) {

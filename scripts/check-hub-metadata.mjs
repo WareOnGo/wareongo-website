@@ -18,7 +18,8 @@ async function main() {
     stdin: { contents: `export { getLocationPageContent } from './src/data/locationPages';
       export { getMicromarketContent } from './src/data/micromarkets';
       export { CITIES, STATES, CITIES_BY_TYPE, STATES_BY_TYPE, MICROMARKETS } from './src/data/locations.generated';
-      export { DEFAULT_PAGE_SIZE } from './src/lib/listingSearch';`, resolveDir: repo, loader: 'ts' },
+      export { DEFAULT_PAGE_SIZE } from './src/lib/listingSearch';
+      export { getListingHubCopy, fillListingCount } from './src/data/listingHubs';`, resolveDir: repo, loader: 'ts' },
     absWorkingDir: repo, bundle: true, write: false, platform: 'node', format: 'cjs',
     define: { '__DEV_SERVER__': 'false' },
   });
@@ -45,15 +46,17 @@ async function main() {
     assert.deepEqual(seed.cmsMetadata, content ? JSON.parse(JSON.stringify({
       seoTitle: content.seoTitle, h1: content.h1, metaDescription: content.metaDescription,
     })) : undefined, `${entry.path}: published CMS metadata survives loader eligibility checks`);
+    const hub = seed.warehouseType ? undefined : published.exports.getListingHubCopy(entry.path);
+    const header = hub ?? content;
     const place = seed.type === 'micromarket' && seed.parentCity && seed.parentCity.canonical !== seed.canonical
       ? `${seed.canonical}, ${seed.parentCity.canonical}` : seed.canonical;
     const prefix = seed.warehouseType ? `${seed.warehouseType} Warehouses` : 'Warehouses';
     const expected = {
-      title: content?.seoTitle?.trim() || (seed.warehouseType ? `${prefix} for Rent in ${place} | WareOnGo` : `Warehouses & Godowns for Rent in ${place} | WareOnGo`),
-      heading: content?.h1?.trim() || `${prefix} for Rent in ${place}`,
-      description: content?.metaDescription?.trim(),
+      title: header?.seoTitle?.trim() || (seed.warehouseType ? `${prefix} for Rent in ${place} | WareOnGo` : `Warehouses & Godowns for Rent in ${place} | WareOnGo`),
+      heading: header?.h1?.trim() || `${prefix} for Rent in ${place}`,
+      description: header?.metaDescription?.trim() ? published.exports.fillListingCount(header.metaDescription, seed.pagination.totalItems) : undefined,
     };
-    if (content) cmsHubs++; else generatedHubs++;
+    if (header) cmsHubs++; else generatedHubs++;
     for (let page = 1; page <= entry.totalPages; page++) {
       const relative = path.join('__catalogue', entry.path, String(page), 'index.html');
       const html = await fs.readFile(path.join(dist, relative), 'utf8');
@@ -90,7 +93,7 @@ async function main() {
         if (pages % 100 === 0) console.log(`Validated ${pages} built hub pages`);
       } finally { dom.window.close(); }
     }
-    checks.push({ path: entry.path, source: content ? 'CMS' : 'generated fallback', pages: entry.totalPages });
+    checks.push({ path: entry.path, source: header ? 'CMS' : 'generated fallback', pages: entry.totalPages });
   }
   const coverage = { expectedHubs: expectedPaths.length, routeCoverageMatch: true, paginationCoverageMatch: true };
   const result = { checkedAt: new Date().toISOString(), cmsHubs, generatedHubs, pages, ...coverage,

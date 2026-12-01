@@ -4,9 +4,11 @@ import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { parseFragment } from 'parse5';
+import fs from 'node:fs';
 import { selectNavigationGuide } from '../scripts/lib/navigation-guide.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const retiredHubs = JSON.parse(fs.readFileSync(new URL('../src/data/listingHubRedirects.json', import.meta.url), 'utf8'));
 const { outputFiles } = await build({
   absWorkingDir: root,
   stdin: { contents: `
@@ -42,7 +44,7 @@ const fixture = () => createLocationCatalogue({ cityMinListings: 3,
   states: [place('Delhi', 'delhi'), place('Karnataka', 'karnataka'), place('Empty', 'empty', 0)],
   cities: [place('Delhi', 'delhi'), place('Bengaluru', 'bengaluru'), place('Thin', 'thin', 2),
     place('Bengaluru', 'bengaluru'), place('Bad', '../bad'), place('No count', 'no-count', NaN),
-    place('Chhatrapati Sambhajinagar / Aurangabad', 'chhatrapati-sambhajinagar--aurangabad')],
+    place('Chhatrapati Sambhajinagar / Aurangabad', 'chhatrapati-sambhajinagar--aurangabad'), place('Aurangabad', 'aurangabad')],
   micromarkets: [
     { ...place('Industrial Area', 'industrial-area'), parentCity: 'Bengaluru', citySlug: 'bengaluru' },
     { ...place('Industrial Area', 'industrial-area'), parentCity: 'Delhi', citySlug: 'delhi' },
@@ -53,8 +55,8 @@ const fixture = () => createLocationCatalogue({ cityMinListings: 3,
 
 test('catalogue advertises exactly the existing generated locations and city threshold', () => {
   assert.equal(locationCatalogue.states.length, STATES.filter(p => p.count > 0).length);
-  assert.equal(locationCatalogue.cities.length, CITIES.filter(p => p.count >= CITY_MIN_LISTINGS).length);
-  assert.equal(locationCatalogue.micromarkets.length, MICROMARKETS.length);
+  assert.equal(locationCatalogue.cities.length, CITIES.filter(p => p.count >= CITY_MIN_LISTINGS && !retiredHubs[`/listings/city/${p.slug}`]).length);
+  assert.equal(locationCatalogue.micromarkets.length, MICROMARKETS.filter(p => !retiredHubs[`/listings/city/${p.citySlug}/${p.slug}`]).length);
   const all = Object.values(locationCatalogue).flat();
   assert.equal(new Set(all.map(p => p.id)).size, all.length);
   assert.equal(new Set(all.map(p => p.href)).size, all.length);
@@ -72,7 +74,7 @@ test('cities, states and same-named markets keep distinct destinations', () => {
 
 test('thin inventory, duplicate records, invalid paths, reserved types and orphan markets are omitted', () => {
   const data = fixture();
-  assert.deepEqual(data.cities.map(p => p.slug), ['bengaluru', 'chhatrapati-sambhajinagar--aurangabad', 'delhi']);
+  assert.deepEqual(data.cities.map(p => p.slug), ['aurangabad', 'bengaluru', 'delhi']);
   assert.equal(data.states.length, 2);
   assert.equal(data.micromarkets.length, 2);
 });

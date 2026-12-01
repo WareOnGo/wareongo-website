@@ -109,6 +109,10 @@ const { outputFiles } = await build({
   `, resolveDir: process.cwd(), loader: 'tsx' },
   bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', loader: { '.css': 'empty' },
   alias: { 'react-helmet-async': './node_modules/react-helmet-async/lib/index.esm.js' },
+  // This suite exercises editorial fallback; approved header precedence is covered in listing-hubs.test.mjs.
+  plugins: [{ name: 'no-approved-headers', setup(b) {
+    b.onLoad({ filter: /listingHubs\.generated\.ts$/ }, () => ({ contents: 'export const listingHubs = [];', loader: 'ts' }));
+  } }],
   define: { 'process.env.NODE_ENV': '"production"', '__DEV_SERVER__': 'false',
     'import.meta.env': JSON.stringify({ SSR: true, PROD: false, DEV: false }) },
 });

@@ -1,4 +1,5 @@
-import type { LoaderFunctionArgs } from 'react-router-dom';
+import { redirect, type LoaderFunctionArgs } from 'react-router-dom';
+import { listingHubRedirect } from '@/lib/listingHubRedirect';
 import { warehouseAPI, transformWarehouseData, type Warehouse, type WarehouseInventory } from '@/services/warehouseAPI';
 import { getMicromarketContent, type MicromarketContent } from '@/data/micromarkets';
 import type { CmsPreviewContent } from '@/lib/cmsPreviewContent';
@@ -466,7 +467,9 @@ async function locationOverviewStaticPaths(kind: LocationKind): Promise<string[]
 export const stateOverviewStaticPaths = () => locationOverviewStaticPaths('STATE');
 export const cityOverviewStaticPaths = () => locationOverviewStaticPaths('CITY');
 
-export async function cityListingsLoader({ params }: LoaderFunctionArgs) {
+export async function cityListingsLoader({ params, request }: LoaderFunctionArgs) {
+  const destination = listingHubRedirect(`/listings/city/${params.city}`, request ? new URL(request.url).search : '');
+  if (destination) return redirect(destination, 301);
   return loaderFor('city', params.city ?? '');
 }
 
@@ -478,9 +481,11 @@ export async function stateListingsLoader({ params }: LoaderFunctionArgs) {
 // pages, anything else is tried as a micromarket nested under that city.
 // Construction types win the slot, so a locality named "PEB" could never
 // shadow them.
-export async function cityTypeListingsLoader({ params }: LoaderFunctionArgs) {
+export async function cityTypeListingsLoader({ params, request }: LoaderFunctionArgs) {
   const citySlug = params.city ?? '';
   const sub = params.type ?? '';
+  const destination = listingHubRedirect(`/listings/city/${citySlug}/${sub}`, request ? new URL(request.url).search : '');
+  if (destination) return redirect(destination, 301);
   if (typeSlugToCanonical(sub)) return loaderFor('city', citySlug, sub);
   const data = await micromarketLoader(citySlug, sub);
   return data ? seedLocationListings(data) : null;
