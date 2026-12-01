@@ -8,6 +8,7 @@ import EditorialImage from '@/components/micromarket/EditorialImage';
 import PeerRentChart from '@/components/micromarket/PeerRentChart';
 import InventoryBand from '@/components/micromarket/InventoryBand';
 import SpecTable from '@/components/micromarket/SpecTable';
+import AccessTable from '@/components/micromarket/AccessTable';
 import { CorridorPanel, RentBySize, SpecSizeComparison, StateCitiesTable, StateCityCards, OtherCities } from '@/components/city/CityPanels';
 import { CHIP, EYEBROW, PANEL, PROSE, SECTION_GAP, SECTION_RULE } from '@/components/micromarket/tokens';
 import { blogSummaries as blogs } from '@/data/blogSummaries';
@@ -36,6 +37,9 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
   // and a heading over an empty section is worse than no section — same rule the
   // location content templates follow: never publish half-filled copy.
   const hasMarket = Boolean(content.marketProse);
+  // Micromarkets only; states render their intro ahead of the listings instead.
+  const accessRows = isState ? [] : content.accessRows ?? [];
+  const hasAccess = !isState && (Boolean(content.accessProse) || accessRows.length > 0);
   const hasCityPanel = Boolean(city && (city.segments.large.listings > 0 || city.segments.small.listings > 0
     || (city.localityTable?.eligible && city.corridors.length > 0)));
   const hasCorridors = isCity && (Boolean(content.corridorProse) || hasCityPanel);
@@ -49,7 +53,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
   const intro = [...(hasMarket ? ['market'] : []), ...(hasCities ? ['cities'] : [])];
   const grid = inventory ? ['listings'] : [];
   const numbered = [
-    ...(isState ? [...intro, ...grid] : [...grid, ...intro]),
+    ...(isState ? [...intro, ...grid] : [...grid, ...intro, ...(hasAccess ? ['access'] : [])]),
     ...(hasCorridors ? ['corridors'] : []),
     ...(hasRents ? ['rents'] : []),
     ...(hasSpec ? ['specification'] : []),
@@ -111,6 +115,18 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
         {isState && <>{marketSection}{citiesSection}</>}
         {inventory?.(indexOf('listings'))}
         {!isState && marketSection}
+
+        {hasAccess && (
+          <section id="access" data-analytics-section="access" className={SECTION_RULE}>
+            <SectionHeading index={indexOf('access')} eyebrow="Access">
+              {content.accessHeading ?? `Access and Connectivity in ${name}`}
+            </SectionHeading>
+            {content.accessProse && (
+              <p className={`max-w-2xl ${PROSE}`}><InlineText text={content.accessProse} /></p>
+            )}
+            {accessRows.length > 0 && <AccessTable rows={accessRows} caption={content.accessCaption} />}
+          </section>
+        )}
 
         {hasCorridors && (
           <section id="corridors" data-analytics-section="corridors" className={SECTION_RULE}>

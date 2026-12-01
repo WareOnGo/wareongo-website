@@ -99,6 +99,32 @@ const editorialData = { type: 'city', canonical: 'Bengaluru', slug: 'bengaluru',
   editorial: { scope: 'city', name: 'Bengaluru', place: 'Bengaluru', path: '/overview/karnataka/bengaluru',
     listingPath: '/listings/city/bengaluru', ancestors: [], up: null } };
 
+test('micromarket access drafts preview with blank slots cleared, half-typed rows kept in order and site punctuation', () => {
+  const value = app.readCmsPreview({ type: 'micromarket', content: { ...editorialContent, kind: undefined, citySlug: 'bengaluru', slug: 'peenya',
+    accessHeading: ' ', accessProse: 'Trucks reach **Tumkur Road** quickly.', accessCaption: '',
+    accessRows: [
+      { point: 'Airport', nearest: 'Kempegowda International Airport — Devanahalli', distance: 'about 37 km', why: 'Air cargo' },
+      { point: ' ', nearest: '', distance: '', why: '' },
+      'not a row',
+      { point: 'Bus stand', nearest: 7, distance: 'about 5 km' },
+    ] } });
+  assert.equal(value.content.accessHeading, undefined);
+  assert.equal(value.content.accessCaption, undefined);
+  assert.deepEqual(value.content.accessRows, [
+    { point: 'Airport', nearest: 'Kempegowda International Airport, Devanahalli', distance: 'about 37 km', why: 'Air cargo' },
+    { point: 'Bus stand', nearest: '', distance: 'about 5 km', why: '' },
+  ]);
+  const data = { ...editorialData, type: 'micromarket', content: value.content,
+    editorial: { ...editorialData.editorial, scope: 'micromarket', name: 'Peenya', place: 'Peenya, Bengaluru' } };
+  const preview = app.render(value, data, true);
+  assert.equal(visibleMarkup(preview), visibleMarkup(app.render(value, data)));
+  const access = document(preview).querySelector('#access');
+  assert.equal(access.querySelector('h2').textContent, 'Access and Connectivity in Peenya');
+  assert.equal(access.querySelectorAll('tbody tr').length, 2);
+  assert.equal(access.querySelector('caption'), null);
+  assert.equal(app.readCmsPreview({ type: 'micromarket', content: { ...editorialContent, kind: undefined, citySlug: 'bengaluru', slug: 'peenya' } }).content.accessRows, undefined);
+});
+
 test('sparse editorial previews use six real cards and omit unavailable panels', () => {
   const value = app.readCmsPreview({ type: 'city', content: { ...editorialContent, inventoryHeading: ' ', marketProse: ' ', h1: ` ${editorialContent.h1} ` } });
   const data = { ...editorialData, content: value.content };

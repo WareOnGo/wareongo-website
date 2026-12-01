@@ -4,7 +4,7 @@ import { warehouseAPI, transformWarehouseData, type Warehouse, type WarehouseInv
 import { getMicromarketContent, type MicromarketContent } from '@/data/micromarkets';
 import type { CmsPreviewContent } from '@/lib/cmsPreviewContent';
 import { applyStatOverrides } from '@/lib/micromarketStats';
-import type { EditorialContent, EditorialImageVariant, PagePhoto } from '@/data/editorial';
+import type { AccessContent, EditorialContent, EditorialImageVariant, PagePhoto } from '@/data/editorial';
 import type { DerivedStats, Spread } from '@/services/derivedStats';
 import type { CityOverviewStats, CityOverviewContent } from '@/services/cityOverview';
 import { createListingBreadcrumbs } from '@/lib/listingBreadcrumbs';
@@ -168,7 +168,7 @@ export interface StateOverviewData {
 /** Shared copy and figures; no warehouse rows or page-level indexing metadata. */
 export interface EditorialLocationContentData {
   imageVariants?: Record<string, EditorialImageVariant[]>;
-  content: EditorialContent & CityOverviewContent;
+  content: EditorialContent & CityOverviewContent & AccessContent;
   cityOverview?: CityOverviewStats;
   stateOverview?: StateOverviewData;
   stats: DerivedStats;

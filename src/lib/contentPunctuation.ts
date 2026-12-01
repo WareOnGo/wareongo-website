@@ -6,6 +6,7 @@ const COPY_FIELDS = new Set([
   'metaDescription', 'h1', 'heroEyebrow', 'heroProse', 'marketHeading',
   'marketProse', 'rentsHeading', 'rentsProse', 'specHeading', 'specProse',
   'inventoryHeading', 'citiesHeading', 'complianceHeading', 'complianceProse',
+  'accessHeading', 'accessProse', 'accessCaption', 'point', 'nearest', 'distance', 'why',
 ]);
 
 export function normalizeCopyText(text: string, separator = ', '): string {

@@ -231,6 +231,82 @@ test('complete editorial content is in initial listing HTML below the grid on al
   }
 });
 
+const ACCESS_ROWS = [
+  { point: 'Ring road / expressway', nearest: 'Outer Ring Road', distance: 'under 1 km', why: 'Moving around the city' },
+  { point: 'National highway', nearest: 'NH-48 (Tumkur Road)', distance: 'about 2.5 km', why: 'Line-haul freight' },
+  { point: 'Airport', nearest: 'Kempegowda International Airport', distance: 'about 37 km', why: 'Air cargo' },
+];
+const ACCESS_CAPTION = 'Straight-line distance from the centre of the micromarket to the nearest of each. Map data © OpenStreetMap contributors.';
+
+async function editorialFooter(scope, content, render = 'listing') {
+  const { html, head } = render === 'listing'
+    ? await compiled.exports.renderEditorialListing(scope, '', content)
+    : await compiled.exports.renderOverview('/overview/karnataka/bengaluru/nelamangala', scope, '', content);
+  const dom = new JSDOM('<!doctype html><html><head>' + head + '</head><body>' + html + '</body></html>');
+  const doc = dom.window.document;
+  const number = id => doc.querySelector(`section#${id} header span`)?.textContent;
+  return { dom, doc, html, number, access: doc.querySelector('section#access') };
+}
+
+test('micromarket access section renders between market and rent with rows in authored order and a visible caption', async () => {
+  const { dom, doc, html, number, access } = await editorialFooter('micromarket', {
+    accessProse: 'Trucks reach **NH-48** without crossing the centre.', accessRows: ACCESS_ROWS, accessCaption: ACCESS_CAPTION,
+  });
+  assert.ok(access);
+  assert.equal(access.getAttribute('data-analytics-section'), 'access');
+  assert.equal(access.querySelector('h2').textContent, 'Access and Connectivity in Fixture market');
+  assert.equal(access.querySelectorAll('header span')[1].textContent, 'Access');
+  assert.deepEqual([number('market'), number('access'), number('rents'), number('specification'), number('faq')], ['01', '02', '03', '04', '05']);
+  assert.ok(html.indexOf('id="market"') < html.indexOf('id="access"') && html.indexOf('id="access"') < html.indexOf('id="rents"'));
+  assert.equal(access.querySelector('p strong, p b')?.textContent, 'NH-48');
+  const table = access.querySelector('.ui-panel table.ui-table');
+  assert.deepEqual([...table.querySelectorAll('thead th')].map(th => th.textContent), ['Access point', 'Nearest', 'Distance', 'Why it matters']);
+  assert.deepEqual([...table.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(cell => cell.textContent)),
+    ACCESS_ROWS.map(row => [row.point, row.nearest, row.distance, row.why]));
+  assert.ok([...table.querySelectorAll('tbody tr')].every(tr => tr.firstElementChild.matches('th[scope="row"]')));
+  assert.equal(table.querySelector('caption').textContent, ACCESS_CAPTION);
+  assert.equal(table.querySelector('caption').classList.contains('sr-only'), false);
+  assert.equal(table.firstElementChild.tagName, 'CAPTION');
+  dom.window.close();
+});
+
+test('access section renders prose alone, rows alone, uses an authored heading and hides when empty', async () => {
+  const proseOnly = await editorialFooter('micromarket', { accessHeading: 'Getting to Fixture Market', accessProse: 'The ring road is close.' });
+  assert.equal(proseOnly.access.querySelector('h2').textContent, 'Getting to Fixture Market');
+  assert.ok(proseOnly.access.textContent.includes('The ring road is close.'));
+  assert.equal(proseOnly.access.querySelector('table'), null);
+  proseOnly.dom.window.close();
+
+  const rowsOnly = await editorialFooter('micromarket', { accessRows: ACCESS_ROWS, accessCaption: null });
+  assert.equal(rowsOnly.access.querySelector('p'), null);
+  assert.equal(rowsOnly.access.querySelectorAll('tbody tr').length, 3);
+  assert.equal(rowsOnly.access.querySelector('caption'), null);
+  rowsOnly.dom.window.close();
+
+  for (const empty of [{}, { accessProse: null, accessRows: null }, { accessHeading: 'Orphan heading', accessRows: [], accessCaption: ACCESS_CAPTION }]) {
+    const page = await editorialFooter('micromarket', empty);
+    assert.equal(page.access, null, JSON.stringify(empty));
+    assert.equal([...page.doc.querySelectorAll('h2')].some(h => h.textContent.includes('Orphan heading')), false);
+    assert.deepEqual([page.number('market'), page.number('rents'), page.number('specification')], ['01', '02', '03']);
+    page.dom.window.close();
+  }
+});
+
+test('access section reaches the overview page and never renders on city or state pages', async () => {
+  const overview = await editorialFooter('micromarket', { marketProse: 'Market copy.', accessRows: ACCESS_ROWS }, 'overview');
+  assert.ok(overview.access);
+  assert.deepEqual([overview.number('market'), overview.number('access')], ['02', '03']);
+  overview.dom.window.close();
+  for (const scope of ['city', 'state']) {
+    const page = await editorialFooter(scope, {});
+    assert.equal(page.access, null, scope);
+    page.dom.window.close();
+  }
+  const state = await editorialFooter('state', { accessProse: 'Not for states.', accessRows: ACCESS_ROWS });
+  assert.equal(state.access, null);
+  state.dom.window.close();
+});
+
 function metadataDocument({ html, head }) {
   return new JSDOM('<!doctype html><html><head>' + head + '</head><body>' + html + '</body></html>');
 }

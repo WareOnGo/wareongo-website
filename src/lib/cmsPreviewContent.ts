@@ -75,9 +75,21 @@ export function readCmsPreview(value: unknown, view = 'page'): CmsPreviewContent
     if (!/^[a-z0-9]+(?:-+[a-z0-9]+)*$/.test(String(content.slug))) throw new Error('Choose a location');
     if (type === 'micromarket') strings('citySlug');
     else content.kind = type === 'city' ? 'CITY' : 'STATE';
-    for (const key of ['heroEyebrow', 'marketHeading', 'marketProse', 'rentsHeading', 'rentsProse', 'specHeading', 'specProse', 'inventoryHeading', 'corridorHeading', 'corridorProse', 'complianceHeading', 'complianceProse', 'citiesHeading']) {
+    for (const key of ['heroEyebrow', 'marketHeading', 'marketProse', 'rentsHeading', 'rentsProse', 'specHeading', 'specProse', 'inventoryHeading', 'corridorHeading', 'corridorProse', 'complianceHeading', 'complianceProse', 'citiesHeading', 'accessHeading', 'accessProse', 'accessCaption']) {
       if (content[key] === '') content[key] = undefined;
     }
+    // Draft access rows may be half-typed: keep every row with any text, in order.
+    const cells = ['point', 'nearest', 'distance', 'why'] as const;
+    content.accessRows = Array.isArray(content.accessRows)
+      ? content.accessRows.flatMap((row: unknown) => {
+        if (!row || typeof row !== 'object') return [];
+        const values = Object.fromEntries(cells.map(key => {
+          const cell = (row as Record<string, unknown>)[key];
+          return [key, typeof cell === 'string' ? cell : ''];
+        }));
+        return cells.some(key => values[key]) ? [values] : [];
+      })
+      : undefined;
   } else throw new Error('Unknown preview type');
   let indexEntries: BlogSummary[] | undefined;
   if (type === 'blog' && view === 'index') {

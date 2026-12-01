@@ -58,6 +58,30 @@ export interface StatOverrides {
   commercialClu?: number | null;
 }
 
+/** One row of a micromarket's access table, shown as written and in the order given. */
+export interface AccessRow {
+  /** The kind of access point, e.g. "National highway". */
+  point: string;
+  /** The specific place, e.g. "NH-48 (Tumkur Road)". */
+  nearest: string;
+  /** Text, not a number: "under 1 km", "about 8 km". */
+  distance: string;
+  why: string;
+}
+
+/**
+ * Micromarket-only Access and Connectivity slots. Absent, null and [] all mean
+ * nothing authored; the section renders when the prose or the rows exist.
+ */
+export interface AccessContent {
+  /** Absent falls back to "Access and Connectivity in {name}". */
+  accessHeading?: string | null;
+  accessProse?: string | null;
+  accessRows?: AccessRow[] | null;
+  /** Where the distances come from. Rendered visibly as the table caption. */
+  accessCaption?: string | null;
+}
+
 export interface EditorialContent {
   /** <title> tag. */
   seoTitle: string;

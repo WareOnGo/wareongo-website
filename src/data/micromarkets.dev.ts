@@ -47,6 +47,20 @@ export const DEV_MICROMARKETS: MicromarketContent[] = [
       width: 1000,
       height: 800,
     },
+    accessProse:
+      'Ullamco laboris nisi ut aliquip ex ea commodo consequat, Duis aute irure dolor in reprehenderit in voluptate velit esse. Cillum dolore eu fugiat nulla pariatur, Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia. Deserunt mollit anim id est laborum, Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.',
+    // Real rows from the Nelamangala import, so the table and phone cards
+    // preview at their true widths.
+    accessRows: [
+      { point: 'National/State Highway', nearest: 'NH-48 (Pune Bangalore Highway)', distance: 'about 2 km', why: 'Line-haul freight' },
+      { point: 'Ring road / expressway', nearest: 'Bangalore - Nelamangala Expressway', distance: 'about 3 km', why: 'Moving around the city without entering it' },
+      { point: 'Airport', nearest: 'Kempegowda International Airport', distance: 'about 37 km', why: 'Air cargo and visiting clients' },
+      { point: 'Railway station', nearest: 'Nelamangala', distance: 'about 4 km', why: 'Staff commute and rail freight' },
+      { point: 'Nearest cargo port', nearest: 'New Mangalore Port', distance: 'about 279 km', why: 'Import and export containers' },
+      { point: 'Hospital', nearest: 'Prasad Hospital, Bengaluru Rural', distance: 'about 5 km', why: 'Worker safety' },
+    ],
+    accessCaption:
+      'Straight-line distance from the centre of the Nelamangala micromarket to the nearest of each. Map data © OpenStreetMap contributors.',
     rentsProse:
       'Veniam quis nostrud exercitation ullamco laboris nisi ut aliquip, ex ea commodo consequat Duis aute irure dolor in, reprehenderit. In voluptate velit esse cillum dolore eu fugiat, nulla pariatur Excepteur sint occaecat cupidatat non proident sunt, in culpa. Qui officia deserunt mollit anim id est, laborum Sed ut perspiciatis unde omnis iste natus error, sit voluptatem accusantium. Doloremque laudantium totam rem aperiam eaque, ipsa quae ab illo inventore veritatis et quasi architecto, beatae vitae dicta sunt. Explicabo nemo enim ipsam voluptatem, quia voluptas sit aspernatur aut odit aut fugit Lorem, ipsum dolor sit amet consectetur. Adipiscing.',
     specProse:

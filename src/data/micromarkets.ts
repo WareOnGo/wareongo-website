@@ -21,9 +21,9 @@ export type {
   EditorialFaq as MicromarketFaq,
   StatOverrides as MicromarketStatOverrides,
 } from './editorial';
-import type { EditorialContent } from './editorial';
+import type { AccessContent, EditorialContent } from './editorial';
 
-export interface MicromarketContent extends EditorialContent {
+export interface MicromarketContent extends EditorialContent, AccessContent {
   /** The {city} segment of /listings/city/{citySlug}/{slug}. */
   citySlug: string;
   /** The {micromarket} segment. Unique only within its parent city. */
