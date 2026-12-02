@@ -169,6 +169,11 @@ async function main() {
     if (!html.includes('id="service-title"')) throw new Error(`Service failed to render: /services/${directory.name}`);
     servicePaths.push(`/services/${directory.name}`);
   }
+  if (serviceDirs.some(entry => entry.isFile() && entry.name === 'index.html')) {
+    const html = await fs.readFile(path.join('dist', 'services', 'index.html'), 'utf8');
+    if (!html.includes('id="services-title"')) throw new Error('Services index failed to render.');
+    servicePaths.push('/services');
+  }
 
   const entries = [
     ...STATIC_PATHS.map((p) => urlEntry(p.path, p.changefreq, p.priority)),

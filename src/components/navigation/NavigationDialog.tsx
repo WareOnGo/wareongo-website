@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronDown, LogOut, Search, X } from 'lucide-re
 import { locationCatalogue, popularLocations, PRIMARY_LINKS, WAREHOUSE_REQUEST, NAVIGATION_DESKTOP_QUERY } from '@/data/navigation';
 import { LOCATION_CATEGORIES, searchLocations, type LocationCategory } from '@/lib/locationNavigation';
 import { HeaderLink, LocationLinks, NavigationBrand, type NavigateFromHeader } from './NavigationLinks';
+import ServicesMenu from './ServicesMenu';
 
 export type NavigationView = 'menu' | 'directory' | null;
 
@@ -14,6 +15,7 @@ export interface NavigationDialogProps {
   category: LocationCategory;
   mobileOrigin: boolean;
   account?: { label: string; href?: string; name?: string };
+  servicesEnabled?: boolean;
   onCategory: (category: LocationCategory) => void;
   onView: (view: NavigationView) => void;
   onCloseAutoFocus: (event: Event) => void;
@@ -23,10 +25,10 @@ export interface NavigationDialogProps {
 }
 
 /** One modal owns both mobile browsing and the directory, so focus never crosses nested traps. */
-export default function NavigationDialog({ view, category, mobileOrigin, account, onCategory, onView,
+export default function NavigationDialog({ view, category, mobileOrigin, account, servicesEnabled = false, onCategory, onView,
   onCloseAutoFocus, onContact, onLogout, onNavigate }: NavigationDialogProps) {
   const id = useId();
-  const [expanded, setExpanded] = useState<LocationCategory | null>(null);
+  const [expanded, setExpanded] = useState<LocationCategory | 'services' | null>(null);
   const [query, setQuery] = useState('');
   const closeRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -115,6 +117,16 @@ export default function NavigationDialog({ view, category, mobileOrigin, account
                   </button>
                 </div>
               </div>)}
+              {servicesEnabled && <div className="wog-nav-accordion">
+                <button type="button" id={`${id}-services-trigger`} className="wog-nav-mobile-row"
+                  aria-expanded={expanded === 'services'} aria-controls={`${id}-services`}
+                  onClick={() => setExpanded(expanded === 'services' ? null : 'services')}>
+                  Services<ChevronDown aria-hidden="true" size={19} />
+                </button>
+                <div id={`${id}-services`} hidden={expanded !== 'services'}>
+                  <ServicesMenu mobile onNavigate={onNavigate} onContact={onContact} />
+                </div>
+              </div>}
               <div className="wog-nav-mobile-secondary">
                 {PRIMARY_LINKS.slice(1).map(link => <HeaderLink {...link} key={link.href}
                   className="wog-nav-mobile-row" arrow onNavigate={onNavigate} />)}

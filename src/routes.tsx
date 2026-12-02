@@ -3,6 +3,7 @@ import RootLayout from "./RootLayout";
 import { listingShouldRevalidate } from "./lib/listingSearch";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import { servicePages } from "./data/servicePages";
+import { servicesNavigationReady } from "./data/serviceNavigation.generated";
 import { servicePath } from "./data/serviceCatalog";
 import { isMicromarketAdPath } from "./data/micromarketAdRoutes";
 
@@ -144,6 +145,7 @@ export const routes: RouteRecord[] = [
           {
             path: "services/:slug",
             lazy: lazyDefault(() => import("./pages/ServiceDetail")),
+            entry: "src/pages/ServiceDetail.tsx",
             getStaticPaths: () => servicePages.map(page => servicePath(page.slug)),
           },
           {
@@ -199,6 +201,11 @@ export const routes: RouteRecord[] = [
             lazy: lazyDefault(() => import("./pages/Careers")),
             entry: "src/pages/Careers.tsx",
           },
+          ...(servicesNavigationReady ? [{
+            path: "services",
+            lazy: lazyDefault(() => import("./pages/Services")),
+            entry: "src/pages/Services.tsx",
+          } satisfies RouteRecord] : []),
         ],
       },
     ],

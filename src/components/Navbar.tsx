@@ -9,12 +9,14 @@ import type { LocationCategory } from '@/lib/locationNavigation';
 import { NAVIGATION_DESKTOP_QUERY, PRIMARY_LINKS, WAREHOUSE_REQUEST } from '@/data/navigation';
 import { HeaderLink, NavigationBrand } from './navigation/NavigationLinks';
 import LocationsMenu from './navigation/LocationsMenu';
+import ServicesMenu from './navigation/ServicesMenu';
+import { servicesNavigationReady } from '@/data/serviceNavigation.generated';
 import NavigationDialog from './navigation/DeferredNavigationDialog';
 import type { NavigationView } from './navigation/NavigationDialog';
 import './navigation/navigation.css';
 
 type Variant = 'desktop' | 'mobile';
-type Panel = 'locations' | 'account' | null;
+type Panel = 'locations' | 'services' | 'account' | null;
 
 const Navbar = ({ scrollLocked = false, contactDialogClassName, contactPage }: {
   scrollLocked?: boolean;
@@ -33,8 +35,10 @@ const Navbar = ({ scrollLocked = false, contactDialogClassName, contactPage }: {
   const [contactOpen, setContactOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const locationsRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const locationsButton = useRef<HTMLButtonElement>(null);
+  const servicesButton = useRef<HTMLButtonElement>(null);
   const mobileButton = useRef<HTMLButtonElement>(null);
   const accountButton = useRef<HTMLButtonElement>(null);
   const contactButton = useRef<HTMLButtonElement>(null);
@@ -57,7 +61,7 @@ const Navbar = ({ scrollLocked = false, contactDialogClassName, contactPage }: {
     trackEvent('nav_click', { label, destination: href, placement: 'header', navigation_variant: placement });
     followingLink.current = href.replace(/\/+$/, '') !== location.pathname.replace(/\/+$/, '');
     if (!followingLink.current && panel) {
-      (panel === 'locations' ? locationsButton : accountButton).current?.focus({ preventScroll: true });
+      (panel === 'locations' ? locationsButton : panel === 'services' ? servicesButton : accountButton).current?.focus({ preventScroll: true });
     }
     setPanel(null);
     setView(null);
@@ -91,7 +95,7 @@ const Navbar = ({ scrollLocked = false, contactDialogClassName, contactPage }: {
 
   useEffect(() => {
     if (!panel) return;
-    const region = panel === 'locations' ? locationsRef : accountRef;
+    const region = panel === 'locations' ? locationsRef : panel === 'services' ? servicesRef : accountRef;
     const dismissOutside = (event: PointerEvent | FocusEvent) => {
       if (event.target instanceof Node && !region.current?.contains(event.target)) setPanel(null);
     };
@@ -99,7 +103,7 @@ const Navbar = ({ scrollLocked = false, contactDialogClassName, contactPage }: {
       if (event.key !== 'Escape') return;
       event.preventDefault();
       setPanel(null);
-      (panel === 'locations' ? locationsButton : accountButton).current?.focus({ preventScroll: true });
+      (panel === 'locations' ? locationsButton : panel === 'services' ? servicesButton : accountButton).current?.focus({ preventScroll: true });
     };
     document.addEventListener('pointerdown', dismissOutside);
     document.addEventListener('focusin', dismissOutside);
@@ -143,7 +147,7 @@ const Navbar = ({ scrollLocked = false, contactDialogClassName, contactPage }: {
     if (!event.relatedTarget && event.target instanceof HTMLElement
       && headerRef.current?.contains(event.target) && !event.target.getClientRects().length) focusVisibleTrigger();
   }}>
-    {panel === 'locations' && <div className="wog-nav-scrim" aria-hidden="true" />}
+    {(panel === 'locations' || panel === 'services') && <div className="wog-nav-scrim" aria-hidden="true" />}
     <div className="wog-nav-bar">
       <NavigationBrand onNavigate={(label, href) => navigateFrom(window.matchMedia(NAVIGATION_DESKTOP_QUERY).matches ? 'desktop' : 'mobile', label, href)} />
       <nav aria-label="Main navigation" className="wog-nav-desktop" data-analytics-placement="header_desktop">
@@ -158,6 +162,15 @@ const Navbar = ({ scrollLocked = false, contactDialogClassName, contactPage }: {
             <LocationsMenu onDirectory={openDirectory} onNavigate={desktopNavigate} />
           </div>
         </div>
+        {servicesNavigationReady && <div ref={servicesRef} className="wog-nav-services-disclosure">
+          <button type="button" ref={servicesButton} className="wog-nav-item" aria-expanded={panel === 'services'}
+            aria-controls={`${id}-services`} onClick={() => setPanel(panel === 'services' ? null : 'services')}>
+            Services <ChevronDown aria-hidden="true" size={14} />
+          </button>
+          <div id={`${id}-services`} hidden={panel !== 'services'} className="wog-nav-mega-container">
+            <ServicesMenu onNavigate={desktopNavigate} onContact={() => openContact('desktop')} />
+          </div>
+        </div>}
         {PRIMARY_LINKS.slice(1).map(link => <HeaderLink {...link} key={link.href} className="wog-nav-item" onNavigate={desktopNavigate} />)}
         </div>
         <div className="wog-nav-actions">
@@ -184,7 +197,7 @@ const Navbar = ({ scrollLocked = false, contactDialogClassName, contactPage }: {
           setView('menu');
         }}><Menu aria-hidden="true" size={20} /></button>
     </div>
-    <NavigationDialog view={view} category={category} mobileOrigin={variant === 'mobile'} account={account}
+    <NavigationDialog view={view} category={category} mobileOrigin={variant === 'mobile'} account={account} servicesEnabled={servicesNavigationReady}
       onView={setView} onCategory={setCategory} onContact={() => openContact('mobile')} onLogout={signOut}
       onNavigate={(label, href) => navigateFrom(variant, label, href)} onCloseAutoFocus={event => {
         event.preventDefault();

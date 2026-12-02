@@ -44,7 +44,7 @@ declare global {
 }
 const ID = 'G-X1FJP93CV6';
 const allowedHosts = new Set(['wareongo.com', 'www.wareongo.com']);
-const servicePaths = new Set(Object.keys(SERVICE_PAGES).map(servicePath));
+const servicePaths = new Set(['/services', ...Object.keys(SERVICE_PAGES).map(servicePath)]);
 const isServicePath = (path: string) => servicePaths.has(path.replace(/\/$/, ''));
 const isTest = () => typeof window !== 'undefined' && import.meta.env.DEV && window.__WAREONGO_ANALYTICS_TEST__ === true;
 export const analyticsEnabled = () => typeof window !== 'undefined' && !window.location.pathname.startsWith('/preview/') && (isTest() || (import.meta.env.PROD && allowedHosts.has(window.location.hostname)));

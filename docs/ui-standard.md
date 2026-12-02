@@ -187,6 +187,11 @@ Keep the stylesheet `entry` on the parent blog route and the page entries on its
 children: the static generator does not traverse shared static imports, so the
 parent entry includes the blog CSS in the initial HTML. CMS previews use these
 same page components.
+Service articles reuse the blog reading column, contents, share controls and
+enquiry panels. Their metadata stays Service/WebPage, and their fixed CMS slots
+remain separate from the blog index. The Services navigation follows the
+existing flat menu treatment and compact group typography; its desktop and
+mobile variants remain absent until every approved page is ready.
 The focused browser suite is `playwright.blogs.config.ts` in `wareongo-evals`.
 Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` when using an installed browser in place of
 Playwright's bundled Chromium.

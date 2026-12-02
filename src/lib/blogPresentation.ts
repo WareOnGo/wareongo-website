@@ -61,7 +61,7 @@ export const blogHeadings = (blocks: BlogBlock[]): BlogHeading[] => {
 };
 
 // Keep the visible reading estimate and Article.wordCount on the same text.
-export const blogWordCount = (blog: Blog): number => {
+export const blogWordCount = (blog: Pick<Blog, 'summary' | 'blocks' | 'faqs'>): number => {
   const texts = [blog.summary];
   for (const block of blog.blocks) {
     if (block.kind === 'p' || block.kind === 'h2' || block.kind === 'h3') texts.push(block.text);

@@ -208,10 +208,10 @@ const Footer = () => {
           <div>
             <h2 className="ui-card-title mb-4">Services</h2>
             <ul className="space-y-2">
-              {Object.entries(SERVICE_PAGES).map(([slug, label]) => <li key={slug} className="text-ui-line">
+              {(['warehouse-search', 'build-to-suit', 'lease-negotiation', 'compliance-procurement'] as const).map(slug => <li key={slug} className="text-ui-line">
                 {getServiceBySlug(slug) ? <Link to={servicePath(slug)}
-                  onClick={() => trackEvent('nav_click', { label, destination: servicePath(slug), position: 'footer' })}
-                  className="hover:text-ui-surface transition-colors">{label}</Link> : label}
+                  onClick={() => trackEvent('nav_click', { label: SERVICE_PAGES[slug], destination: servicePath(slug), position: 'footer' })}
+                  className="hover:text-ui-surface transition-colors">{SERVICE_PAGES[slug]}</Link> : SERVICE_PAGES[slug]}
               </li>)}
             </ul>
           </div>

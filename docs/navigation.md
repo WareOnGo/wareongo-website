@@ -6,6 +6,27 @@ and About Us remain visible on desktop. Case Studies is omitted from navigation;
 its existing pages and other links still work. Interaction colours use navy
 and neutral backgrounds. All navigation text uses the site's Montserrat fonts.
 
+Services is a CMS-gated disclosure between Locations and Blogs. Its three
+columns follow `src/data/serviceCatalog.ts`: Who We Serve (5), Industries (9),
+and Services (9). The menu uses the existing navy/ivory tokens, flat framed
+surface, 14px group hierarchy, 48px link rows and shared focus treatment.
+“View all services” opens `/services`; “Talk to us” opens the existing contact
+dialog. Below 1280px the same groups appear inside the mobile navigation dialog.
+
+`scripts/generate-service-pages.mjs` validates the approved CMS snapshot, then
+emits articles and `serviceNavigation.generated.ts`. The Services control and
+both menus are omitted unless all 23 slots contain complete approved writing.
+The index follows the same check. Individual approved articles can exist before
+the menu is ready. Empty drafts never create public routes; removing approval
+from any slot hides the menu on the next successful build. Opening navigation
+does not fetch service content. API failures stop generation without replacing
+either snapshot.
+The CMS **Publish Service Pages** toggle validates all required draft content
+(optional blog fields may be blank), approves the 23 pages in one transaction
+and starts deployment. The pages, index and navigation appear together after
+the build succeeds. Turning it off clears approvals and deploys their removal,
+while preserving the drafts.
+
 `src/data/navigation.ts` owns the page links and location catalogue. The latter
 uses the generated inventory snapshot and the same city threshold as the footer.
 `src/lib/locationNavigation.ts` owns location identity, featured selection and

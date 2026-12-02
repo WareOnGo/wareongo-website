@@ -102,6 +102,21 @@
 .wog-nav-guide-copy a:focus-visible { outline-color: var(--ui-surface); }
 .wog-nav-guide-help > svg { margin-bottom: 22px; }
 .wog-nav-mega-footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid var(--nav-line); margin-top: 24px; padding-top: 12px; }
+.wog-nav-services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.wog-nav-services-grid > section { min-width: 0; }
+.wog-nav-services .wog-nav-place { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.wog-nav-services-help { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding: 20px; border: 1px solid var(--nav-line); border-radius: var(--ui-control-radius); background: var(--nav-ivory); }
+.wog-nav-services-help > div { min-width: 0; flex: 1; }
+.wog-nav-services-help p { margin: 0; font-size: 14px; line-height: 1.6; }
+.wog-nav-services-help .wog-nav-services-help-title { margin-bottom: 4px; font-weight: 600; }
+.wog-nav-services--mobile { padding: 20px 0; }
+.wog-nav-services--mobile .wog-nav-mega-heading { display: block; margin-bottom: 20px; }
+.wog-nav-services--mobile .wog-nav-mega-heading h2 { font-size: 18px; }
+.wog-nav-services--mobile .wog-nav-services-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.wog-nav-services--mobile .wog-nav-place { min-height: 48px; padding: 12px 8px; }
+.wog-nav-services--mobile .wog-nav-services-help { flex-wrap: wrap; padding: 16px; }
+.wog-nav-services--mobile .wog-nav-services-help > .ui-icon { display: none; }
+.wog-nav-services--mobile .wog-nav-services-help > div { flex-basis: 100%; }
 .wog-nav-account { position: relative; margin-left: 4px; }
 .wog-nav-account-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--nav-line); border-radius: 50%; }
 .wog-nav-account-toggle:is(:hover, [aria-expanded=true]) { background: var(--nav-tint); }
@@ -158,7 +173,10 @@
 }
 @media (min-width: 1280px) {
   :root { --wog-nav-top: 24px; --wog-nav-bar-height: 68px; }
-  .wog-nav-bar { padding: 9px 20px; border-radius: 12px; }
+  .wog-nav-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; padding: 9px 20px; border-radius: 12px; }
+  .wog-nav-desktop { display: contents; }
+  .wog-nav-page-links { gap: 4px; }
+  .wog-nav-actions { gap: 12px; }
   .wog-nav-actions .wog-nav-contact { min-height: 48px; padding-inline: 20px; }
 }
 @media (max-width: 1279px) {
