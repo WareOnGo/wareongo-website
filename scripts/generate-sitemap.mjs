@@ -81,16 +81,16 @@ export function warehousePhotos(w, max = 8) {
 
 // Warehouse URL entry with the Google image-sitemap extension so listing
 // photos get indexed by Google Image Search.
-function warehouseUrlEntry(loc, photos, updatedAt) {
+export function warehouseUrlEntry(loc, photos, updatedAt) {
   const images = photos
     .map((u) => `    <image:image>\n      <image:loc>${xmlEscape(u)}</image:loc>\n    </image:image>`)
     .join('\n');
-  // Honest freshness: the backend's @updatedAt (status_updated_at), exposed as
-  // `updatedAt` on the list endpoint. Falls back to today until the API ships it.
-  const lastmod = updatedAt ? String(updatedAt).slice(0, 10) : today;
+  // The API returns the newer warehouse edit or copy generation timestamp.
+  // A rebuild alone is not a content change; omit unknown modification dates.
+  const timestamp = typeof updatedAt === 'string' ? Date.parse(updatedAt) : NaN;
+  const lastmod = Number.isFinite(timestamp) ? new Date(timestamp).toISOString().slice(0, 10) : null;
   return `  <url>
-    <loc>${SITE_URL}${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${SITE_URL}${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>${images ? `\n${images}` : ''}
   </url>`;

@@ -9,7 +9,7 @@ export interface WarehouseCopy {
 const record = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 
-// Generation and factual review happen before storage. This is a render-time
+// Generation and source checks happen before storage. This is a render-time
 // completeness guard for missing, damaged or partially populated API payloads.
 // Copy is plain text; reject markup so visible FAQ answers match their JSON-LD.
 function plainText(value: unknown): string | null {
@@ -20,7 +20,6 @@ function plainText(value: unknown): string | null {
   return text;
 }
 
-const wordCount = (text: string) => text.split(/\s+/).length;
 const within = (value: number, min: number, max: number) => value >= min && value <= max;
 
 /** Keep the template as one coherent fallback if the saved set is inadequate. */
@@ -41,15 +40,9 @@ export function resolveWarehouseCopy(value: unknown): WarehouseCopy | null {
   }
   if (new Set(faqs.map(({ q }) => q.toLowerCase())).size !== faqs.length) return null;
 
-  // The stored contract uses 4 FAQs for tier A, 3 for tier B and 2 for BTS.
-  // These are the PRD ranges, including the approved shorter tier-B exception.
-  const tierA = faqs.length === 4, bts = faqs.length === 2;
-  if (!within(wordCount(about), tierA ? 120 : bts ? 90 : 80, tierA ? 180 : bts ? 110 : 100)
-    || !within(wordCount(location), 40, tierA || bts ? 70 : 50)
-    || (!tierA && fit)
-    || !within(wordCount([about, location, fit].filter(Boolean).join(' ')),
-      tierA ? 160 : bts ? 130 : 120, tierA ? 250 : bts ? 180 : 150)
-    || !within(Array.from(meta).length, 140, 155)) return null;
+  // Concise, factual copy is approved for the full generation cohort. Length
+  // and FAQ count do not determine a property's tier or the validity of its fit.
+  // Keep structural checks above so missing or damaged sets still use templates.
   return { about, location, fit, faqs, meta };
 }
 

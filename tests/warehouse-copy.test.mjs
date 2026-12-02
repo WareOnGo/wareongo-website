@@ -59,16 +59,42 @@ test('accepts reviewed tier A/B copy and the BTS shorter contract without a fit 
   assert.equal(warehouseAboutParagraphs(tierA.about).join(' '), tierA.about);
 });
 
-test('missing, partial, inadequate and markup-bearing copy selects the template', () => {
+test('missing, partial and markup-bearing copy selects the template', () => {
   for (const bad of [undefined, null, '', [], {}, JSON.stringify(tierA),
-    { ...tierA, about: 'A spacious warehouse.' }, { ...tierA, location: 'N/A' },
+    { ...tierA, about: '' }, { ...tierA, location: 'N/A' },
     { ...tierA, about: '<script>alert(1)</script> ' + tierA.about },
-    { ...tierA, meta: 'Too short' }, { ...tierA, faqs: [] },
+    { ...tierA, meta: '   ' }, { ...tierA, faqs: [] },
     { ...tierA, faqs: [{ q: 'Question?', a: '' }, ...tierA.faqs.slice(1)] },
     { ...tierA, faqs: [tierA.faqs[0], tierA.faqs[0], ...tierA.faqs.slice(2)] },
-    { ...tierA, fit: '   ' }, { ...tierA, fit: false }, { ...tierB, fit: tierA.fit },
+    { ...tierA, fit: '   ' }, { ...tierA, fit: false },
     { ...tierA, faqs: [{ ...tierA.faqs[0], a: '**Formatted** answer' }, ...tierA.faqs.slice(1)] },
   ]) assert.equal(resolveWarehouseCopy(bad), null);
+});
+
+test('concise factual copy renders in SSR with matching FAQs and metadata', async () => {
+  const copy = {
+    about: 'This PEB warehouse in Bengaluru offers 41,000 sq ft with VDF flooring.',
+    location: 'The warehouse is in Hoskote, Bengaluru, Karnataka.',
+    fit: 'The listing identifies logistics as a suitable use.',
+    faqs: [
+      { q: 'What is the offered area?', a: 'The offered area is 41,000 sq ft.' },
+      { q: 'What flooring does the warehouse have?', a: 'The warehouse has VDF flooring.' },
+    ],
+    meta: '41,000 sq ft PEB warehouse in Hoskote, Bengaluru, with VDF flooring.',
+  };
+  assert.deepEqual(resolveWarehouseCopy(copy), copy);
+  const doc = new JSDOM(await render(copy)).window.document;
+  const about = section(doc, 'about-this-warehouse-title');
+  assert.deepEqual([...about.querySelectorAll('p')].map(el => el.textContent),
+    [copy.about, copy.location, copy.fit]);
+  assert.deepEqual([...about.querySelectorAll('h3')].map(el => el.textContent),
+    ['Location & access', 'Who this suits']);
+  assert.equal(doc.querySelector('meta[name="description"]').content, copy.meta);
+  assert.deepEqual([...section(doc, 'warehouse-faq-title').querySelectorAll('p')]
+    .map(el => el.textContent), copy.faqs.map(f => f.a));
+  const schema = [...doc.querySelectorAll('script[type="application/ld+json"]')]
+    .map(el => JSON.parse(el.textContent)).find(s => s['@type'] === 'FAQPage');
+  assert.deepEqual(schema.mainEntity.map(f => ({ q: f.name, a: f.acceptedAnswer.text })), copy.faqs);
 });
 
 test('server HTML renders approved H3s, all FAQ answers and matching FAQ schema/meta', async () => {

@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { warehousePhotos } from '../scripts/generate-sitemap.mjs';
+import { warehousePhotos, warehouseUrlEntry } from '../scripts/generate-sitemap.mjs';
 
 const original = (id) => `https://fixture.test/images/${id}.jpg`;
 const webp = (id) => `https://fixture.test/webp/hash-${id}.webp`;
+
+test('warehouse sitemap uses the API content date and never substitutes the build date', () => {
+  assert.match(warehouseUrlEntry('/warehouse/test-1', [], '2026-12-02T10:00:00Z'), /<lastmod>2026-12-02<\/lastmod>/);
+  for (const value of [null, undefined, '', 'invalid']) {
+    assert.doesNotMatch(warehouseUrlEntry('/warehouse/test-1', [], value), /lastmod/);
+  }
+});
 
 test('sitemap retains approved originals when every WebP slot is null', () => {
   const images = [1, 2, 3].map((id) => ({ originalUrl: original(id), webpUrl: null }));
