@@ -4,6 +4,7 @@ import { warehouseAPI, transformWarehouseData, type Warehouse, type WarehouseInv
 import { getMicromarketContent, type MicromarketContent } from '@/data/micromarkets';
 import type { CmsPreviewContent } from '@/lib/cmsPreviewContent';
 import { applyStatOverrides } from '@/lib/micromarketStats';
+import { fillPageCopy } from '@/lib/inventoryPlaceholders';
 import type { AccessContent, EditorialContent, EditorialImageVariant, PagePhoto } from '@/data/editorial';
 import type { DerivedStats, Spread } from '@/services/derivedStats';
 import type { CityOverviewStats, CityOverviewContent } from '@/services/cityOverview';
@@ -578,7 +579,7 @@ async function micromarketLoader(
 
   const content = getMicromarketContent(citySlug, match.slug);
   const overviewPath = content ? micromarketOverviewPath(match) : null;
-  return overviewPath ? { ...base, overviewPath, overviewFaqs: content.faqs } : base;
+  return overviewPath ? { ...base, overviewPath, overviewFaqs: fillPageCopy(content, base.warehouses).faqs } : base;
 }
 
 /** A wrong state/city or an unpublished overview must not resolve as a grid. */
@@ -591,11 +592,13 @@ async function micromarketOverviewFor(params: LoaderFunctionArgs['params'], draf
     m.stateSlug === params.state && m.citySlug === params.city && m.slug === params.micromarket,
   );
   if (!match?.parentState || !match.stateSlug || !match.citySlug) return null;
-  const content = draft ?? getMicromarketContent(match.citySlug, match.slug);
+  const source = draft ?? getMicromarketContent(match.citySlug, match.slug);
   const overviewPath = micromarketOverviewPath(match);
-  if (!content || !overviewPath) return null;
+  if (!source || !overviewPath) return null;
   const base = await micromarketLoader(match.citySlug, match.slug, draft ? 'live' : 'published');
   if (!base) return null;
+  // {listings} and {rent} come from the listings this page shows.
+  const content = fillPageCopy(source, base.warehouses);
 
   // Derived once by the backend, then corrected by whatever the editor set — so
   // clearing an override puts the derived figure straight back. The peers come
