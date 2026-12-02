@@ -338,6 +338,7 @@ const WarehouseDetail = () => {
         description={seoDescription}
         path={selfPath}
         image={ogImage}
+        noindex={warehouseData.rawData?.indexed === false}
       >
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>

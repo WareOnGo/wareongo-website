@@ -39,6 +39,8 @@ export interface Warehouse {
   numberOfDocks?: string | null;
   flooringType?: string | null;
   updatedAt?: string | null;
+  /** false: render robots noindex and leave out of the sitemap. Absent means indexed. */
+  indexed?: boolean;
 }
 
 // Extended interface for warehouse detail page with additional fields

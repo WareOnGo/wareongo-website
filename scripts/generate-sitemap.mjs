@@ -115,10 +115,14 @@ async function main() {
   // without anyone remembering to edit a hardcoded list here.
   const blogSlugs = (await fetchBlogs()).map((g) => g.slug);
   const warehouses = await fetchAllWarehouses(await readWarehouseBuildMaxId());
-  const warehouseEntries = warehouses.map((w) =>
+  // Warehouse.indexed = false: the page still builds and renders noindex, so
+  // it stays out of the sitemap (and IndexNow, which reads this file). Location
+  // counts below still use every live warehouse.
+  const indexedWarehouses = warehouses.filter((w) => w.indexed !== false);
+  const warehouseEntries = indexedWarehouses.map((w) =>
     warehouseUrlEntry(`/warehouse/${warehouseSlug(w)}`, warehousePhotos(w), w.updatedAt),
   );
-  const totalImages = warehouses.reduce((n, w) => n + warehousePhotos(w).length, 0);
+  const totalImages = indexedWarehouses.reduce((n, w) => n + warehousePhotos(w).length, 0);
   const allCities = summarize(warehouses, 'city');
   // Thin city pages are delisted, not removed — they still build and return
   // 200, they're just kept out of the sitemap (and the footer). Their /peb and
@@ -200,7 +204,7 @@ ${entries.join('\n')}
   const outPath = path.join('dist', 'sitemap.xml');
   await fs.writeFile(outPath, xml, 'utf8');
   console.log(
-    `[sitemap] wrote ${outPath} — ${entries.length} URLs (${warehouseEntries.length} warehouses w/ ${totalImages} images, ${cities.length} cities, ${states.length} states, ${cityTypeCombos.length} city×type, ${stateTypeCombos.length} state×type, ${micromarkets.length} micromarkets); excluded ${overviewCount} noindex overviews`,
+    `[sitemap] wrote ${outPath} — ${entries.length} URLs (${warehouseEntries.length} warehouses w/ ${totalImages} images, ${cities.length} cities, ${states.length} states, ${cityTypeCombos.length} city×type, ${stateTypeCombos.length} state×type, ${micromarkets.length} micromarkets); excluded ${overviewCount} noindex overviews and ${warehouses.length - indexedWarehouses.length} noindex warehouses`,
   );
   console.log(
     `[sitemap] delisted ${allCities.length - cities.length} of ${allCities.length} cities with <${CITY_MIN_LISTINGS} listings (pages still build and return 200): ${allCities
