@@ -2,6 +2,7 @@ import type { LoaderFunctionArgs } from 'react-router-dom';
 import { AD_MIN_SIZE, getMicromarketAdPage, type MicromarketAdPage, type AdLandingWarehouse, type MicromarketLandingData, type AdInventoryRule } from '@/data/micromarketAdPages';
 import { getMicromarkets, fetchMicromarkets } from '@/services/micromarketsAPI';
 import { warehouseAPI, transformWarehouseData, parseRatePerSqft, type Warehouse } from '@/services/warehouseAPI';
+import { warehouseCountsInStats } from '@/lib/statListings';
 import { canonicalListingLocation } from '@/lib/listingLocation.mjs';
 
 const isBuilt = (warehouse: Warehouse) => !/\b(land|plot|bts)\b|build[\s-]*to[\s-]*suit/i.test(warehouse.warehouseType ?? '');
@@ -36,9 +37,9 @@ export function selectAdInventory(warehouses: Warehouse[], rule: AdInventoryRule
   return [...unique.values()];
 }
 
-/** All measured asking rents, BTS excluded; whole rupees match the sample. */
+/** All measured asking rents of listings that count towards figures; whole rupees match the sample. */
 export function marketRentRange(warehouses: Warehouse[], floor = 0) {
-  const rates = warehouses.filter(isBuilt).map(item => parseRatePerSqft(item.ratePerSqft))
+  const rates = warehouses.filter(warehouseCountsInStats).map(item => parseRatePerSqft(item.ratePerSqft))
     .filter((rate): rate is number => rate !== null);
   if (rates.length < 10) return null;
   const min = Math.max(floor, Math.floor(Math.min(...rates) * 110 / 100));

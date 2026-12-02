@@ -161,7 +161,7 @@ test('every grid and featured card obeys the computed headline rent floor and th
   const previousFetch = globalThis.fetch;
   try {
     globalThis.fetch = async () => Response.json({ data: [] });
-    const stock = Array.from({ length: 12 }, (_, index) => ({ ...warehouse(index + 1, index < 4 ? 3000 : index < 8 ? 8000 : 30000, index === 0 ? '20' : '30'), micromarket: ['Hosur Road'] }));
+    const stock = Array.from({ length: 12 }, (_, index) => ({ ...warehouse(index + 1, index < 4 ? 4000 : index < 8 ? 8000 : 30000, index === 0 ? '20' : '30'), micromarket: ['Hosur Road'] }));
     warehouseAPI.getWarehouses = async (_page, _size, filters) => ({ data: !filters.micromarket || filters.micromarket === 'hosur-road' ? stock : [], pagination: { totalItems: !filters.micromarket || filters.micromarket === 'hosur-road' ? stock.length : 0, totalPages: 1 } });
     const data = await loadMicromarketAdInventory(getMicromarketAdPage('electronic-city-jigani-bommasandra'), undefined, true);
     assert.equal(data.listingCount, 12);

@@ -38,3 +38,13 @@ test('with fewer than five rated listings the rent sentence is dropped, and an e
   const only = fillPageCopy({ ...content, faqs: [{ q: 'Rent?', a: 'Ask {rent} per sq ft.' }, { q: 'Other?', a: 'Kept.' }] }, []);
   assert.deepEqual(only.faqs, [{ q: 'Other?', a: 'Kept.' }]);
 });
+
+test('listings renting under Rs 70,000 a month stay in the count and out of the rent range', () => {
+  const big = price => ({ price, size: 20000, warehouseType: 'PEB' });
+  const listings = [big(20), big(24), big(30), big(38), big(25), { price: 5, size: 12000, warehouseType: 'PEB' }];
+  assert.equal(rentRangeLabel(listings), 'Rs 22 to Rs 44');
+  // 68,000 a month is out; exactly 70,000 is in.
+  assert.equal(rentRangeLabel([...listings.slice(0, 4), { price: 34, size: 2000, warehouseType: 'PEB' }]), null);
+  assert.equal(rentRangeLabel([...listings.slice(0, 4), { price: 35, size: 2000, warehouseType: 'PEB' }]), 'Rs 22 to Rs 44');
+  assert.equal(fillPageCopy(content, listings).metaDescription, '6 warehouses for rent in Waluj.');
+});

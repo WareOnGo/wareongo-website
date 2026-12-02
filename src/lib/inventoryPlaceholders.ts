@@ -1,5 +1,6 @@
 import { fillListingCount } from '@/data/listingHubs';
 import type { EditorialFaq } from '@/data/editorial';
+import { countsInStats } from '@/lib/statListings';
 
 /**
  * Figures CMS copy may name instead of hard-coding, because they move with the
@@ -9,15 +10,12 @@ import type { EditorialFaq } from '@/data/editorial';
  */
 export const RENT_MIN_RATED = 5;
 
-/** Land, plots and build-to-suit sites have no asking rent of their own. */
-const isUnbuilt = (type: string | null | undefined) => /\b(land|plot|bts)\b|build[\s-]*to[\s-]*suit/i.test(type ?? '');
-
 /** A listing card: `price` is the parsed rate, null when the listing has none. */
-type RatedListing = { price: number | null; warehouseType?: string | null };
+type RatedListing = { price: number | null; size?: number | null; warehouseType?: string | null };
 
 /** "Rs 44 to Rs 81": the lowest asking rent plus 10% to the highest plus 15%, in whole rupees. */
 export function rentRangeLabel(listings: RatedListing[]): string | null {
-  const rates = listings.filter(l => !isUnbuilt(l.warehouseType))
+  const rates = listings.filter(l => countsInStats({ warehouseType: l.warehouseType, rate: l.price, size: l.size }))
     .map(l => l.price).filter((rate): rate is number => rate !== null);
   if (rates.length < RENT_MIN_RATED) return null;
   return `Rs ${Math.round(Math.min(...rates) * 110 / 100)} to Rs ${Math.round(Math.max(...rates) * 115 / 100)}`;

@@ -45,7 +45,7 @@ export interface PeerRent {
 export interface DerivedStats {
   /** Everything in scope, land and build-to-suit included. */
   listings: number;
-  /** Built stock only — what every figure below is computed from. */
+  /** Built stock not known to rent under ₹70,000 a month — what every figure below is computed from. */
   measured: number;
   /** Asking rent, ₹/sq ft/month, published min to max with no trimming. */
   rent: Spread | null;

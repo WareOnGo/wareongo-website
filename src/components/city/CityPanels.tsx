@@ -45,7 +45,7 @@ export function CorridorPanel({ data }: { data: CityOverviewStats }) {
           </table>
         </div>
       </div>
-      <p className="text-xs leading-relaxed text-wareongo-slate">Rents are asking rates per sq ft per month; sizes are in sq ft. The base is {table.baseListings.toLocaleString('en-IN')} distinct tagged listings{table.grouping === 'areas' ? ' in the areas shown' : ''}. A listing counts once in each matching row, so rows can overlap. Land, BTS and under-construction listings are excluded from row figures. Rows with fewer than three listings show counts only.</p>
+      <p className="text-xs leading-relaxed text-wareongo-slate">Rents are asking rates per sq ft per month; sizes are in sq ft. The base is {table.baseListings.toLocaleString('en-IN')} distinct tagged listings{table.grouping === 'areas' ? ' in the areas shown' : ''}. A listing counts once in each matching row, so rows can overlap. Land, BTS and under-construction listings, and listings renting under ₹70,000 a month, are excluded from row figures. Rows with fewer than three listings show counts only.</p>
     </>}
   </div>;
 }

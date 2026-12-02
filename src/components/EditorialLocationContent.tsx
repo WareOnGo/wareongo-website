@@ -158,7 +158,7 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
         )}
 
         <div className={SECTION_GAP}>
-          <InventoryBand stats={stats} heading="What You'll Find Here" excludedLabel={city ? 'land, build-to-suit or under construction' : undefined} />
+          <InventoryBand stats={stats} heading="What You'll Find Here" excludedLabel={city ? 'land, build-to-suit, under construction or under ₹70,000/month' : undefined} />
         </div>
 
         {hasSpec && (

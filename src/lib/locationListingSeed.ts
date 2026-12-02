@@ -2,6 +2,7 @@ import type { LocationListingSeed, LocationListingsLoaderData } from '@/loaders/
 import type { ListingsLoaderData } from '@/loaders/warehouseLoader';
 import { DEFAULT_FILTERS, DEFAULT_PAGE_SIZE, toApiFilters, type WarehouseFilters } from './listingSearch';
 import { canonicalListingLocation, countListingTypes, matchesListingType } from './listingLocation.mjs';
+import { countsInStats } from './statListings';
 
 export const locationListingPreset = (data: LocationListingsLoaderData): WarehouseFilters => ({
   ...DEFAULT_FILTERS,
@@ -20,7 +21,8 @@ export function createLocationListingSeed(data: LocationListingsLoaderData, page
     (!state || canonicalListingLocation(w.location.state, 'state') === state) &&
     (!filters.warehouseTypes.length || filters.warehouseTypes.some(type => matchesListingType(w.warehouseType, type))),
   );
-  const sizes = inventory.map(w => w.size).filter(size => typeof size === 'number' && size > 0);
+  const sizes = inventory.filter(w => countsInStats({ warehouseType: w.warehouseType, rate: w.price, size: w.size }))
+    .map(w => w.size).filter(size => typeof size === 'number' && size > 0);
   return {
     ...data, filters,
     typeCounts: countListingTypes(inventory),

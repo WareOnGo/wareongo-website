@@ -29,7 +29,7 @@ const COLUMNS: Record<number, string> = {
  * belt of sheds says "Shed" instead of showing an empty PEB tile. A tile whose
  * count is zero is dropped, and the strip hides itself if that leaves nothing.
  */
-const InventoryBand = ({ stats, heading, excludedLabel = 'land or build-to-suit' }: {
+const InventoryBand = ({ stats, heading, excludedLabel = 'land, build-to-suit or under ₹70,000/month' }: {
   stats: DerivedStats;
   heading: string;
   excludedLabel?: string;
@@ -48,13 +48,13 @@ const InventoryBand = ({ stats, heading, excludedLabel = 'land or build-to-suit'
 
   if (tiles.length === 0) return null;
 
-  // Land, open plots and build-to-suit sites are in the listing count and out of
-  // every figure here. Saying so is the difference between a strip a reader can
+  // Land, open plots, build-to-suit sites and listings renting under ₹70,000 a
+  // month are in the listing count and out of every figure here. Saying so is the difference between a strip a reader can
   // reconcile against the grid and one that just looks wrong.
   const unbuilt = listings - measured;
   const denominator =
     unbuilt > 0
-      ? `of ${measured} built units · ${unbuilt} ${excludedLabel} excluded`
+      ? `of ${measured} units · ${unbuilt} ${excludedLabel} excluded`
       : `of ${measured} listed units`;
 
   return (
