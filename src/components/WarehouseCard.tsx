@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, ImageIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MapPin, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import ContactFormDialog from '@/components/DeferredContactFormDialog';
 import WarehousePhoto from '@/components/WarehousePhoto';
 import { useWarehouseGallery } from '@/hooks/useWarehouseGallery';
@@ -51,13 +51,15 @@ interface WarehouseCardProps {
 
 const number = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 
-function UpdatedBadge({ updatedAt }: { updatedAt?: string | null }) {
+function UpdatedBadge({ updatedAt, inline = false }: { updatedAt?: string | null; inline?: boolean }) {
   const [now, setNow] = useState<number | null>(null);
   // Evaluate freshness at visit time, including on cached prerendered pages.
-  // The overlay does not change card geometry when hydration adds it.
+  // Overlays, and the reserved inline row, keep geometry stable on hydration.
   useEffect(() => { setNow(Date.now()); }, [updatedAt]);
   const label = now === null ? null : cardUpdateLabel(updatedAt, now);
-  return label ? <time className="warehouse-card__updated" dateTime={updatedAt}>{label}</time> : null;
+  const badge = label ? <time className="warehouse-card__updated" dateTime={updatedAt}>{label}</time> : null;
+  return inline && updatedAt && Number.isFinite(Date.parse(updatedAt))
+    ? <div className="warehouse-card__freshness">{badge}</div> : badge;
 }
 
 const WarehouseCard: React.FC<WarehouseCardProps> = ({
@@ -79,8 +81,10 @@ const WarehouseCard: React.FC<WarehouseCardProps> = ({
   const [interacting, setInteracting] = useState(false);
   const imageRef = useRef<HTMLDivElement>(null);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
-  const enquiryRef = useRef<HTMLButtonElement>(null);
-  const enquirySource = `warehouse-card-${id}-callback`;
+  const [enquiryIntent, setEnquiryIntent] = useState<'callback' | 'request-photos'>('callback');
+  const enquiryTrigger = useRef<HTMLButtonElement>(null);
+  const enquirySource = `warehouse-card-${id}-${enquiryIntent}`;
+  const isPhotoRequest = enquiryIntent === 'request-photos';
   const gallery = useWarehouseGallery(id, images.length ? images : (image ? [image] : []), imageFallbacks, interacting, authoredImage?.url);
   const { index: currentImageIndex, previous: prevImageIndex, direction: slideDirection } = gallery.state;
   const frame = gallery.frames[currentImageIndex];
@@ -97,6 +101,26 @@ const WarehouseCard: React.FC<WarehouseCardProps> = ({
   const hasDocks = Number.isSafeInteger(numberOfDocks) && numberOfDocks >= 0;
   const hasRent = Number.isFinite(price) && price > 0;
   const hasSpecs = hasHeight || hasDocks || fireCompliance === true;
+  const hasPhotos = gallery.valid.length > 0;
+  const openEnquiry = (event: React.MouseEvent<HTMLButtonElement>, intent: 'callback' | 'request-photos') => {
+    event.stopPropagation();
+    const photos = intent === 'request-photos';
+    const context: AnalyticsParams = {
+      ...listingContext,
+      cta_id: photos ? 'request_photos' : 'raise_enquiry',
+      label: photos ? 'Request photos' : onContact ? 'Get details' : 'Raise Enquiry',
+      source: `warehouse-card-${id}-${intent}`,
+    };
+    if (onContact) {
+      onContact(event.currentTarget, context);
+      return;
+    }
+    enquiryTrigger.current = event.currentTarget;
+    setEnquiryIntent(intent);
+    trackEvent('cta_click', { ...context, placement: 'warehouse_card', action: 'open_enquiry_modal',
+      form_id: 'warehouse_card_enquiry', lead_type: 'warehouse_enquiry' });
+    setIsEnquiryOpen(true);
+  };
 
   // Carpet area is the primary listing fact; do not advertise an unknown size.
   if (!Number.isFinite(size) || size <= 0) return null;
@@ -113,10 +137,14 @@ const WarehouseCard: React.FC<WarehouseCardProps> = ({
         onTouchStart={() => setInteracting(true)}
       >
         <div ref={imageRef} style={{ ...gallery.transitionStyle, ...swipe.photoStyle }} className="warehouse-card__photo">
-          {gallery.valid.length === 0 ? (
+          {!hasPhotos ? (
             <div className="warehouse-card__empty">
-              <ImageIcon aria-hidden="true" />
-              <span>Images available on request</span>
+              <img className="warehouse-card__brand" src="/logo_transparent.webp" alt="WareOnGo" width={120} height={85} draggable={false} />
+              <p className="warehouse-card__photo-heading">Want a closer look?</p>
+              <button type="button" className="warehouse-card__request-photos" aria-haspopup="dialog"
+                onClick={event => openEnquiry(event, 'request-photos')}>
+                Request photos <ArrowRight aria-hidden="true" />
+              </button>
             </div>
           ) : (
             <>
@@ -155,7 +183,7 @@ const WarehouseCard: React.FC<WarehouseCardProps> = ({
             </>
           )}
           {construction && <span className="warehouse-card__type">{construction}</span>}
-          <UpdatedBadge updatedAt={updatedAt} />
+          {hasPhotos && <UpdatedBadge updatedAt={updatedAt} />}
         </div>
 
         <div className="warehouse-card__body">
@@ -201,34 +229,29 @@ const WarehouseCard: React.FC<WarehouseCardProps> = ({
               {fireCompliance === true && <li className="warehouse-card__spec" data-spec="fire">Fire NOC: Yes</li>}
             </ul>
           )}
+          {!hasPhotos && <UpdatedBadge updatedAt={updatedAt} inline />}
           <div className="warehouse-card__actions">
             <button
-              ref={enquiryRef}
               type="button" aria-haspopup="dialog"
-              onClick={event => {
-                event.stopPropagation();
-                if (onContact) {
-                  onContact(event.currentTarget, { ...listingContext, label: 'Get details', source: enquirySource });
-                  return;
-                }
-                trackEvent('cta_click', { ...listingContext, placement: 'warehouse_card', label: 'Raise Enquiry', action: 'open_enquiry_modal', warehouse_id: id, source: enquirySource });
-                setIsEnquiryOpen(true);
-              }}
+              onClick={event => openEnquiry(event, 'callback')}
               className="warehouse-card__enquiry"
             >{onContact ? 'Get details' : 'Raise enquiry'}</button>
           </div>
         </div>
       </div>
       {!onContact && <ContactFormDialog
-        open={isEnquiryOpen} onOpenChange={setIsEnquiryOpen} title="Raise Enquiry"
-        description={`Interested in ${[address || place?.primary, place?.city].filter(Boolean).join(', ') || `warehouse ${id}`}? Leave your details and our team will get in touch about this warehouse.`}
-        successMessage="Enquiry sent successfully! Our team will contact you soon."
+        open={isEnquiryOpen} onOpenChange={setIsEnquiryOpen} title={isPhotoRequest ? 'Request photos' : 'Raise Enquiry'}
+        description={isPhotoRequest
+          ? `Request photos of warehouse #${id}${place ? ` in ${[place.primary, place.city].filter((value, index, all) => all.indexOf(value) === index).join(', ')}` : ''}. Leave your details and our team will get in touch.`
+          : `Interested in ${[address || place?.primary, place?.city].filter(Boolean).join(', ') || `warehouse ${id}`}? Leave your details and our team will get in touch about this warehouse.`}
+        successMessage={isPhotoRequest ? 'Photo request sent successfully! Our team will contact you about this warehouse.' : 'Enquiry sent successfully! Our team will contact you soon.'}
         source={enquirySource} requireCompanyName
         onCloseAutoFocus={event => {
           event.preventDefault();
-          enquiryRef.current?.focus({ preventScroll: true });
+          enquiryTrigger.current?.focus({ preventScroll: true });
         }}
-        analyticsContext={{ ...listingContext, placement: 'warehouse_card' }}
+        analyticsContext={{ ...listingContext, placement: 'warehouse_card',
+          cta_id: isPhotoRequest ? 'request_photos' : 'raise_enquiry', label: isPhotoRequest ? 'Request photos' : 'Raise Enquiry' }}
       />}
     </>
   );

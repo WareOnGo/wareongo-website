@@ -96,12 +96,12 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
   function openContact(trigger: HTMLButtonElement, context: AnalyticsParams) {
     contactTrigger.current = trigger;
     const enquiry = { city: market?.page.city ?? 'Bengaluru', state: market?.page.state ?? 'Karnataka', market_slug: market?.page.slug ?? 'bengaluru', ...context,
-      ...(market ? { source: `${source}-${context.warehouse_id ?? context.content_id ?? context.market_slug ?? 'contact'}` } : {}),
+      ...(market && context.cta_id !== 'request_photos' ? { source: `${source}-${context.warehouse_id ?? context.content_id ?? context.market_slug ?? 'contact'}` } : {}),
     };
     const isWarehouseEnquiry = enquiry.warehouse_id != null;
     trackEvent('cta_click', {
       ...enquiry,
-      cta_id: isWarehouseEnquiry ? 'raise_enquiry' : 'contact_us',
+      cta_id: enquiry.cta_id || (isWarehouseEnquiry ? 'raise_enquiry' : 'contact_us'),
       form_id: isWarehouseEnquiry ? 'warehouse_card_enquiry' : 'header_contact',
       lead_type: isWarehouseEnquiry ? 'warehouse_enquiry' : 'general_contact',
       action: 'open_enquiry_modal',
@@ -230,9 +230,10 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
         className="bangalore-landing-dialog"
         open={contactContext !== null}
         onOpenChange={open => { if (!open) setContactContext(null); }}
-        title={copy.contactHeading}
-        description={copy.contactDescription}
-        successMessage={copy.contactSuccess}
+        title={contactContext?.cta_id === 'request_photos' ? 'Request photos' : copy.contactHeading}
+        description={contactContext?.cta_id === 'request_photos'
+          ? `Request photos of warehouse #${contactContext.warehouse_id}. Leave your details and our team will get in touch.` : copy.contactDescription}
+        successMessage={contactContext?.cta_id === 'request_photos' ? 'Photo request sent successfully! Our team will contact you about this warehouse.' : copy.contactSuccess}
         source={contactContext?.source || source}
         requireCompanyName
         analyticsContext={contactContext ?? undefined}

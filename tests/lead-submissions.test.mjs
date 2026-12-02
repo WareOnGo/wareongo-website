@@ -156,7 +156,7 @@ test('every contact-form source forwards optional attribution through the existi
     requests.push({ url, options, body: JSON.parse(options.body) });
     return Response.json({ id: 42 }, { status: 201 });
   });
-  for (const source of ['homepage', 'warehouse-card-42-callback', 'warehouse-detail-42-callback',
+  for (const source of ['homepage', 'warehouse-card-42-callback', 'warehouse-card-42-request-photos', 'warehouse-detail-42-callback',
     'bangalore-landing', 'bangalore-service-distribution', 'bangalore-landing-hoskote',
     'bangalore-available-requirements', 'bangalore-landing-warehouse-42']) {
     const company = /^warehouse-/.test(source) ? { companyName: 'Example' } : {};

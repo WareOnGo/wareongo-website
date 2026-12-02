@@ -129,7 +129,11 @@ test('landing-page card actions use native dialog buttons without property links
 test('a card without photographs still has a crawlable title and enquiry action', () => {
   const root = parseFragment(renderCard({ ...fixture, images: [] }));
   assert.equal(attr(elements(root, 'a')[0], 'href'), fixture.href);
-  assert.ok(textOf(root).includes('Images available on request'));
+  assert.ok(textOf(root).includes('Want a closer look?'));
+  const request = elements(root, 'button').find(button => textOf(button).trim() === 'Request photos');
+  assert.ok(request);
+  assert.equal(attr(request, 'aria-haspopup'), 'dialog');
+  assert.equal(attr(elements(root, 'img')[0], 'alt'), 'WareOnGo');
   assert.ok(elements(root, 'button').some(button => textOf(button).includes('Raise enquiry')));
   assertIndependentControls(root);
 });
@@ -177,7 +181,7 @@ test('Bangalore featured photos preserve CMS-approved image endpoints without fi
     assert.equal(elements(root, 'img').length, 3);
     assert.equal(attr(elements(root, 'img')[0], 'src'), url);
     assert.equal(attr(elements(root, 'img')[0], 'srcset'), undefined, 'CMS replacement must not inherit old photo candidates');
-    assert.ok(!textOf(root).includes('Images available on request'));
+    assert.ok(!textOf(root).includes('Want a closer look?'));
   }
 });
 
