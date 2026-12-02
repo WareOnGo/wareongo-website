@@ -18,6 +18,7 @@ import { SITE_URL, ORG_ID, WEBSITE_ID } from '@/config/config';
 import { trackEvent } from '@/lib/analytics';
 import { useListingResults } from '@/hooks/useListingAnalytics';
 import { warehousePath } from '@/lib/warehouseSlug';
+import { resolveWarehouseCopy, warehouseAboutParagraphs } from '@/lib/warehouseCopy';
 import type { WarehouseLoaderData } from '@/loaders/warehouseLoader';
 
 // Leaflet touches `window` at module import time — lazy-load behind ClientOnly so SSG never resolves it.
@@ -149,6 +150,7 @@ const WarehouseDetail = () => {
   const loc = warehouseData.specifications.location;
   const space = warehouseData.specifications.space;
   const infra = warehouseData.specifications.infrastructure;
+  const copy = resolveWarehouseCopy(warehouseData.rawData?.ldp_copy);
   const selfPath = warehousePath({
     id: warehouseData.id,
     size: space.totalSpace,
@@ -210,7 +212,7 @@ const WarehouseDetail = () => {
   const descLead = [sizeLabel, typeLabel, 'warehouse available for rent in', `${localePart}, ${loc.state}.`]
     .filter(Boolean)
     .join(' ');
-  const seoDescription = `${descLead} ${featureSentence}Get custom options, expert guidance & site visit within 48 hours.`;
+  const seoDescription = copy?.meta ?? `${descLead} ${featureSentence}Get custom options, expert guidance & site visit within 48 hours.`;
   const ogImage = warehouseData.images && warehouseData.images.length > 0 ? warehouseData.images[0] : undefined;
   const jsonLd = buildJsonLd(warehouseData);
 
@@ -318,10 +320,11 @@ const WarehouseDetail = () => {
     a: 'Send an enquiry through WareOnGo and our team will arrange a site visit within 48 hours. For custom requirements, a curated shortlist is typically delivered within 4 hours. Every property is physically inspected before listing, and we handle negotiations, compliance and paperwork end-to-end. You only pay when you close.',
   });
 
+  const displayedFaqs = copy?.faqs ?? faqs;
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map(({ q, a }) => ({
+    mainEntity: displayedFaqs.map(({ q, a }) => ({
       '@type': 'Question',
       name: q,
       acceptedAnswer: { '@type': 'Answer', text: a },
@@ -479,7 +482,7 @@ const WarehouseDetail = () => {
             <WarehouseInfo specifications={warehouseData.specifications} specs={warehouseData.specs} />
           </section>
 
-          {/* Auto-generated descriptive paragraph — boosts thin-content signals for crawlers. */}
+          {/* Reviewed copy stays in the existing reading column; retain the template fallback. */}
           <section aria-labelledby="about-this-warehouse-title" data-analytics-section="about_warehouse" className="mt-10 sm:mt-12 max-w-3xl">
             <h2
               id="about-this-warehouse-title"
@@ -487,26 +490,44 @@ const WarehouseDetail = () => {
             >
               About This Warehouse
             </h2>
-            <p className="text-sm sm:text-base text-wareongo-slate leading-relaxed">
-              This{' '}
-              {space.totalSpace ? <strong className="text-wareongo-charcoal">{space.totalSpace.toLocaleString()} sqft </strong> : null}
-              {warehouseData.specifications.infrastructure.type !== 'Standard'
-                ? `${warehouseData.specifications.infrastructure.type} `
-                : ''}
-              warehouse is located at {loc.address}, {loc.city}, {loc.state}
-              {loc.postalCode ? ` (${loc.postalCode})` : ''}.
-              {warehouseData.specifications.infrastructure.clearHeight !== 'Not specified'
-                ? ` It offers a clear height of ${warehouseData.specifications.infrastructure.clearHeight}, suitable for stacked storage and palletised operations.`
-                : ''}
-              {space.ratePerSqft ? ` Available for rent at ₹${space.ratePerSqft} per sqft.` : ''}
-              {warehouseData.specifications.compliance.compliances &&
-              warehouseData.specifications.compliance.compliances !== 'Compliance information not available'
-                ? ` Compliances on record: ${warehouseData.specifications.compliance.compliances}.`
-                : ''}{' '}
-              Spaces like this are also commonly listed as godowns for rent in {loc.city}.{' '}
-              Browse more <Link to={`/listings/city/${loc.city.toLowerCase().replace(/\s+/g, '-')}`} className="text-wareongo-blue underline underline-offset-2">warehouses in {loc.city}</Link>{' '}
-              or <Link data-analytics-placement="warehouse_detail_inline" to="/request-warehouse" className="text-wareongo-blue underline underline-offset-2">request a custom space</Link> if this doesn't fit your requirements.
-            </p>
+            {copy ? (
+              <>
+                <div className="space-y-4">
+                  {warehouseAboutParagraphs(copy.about).map((paragraph, index) => (
+                    <p key={index} className="text-sm sm:text-base text-wareongo-slate leading-relaxed">{paragraph}</p>
+                  ))}
+                </div>
+                <h3 className="ui-card-title text-wareongo-blue mt-6 mb-3">Location &amp; access</h3>
+                <p className="text-sm sm:text-base text-wareongo-slate leading-relaxed">{copy.location}</p>
+                {copy.fit && (
+                  <>
+                    <h3 className="ui-card-title text-wareongo-blue mt-6 mb-3">Who this suits</h3>
+                    <p className="text-sm sm:text-base text-wareongo-slate leading-relaxed">{copy.fit}</p>
+                  </>
+                )}
+              </>
+            ) : (
+              <p className="text-sm sm:text-base text-wareongo-slate leading-relaxed">
+                This{' '}
+                {space.totalSpace ? <strong className="text-wareongo-charcoal">{space.totalSpace.toLocaleString()} sqft </strong> : null}
+                {warehouseData.specifications.infrastructure.type !== 'Standard'
+                  ? `${warehouseData.specifications.infrastructure.type} `
+                  : ''}
+                warehouse is located at {loc.address}, {loc.city}, {loc.state}
+                {loc.postalCode ? ` (${loc.postalCode})` : ''}.
+                {warehouseData.specifications.infrastructure.clearHeight !== 'Not specified'
+                  ? ` It offers a clear height of ${warehouseData.specifications.infrastructure.clearHeight}, suitable for stacked storage and palletised operations.`
+                  : ''}
+                {space.ratePerSqft ? ` Available for rent at ₹${space.ratePerSqft} per sqft.` : ''}
+                {warehouseData.specifications.compliance.compliances &&
+                warehouseData.specifications.compliance.compliances !== 'Compliance information not available'
+                  ? ` Compliances on record: ${warehouseData.specifications.compliance.compliances}.`
+                  : ''}{' '}
+                Spaces like this are also commonly listed as godowns for rent in {loc.city}.{' '}
+                Browse more <Link to={`/listings/city/${loc.city.toLowerCase().replace(/\s+/g, '-')}`} className="text-wareongo-blue underline underline-offset-2">warehouses in {loc.city}</Link>{' '}
+                or <Link data-analytics-placement="warehouse_detail_inline" to="/request-warehouse" className="text-wareongo-blue underline underline-offset-2">request a custom space</Link> if this doesn't fit your requirements.
+              </p>
+            )}
           </section>
 
           {/* Per-listing FAQs — accordion answers stay in the DOM when collapsed
@@ -518,7 +539,7 @@ const WarehouseDetail = () => {
             >
               Frequently Asked Questions
             </h2>
-            <FAQAccordion items={faqs} />
+            <FAQAccordion items={displayedFaqs} />
           </section>
 
           {/* Related warehouses in the same city — internal linking for crawl + bounce reduction. */}

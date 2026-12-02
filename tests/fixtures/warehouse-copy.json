@@ -1,0 +1,46 @@
+{
+  "tierA": {
+    "about": "With 105,500 sq ft of carpet area, this PEB warehouse has 18 existing loading docks. The offered sizes are 41,000 sq ft and 70,000 sq ft, listed separately. The building has a built-up area of 110,000 sq ft. Inside, the clear height is 40 ft and the centre height is 45 ft. The VDF flooring is rated at 6 tonnes per sq m. At the loading area, the dock apron is 60 ft long and the plinth is 4 ft high. The canopy type is shutter, and ventilation is provided through ridge and side louvres. The building has six washrooms, and a fire NOC is recorded as available. The building status is ready to move, with a recorded handover lead time of two months. The asking rent is ₹26 per sq ft per month.",
+    "location": "The property in Hoskote, Bengaluru, Karnataka, sits on a 6.5 acre parcel. The land is classified as Commercial, and the recorded pollution zone is Green. The approach road and gate are each 30 ft wide, and the wider Hoskote area has a national or state highway within 5 km.",
+    "fit": "The warehouse is listed as suitable for e-commerce, logistics, retail storage and FMCG storage, with 18 loading docks and a 40 ft clear height.",
+    "faqs": [
+      {
+        "a": "The carpet area is 105,500 sq ft.",
+        "q": "What is the carpet area?"
+      },
+      {
+        "a": "There are 18 existing loading docks.",
+        "q": "How many loading docks are there?"
+      },
+      {
+        "a": "The separate size options are 41,000 sq ft and 70,000 sq ft.",
+        "q": "Which sizes are offered?"
+      },
+      {
+        "a": "The approach road is 30 ft wide.",
+        "q": "How wide is the approach road?"
+      }
+    ],
+    "meta": "105,500 sq ft carpet area at a PEB warehouse in Hoskote, Bengaluru, with 18 loading docks. Separate offered sizes of 41,000 sq ft and 70,000 sq ft."
+  },
+  "tierB": {
+    "about": "The offered area for this PEB warehouse is 3,000 sq ft. The asking rent is ₹140 per sq ft per month, and the land is classified as commercial. The asking rate falls within Indiranagar’s shown range of ₹125 to ₹140 per sq ft per month, at the upper end. The listing has a single size option, which ranks among the largest in the locality’s live listings. There are three other publicly shown listings in Indiranagar. The warehouse has a recorded power specification of 10 kVA.",
+    "location": "The PEB warehouse is on land classified as commercial in Indiranagar, Bengaluru, Karnataka. The 3,000 sq ft property is in Indiranagar, where the wider area has 24 mapped bus stations and 72 mapped police facilities in the 5 to 10 km band.",
+    "fit": null,
+    "faqs": [
+      {
+        "a": "There is one recorded size option: 3,000 sq ft.",
+        "q": "What warehouse size is offered?"
+      },
+      {
+        "a": "The asking rate is ₹140 per sq ft per month.",
+        "q": "What is the monthly asking rate per sq ft?"
+      },
+      {
+        "a": "The recorded land classification is commercial.",
+        "q": "How is the land classified?"
+      }
+    ],
+    "meta": "3,000 sq ft PEB warehouse in Indiranagar, Bengaluru, with an asking rent of ₹140 per sq ft per month, 10 kVA power and commercial land classification."
+  }
+}

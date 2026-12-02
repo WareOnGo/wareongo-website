@@ -43,6 +43,8 @@ export interface Warehouse {
 
 // Extended interface for warehouse detail page with additional fields
 export interface WarehouseDetail extends Warehouse {
+  /** Saved, reviewed listing copy. Validate the JSON before rendering it. */
+  ldp_copy?: unknown;
   numberOfDocks?: string;
   warehouseType?: string;
   zone?: string;
