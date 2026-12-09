@@ -206,7 +206,7 @@ export function micromarketAdContent(base: AdPageContent, page: MicromarketAdPag
     ...base,
     slug: page.path.slice(1),
     name: page.place,
-    copy: { ...normalizeHeadingCase(base.copy), ...Object.fromEntries(Object.entries(page.copy).map(([key, value]) => [key, marketText(value, data)])) },
+    copy: { ...normalizeHeadingCase(base.copy), introText: '', ...Object.fromEntries(Object.entries(page.copy).map(([key, value]) => [key, marketText(value, data)])) },
     // City pages outside Bangalore name their own city in the shared cards.
     services: page.citySlug !== 'bengaluru' ? base.services.map(card => ({ ...card, body: card.body.replace(/Bangalore/g, page.city), mobileBody: card.mobileBody.replace(/Bangalore/g, page.city) })) : base.services,
     audiences: page.citySlug !== 'bengaluru' ? base.audiences.map(card => card.id === 'owners' ? { ...card, body: card.body.replace(/Bangalore/g, page.city), mobileBody: card.mobileBody.replace(/Bangalore/g, page.city) } : card) : base.audiences,

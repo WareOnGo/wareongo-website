@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { useLoaderData } from 'react-router-dom';
+import { useLoaderData, useLocation } from 'react-router-dom';
 import { ArrowRight, Building2, Handshake, Search, Truck, Warehouse } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import AdFooter from '@/components/ad/AdFooter';
+import AdContactBar, { AD_WHATSAPP_NUMBER } from '@/components/ad/AdContactBar';
 import PageHead from '@/components/PageHead';
 import InlineText from '@/components/InlineText';
 import TrustedBySection from '@/components/TrustedBySection';
@@ -20,6 +21,9 @@ import { getBangaloreAdPage, type AdPageContent } from '@/data/adPages';
 import { MICROMARKETS } from '@/data/locations.generated';
 import { BANGALORE_MAP_AREAS, mapLabelsForCoordinates, type BangaloreMapScope } from '@/data/bangaloreMicromarketMap';
 import type { BangaloreLandingData } from '@/loaders/bangaloreLandingLoader';
+import { readBangaloreListingCount } from '@/loaders/bangaloreLandingLoader';
+import { useAdInventoryRefresh } from '@/hooks/useAdInventoryRefresh';
+import { adListingDescription, adListingText } from '@/lib/adListingCount';
 import type { AdPreviewView } from './BangaloreAdPreview';
 import { trackEvent, type AnalyticsParams } from '@/lib/analytics';
 import { normalizeHeadingCase, titleCase } from '@/lib/headingCase';
@@ -34,11 +38,11 @@ const SERVICE_ICONS = { 'find-warehouse': Search, 'build-to-suit': Warehouse, 'l
 const AUDIENCE_ICONS = { owners: Warehouse, '3pls': Truck, companies: Building2 };
 const AUDIENCE_INTENTS = { owners: ['list-warehouse'], '3pls': ['find-space', 'fill-spare-space'], companies: ['find-warehouse'] };
 
-/** The /bangalore offer line: the city count rounded down, and the rent table's lowest and highest rents. */
+/** The /bangalore offer line shares the exact inventory count with metadata and body. */
 function citySummary(listings: number | undefined, rows: AdPageContent['rentGuide']['rows']) {
   const rents = rows.flatMap(row => [...row.rent.matchAll(/₹\s*([\d,]+)/g)].map(match => Number(match[1].replace(/,/g, ''))));
-  if (!listings || !rents.length) return null;
-  const count = `${Math.floor(listings / 10) * 10}+`;
+  if (listings == null || !rents.length) return null;
+  const count = listings.toLocaleString('en-IN');
   const [min, max] = [Math.min(...rents), Math.max(...rents)];
   return {
     full: `${count} warehouses in Bangalore · ₹${min} to ₹${max} per sq ft · Options within 4 hours`,
@@ -65,9 +69,12 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
     actions: [item.primaryCta, item.secondaryCta].filter(Boolean).map((label, index) => ({ label, intent: AUDIENCE_INTENTS[item.id][index] })),
   }));
   const data = useLoaderData() as BangaloreLandingData | null;
+  const location = useLocation();
+  const cityCount = useAdInventoryRefresh(data?.stats?.listings, readBangaloreListingCount, !market && location.pathname === '/bangalore');
+  const listingCount = market ? market.data.listingCount : cityCount;
   const heroSummary = market
     ? { full: marketText(market.page.heroSummary, market.data), compact: market.page.heroSummaryCompact && marketText(market.page.heroSummaryCompact, market.data) }
-    : citySummary(data?.stats.listings, content.rentGuide.rows);
+    : citySummary(listingCount, content.rentGuide.rows);
   const cityListings = (slug?: string) => slug
     ? data?.cityOverview?.micromarkets?.find(item => item.slug === slug)?.listings
       ?? MICROMARKETS.find(item => item.citySlug === 'bengaluru' && item.slug === slug)?.count
@@ -113,7 +120,7 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
     <div className="bangalore-landing" data-micromarket={market?.page.slug}>
       <PageHead
         title={copy.seoTitle}
-        description={copy.metaDescription}
+        description={adListingDescription(copy.metaDescription, listingCount, market?.page.place ?? 'Bangalore', market?.page.slug === 'sheds')}
         path={market?.page.path ?? '/bangalore'}
         noindex
       >
@@ -138,6 +145,7 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
               <span className="bangalore-landing__note-full">{heroSummary.full}</span>
               {heroSummary.compact && <span className="bangalore-landing__note-compact">{heroSummary.compact}</span>}
             </p>}
+            {copy.introText?.trim() && <p className="bangalore-landing__hero-intro"><InlineText text={adListingText(copy.introText, listingCount)} /></p>}
           </div>
           <BangaloreEnquiryForm copy={copy} previewSubmitted={previewState === 'hero-success'} marketSlug={market?.page.slug} source={source}
             callbackNote={market?.page.callbackNote ?? AD_CALLBACK_NOTE} callbackNoteCompact={market?.page.callbackNoteCompact ?? AD_CALLBACK_NOTE_COMPACT} />
@@ -150,7 +158,7 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
 
         <BangaloreBenefits content={content} />
 
-        <BangaloreAvailableListings content={content} onContact={openContact} totalListings={market ? market.data.listingCount : data?.stats.listings} inventory={market?.data.listings} marketSlug={market?.page.slug} />
+        <BangaloreAvailableListings content={content} onContact={openContact} totalListings={listingCount} inventory={market?.data.listings} marketSlug={market?.page.slug} />
 
         <BangaloreMicromarkets content={content} locations={locations} onContact={openContact} scope={mapScope} onScopeChange={setMapScope} showScopeToggle={!market} mapViews={market?.page.map?.views} mapAlt={market?.page.map?.alt} mapCredit={market?.page.map?.credit} mobileHeading={mobileMapHeading} />
 
@@ -221,7 +229,12 @@ export default function BangaloreLanding({ content: savedContent = getBangaloreA
       </main>
       <AdFooter />
       {/* Ad campaigns keep their own WhatsApp line; RootLayout skips these paths. */}
-      <WhatsAppButton number="919180327074" message={whatsappMessage} analytics={{
+      <AdContactBar message={whatsappMessage} analytics={{
+        placement: market ? 'micromarket_whatsapp' : 'bangalore_whatsapp',
+        market_slug: market?.page.slug ?? 'bengaluru', label: market?.page.name ?? 'Bangalore',
+        city: market?.page.city ?? 'Bengaluru', state: market?.page.state ?? 'Karnataka',
+      }} />
+      <WhatsAppButton number={AD_WHATSAPP_NUMBER} message={whatsappMessage} analytics={{
         placement: market ? 'micromarket_whatsapp' : 'bangalore_whatsapp',
         market_slug: market?.page.slug ?? 'bengaluru', label: market?.page.name ?? 'Bangalore',
         city: market?.page.city ?? 'Bengaluru', state: market?.page.state ?? 'Karnataka',

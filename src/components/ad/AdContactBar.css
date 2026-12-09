@@ -1,0 +1,9 @@
+.ad-contact-bar { display: none; }
+@media (max-width: 767px) {
+  .bangalore-landing > .whatsapp-button { display: none; }
+  .ad-contact-bar { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: var(--ui-surface, #fff); border-top: 1px solid var(--ui-line); box-shadow: 0 -2px 12px #00000012; }
+  .ad-contact-bar a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 6px; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .ad-contact-bar__call { background: #13783c; color: #fff; }
+  .ad-contact-bar__whatsapp { background: #e7f6ed; color: #116732; border: 1px solid #13783c; }
+  .ad-contact-bar a:focus-visible { outline: 3px solid var(--ui-ink); outline-offset: 2px; }
+}

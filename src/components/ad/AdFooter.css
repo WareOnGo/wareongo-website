@@ -10,6 +10,12 @@
 .ad-footer__links a:hover { color: var(--ui-surface); text-decoration: underline; }
 .ad-footer__links a:focus-visible { outline: var(--ui-focus-width) solid var(--ui-surface); outline-offset: 4px; border-radius: 2px; }
 .ad-footer__copyright { text-wrap: balance; }
+.ad-footer__contact { margin-block: 20px; }
+.ad-footer__contact h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: var(--ui-surface); }
+.ad-footer__contact ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; list-style: none; padding: 0; margin: 0; }
+.ad-footer__contact a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; text-decoration: none; }
+.ad-footer__contact a:hover { text-decoration: underline; }
+.ad-footer__contact a:focus-visible { outline: 2px solid var(--ui-surface); outline-offset: 3px; }
 
 @media (max-width: 767px) {
   .ad-footer__inner { padding-block: 24px max(80px, calc(16px + env(safe-area-inset-bottom))); }

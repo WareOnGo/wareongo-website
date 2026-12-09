@@ -513,3 +513,4 @@
   .bangalore-landing__trust .trusted-scroller { animation: none; }
   .bangalore-landing__map-surface, .bangalore-landing__map-card-image, .bangalore-landing__map-card-body, .bangalore-landing__map-card h3, .bangalore-landing__map-card .bangalore-landing__map-card-link, .bangalore-landing__map-card .bangalore-landing__map-card-close, .bangalore-landing__map-card .bangalore-landing__map-card-chip { transition: none; }
 }
+.bangalore-landing__hero-intro { margin: 12px 0 0; font-size: var(--ui-text-base); line-height: 1.6; }

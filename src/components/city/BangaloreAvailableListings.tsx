@@ -103,7 +103,7 @@ export default function BangaloreAvailableListings({ onContact, totalListings, c
       </div>
       {!listings.length && <p>No spaces in this size band are currently listed. Tell us what you need and we’ll help you find a match.</p>}
       <div className="bangalore-landing__available-footer">
-        <p>{copy.availableFooter.split('{listings}').join( totalListings ? `all ${totalListings.toLocaleString('en-IN')} listings` : 'Bangalore’s listings')}</p>
+        <p>{copy.availableFooter.split('{listings}').join(totalListings != null ? `all ${totalListings.toLocaleString('en-IN')} listings` : 'Bangalore’s listings')}</p>
         <button
           type="button"
           className="bangalore-landing__button bangalore-landing__button--outline"

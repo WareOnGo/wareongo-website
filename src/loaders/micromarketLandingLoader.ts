@@ -37,6 +37,19 @@ export function selectAdInventory(warehouses: Warehouse[], rule: AdInventoryRule
   return [...unique.values()];
 }
 
+async function readAdInventory(rule: AdInventoryRule, defaultCity: string, read: typeof readMarketInventory) {
+  const city = rule.city ?? defaultCity;
+  const stock = !rule.market && !rule.city && rule.includeAny?.length
+    ? (await Promise.all(rule.includeAny.map(market => read(city, market)))).flat()
+    : await read(city, rule.market);
+  return selectAdInventory(stock, rule);
+}
+
+/** A live count does not expose newly added property links before their pages are built. */
+export async function readAdListingCount(page: MicromarketAdPage, signal?: AbortSignal) {
+  return (await readAdInventory(page.inventory, page.city, (city, market) => readMarketInventory(city, market, signal))).length;
+}
+
 /** All measured asking rents of listings that count towards figures; whole rupees match the sample. */
 export function marketRentRange(warehouses: Warehouse[], floor = 0) {
   const rates = warehouses.filter(warehouseCountsInStats).map(item => parseRatePerSqft(item.ratePerSqft))
@@ -96,15 +109,7 @@ export async function loadMicromarketAdInventory(page: MicromarketAdPage, signal
     if (!sources.has(key)) sources.set(key, readMarketInventory(city, market, signal));
     return sources.get(key)!;
   };
-  const read = async (rule: AdInventoryRule) => {
-    const city = rule.city ?? page.city;
-    // Combined micromarket pages read each tag across borders. Explicit city
-    // inventories still serve city pages and their local breakdowns.
-    const stock = !rule.market && !rule.city && rule.includeAny?.length
-      ? (await Promise.all(rule.includeAny.map(market => source(city, market)))).flat()
-      : await source(city, rule.market);
-    return selectAdInventory(stock, rule);
-  };
+  const read = (rule: AdInventoryRule) => readAdInventory(rule, page.city, source);
   const [markets, own, inventories, mapStock] = await Promise.all([
     preview ? fetchMicromarkets(signal) : getMicromarkets(),
     read(page.inventory),
