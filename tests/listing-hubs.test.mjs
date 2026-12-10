@@ -35,7 +35,8 @@ const { outputFiles } = await build({
   plugins: [{ name: 'isolate-hub-template', setup(b) {
     b.onResolve({ filter: /^\.\/Listings$/ }, args => args.importer.endsWith('LocationListings.tsx') ? { path: 'listings', namespace: 'fixture' } : undefined);
     b.onLoad({ filter: /.*/, namespace: 'fixture' }, args => ({
-      contents: 'export const ListingsView = ({header,content,head,initialData}) => <>{head({...initialData,search:"",pagination:{...initialData.pagination,totalItems:initialData.visibleTotal??initialData.pagination.totalItems}})}{header}{content}</>;',
+      contents: 'const view = { firstPage: true }; const slot = value => typeof value === "function" ? value(view) : value;'
+        + 'export const ListingsView = ({header,content,head,initialData}) => <>{head({...initialData,...view,search:"",pagination:{...initialData.pagination,totalItems:initialData.visibleTotal??initialData.pagination.totalItems}})}{slot(header)}{slot(content)}</>;',
       loader: 'tsx', resolveDir: root,
     }));
   } }],
@@ -125,20 +126,29 @@ test('all 187 supplied aliases find their eligible page, including state/city du
   const catalogue = createLocationCatalogue(source);
   let count = 0;
   for (const hub of listingHubs) for (const alias of hub.alternateNames) {
-    assert.ok(searchLocations(catalogue, alias).some(place => place.href === hub.path), `${alias}: ${hub.path}`);
+    // A merged hub's aliases find the page that replaced it.
+    const href = listingHubRedirect(hub.path) ?? hub.path;
+    assert.ok(searchLocations(catalogue, alias).some(place => place.href === href), `${alias}: ${href}`);
     count++;
   }
   assert.equal(count, 187);
   assert.ok(searchLocations(catalogue, 'Secunderabad').some(p => p.href === '/listings/city/hyderabad/secunderabad'));
   assert.ok(searchLocations(catalogue, 'Sikandarabad').some(p => p.href === '/listings/city/hyderabad/secunderabad'));
   assert.equal(searchLocations(catalogue, 'Madras').length, 0);
+  // Retired duplicates are not offered, and their names lead to the survivor.
+  assert.ok(!searchLocations(catalogue, 'Delhi').some(p => p.href === '/listings/state/delhi'));
+  assert.ok(searchLocations(catalogue, 'New Delhi').some(p => p.href === '/listings/city/delhi'));
+  assert.ok(searchLocations(catalogue, 'Goa').some(p => p.href === '/listings/state/goa'));
+  assert.ok(!searchLocations(catalogue, 'Goa').some(p => p.href === '/listings/city/goa'));
+  assert.equal(searchLocations(catalogue, 'peb').length, 0);
 });
 
 test('every approved merge and the Secunderabad rename is a direct HTTP 301 preserving query strings', async () => {
   const config = JSON.parse(await fs.readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
   const redirects = JSON.parse(await fs.readFile(new URL('../src/data/listingHubRedirects.json', import.meta.url), 'utf8'));
   const resolver = createStaticRouting(config, async path => path.endsWith('/secunderabad/1') ? path : null);
-  assert.equal(Object.keys(redirects).length, 25);
+  // 25 locality merges and renames, plus the Goa, Chandigarh and Delhi duplicates (9 Dec 2026).
+  assert.equal(Object.keys(redirects).length, 33);
   for (const [old, destination] of Object.entries(redirects)) {
     assert.ok(!redirects[destination]);
     const response = await resolver(new URL(`https://wareongo.com${old}?utm_source=test`));

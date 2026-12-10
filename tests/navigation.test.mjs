@@ -41,8 +41,9 @@ const { createLocationCatalogue, featuredLocations, searchLocations, locationCat
 
 const place = (canonical, slug, count = 3) => ({ canonical, slug, count });
 const fixture = () => createLocationCatalogue({ cityMinListings: 3,
-  states: [place('Delhi', 'delhi'), place('Karnataka', 'karnataka'), place('Empty', 'empty', 0)],
-  cities: [place('Delhi', 'delhi'), place('Bengaluru', 'bengaluru'), place('Thin', 'thin', 2),
+  // Delhi's state page is retired into its city page (listingHubRedirects.json).
+  states: [place('Delhi', 'delhi'), place('Karnataka', 'karnataka'), place('Puducherry', 'puducherry'), place('Empty', 'empty', 0)],
+  cities: [place('Delhi', 'delhi'), place('Puducherry', 'puducherry'), place('Bengaluru', 'bengaluru'), place('Thin', 'thin', 2),
     place('Bengaluru', 'bengaluru'), place('Bad', '../bad'), place('No count', 'no-count', NaN),
     place('Chhatrapati Sambhajinagar / Aurangabad', 'chhatrapati-sambhajinagar--aurangabad'), place('Aurangabad', 'aurangabad')],
   micromarkets: [
@@ -54,7 +55,7 @@ const fixture = () => createLocationCatalogue({ cityMinListings: 3,
 });
 
 test('catalogue advertises exactly the existing generated locations and city threshold', () => {
-  assert.equal(locationCatalogue.states.length, STATES.filter(p => p.count > 0).length);
+  assert.equal(locationCatalogue.states.length, STATES.filter(p => p.count > 0 && !retiredHubs[`/listings/state/${p.slug}`]).length);
   assert.equal(locationCatalogue.cities.length, CITIES.filter(p => p.count >= CITY_MIN_LISTINGS && !retiredHubs[`/listings/city/${p.slug}`]).length);
   assert.equal(locationCatalogue.micromarkets.length, MICROMARKETS.filter(p => !retiredHubs[`/listings/city/${p.citySlug}/${p.slug}`]).length);
   const all = Object.values(locationCatalogue).flat();
@@ -65,8 +66,10 @@ test('catalogue advertises exactly the existing generated locations and city thr
 
 test('cities, states and same-named markets keep distinct destinations', () => {
   const data = fixture();
-  assert.equal(data.states[0].href, '/listings/state/delhi');
+  assert.equal(data.states.find(p => p.label === 'Puducherry').href, '/listings/state/puducherry');
+  assert.equal(data.cities.find(p => p.label === 'Puducherry').href, '/listings/city/puducherry');
   assert.equal(data.cities.find(p => p.label === 'Delhi').href, '/listings/city/delhi');
+  assert.ok(!data.states.some(p => p.href === '/listings/state/delhi'), 'retired duplicate is not advertised');
   assert.deepEqual(data.micromarkets.map(p => p.href), [
     '/listings/city/bengaluru/industrial-area', '/listings/city/delhi/industrial-area',
   ]);
@@ -74,7 +77,7 @@ test('cities, states and same-named markets keep distinct destinations', () => {
 
 test('thin inventory, duplicate records, invalid paths, reserved types and orphan markets are omitted', () => {
   const data = fixture();
-  assert.deepEqual(data.cities.map(p => p.slug), ['aurangabad', 'bengaluru', 'delhi']);
+  assert.deepEqual(data.cities.map(p => p.slug), ['aurangabad', 'bengaluru', 'delhi', 'puducherry']);
   assert.equal(data.states.length, 2);
   assert.equal(data.micromarkets.length, 2);
 });
@@ -100,7 +103,9 @@ test('search supports aliases, case, punctuation, parent city and multiple words
   assert.equal(searchLocations(data, 'indústrial', 'micromarkets').length, 2);
   assert.equal(searchLocations(data, 'unmatched query').length, 0);
   assert.equal(searchLocations(data, '  ').length, Object.values(data).flat().length);
-  assert.equal(searchLocations(data, 'delhi').length, 3, 'cross-category search is ready for a future header control');
+  assert.equal(searchLocations(data, 'puducherry').length, 2, 'cross-category search is ready for a future header control');
+  // The retired Delhi state page is gone; "Delhi" finds the surviving city page and its locality.
+  assert.deepEqual(searchLocations(data, 'delhi').map(p => p.href), ['/listings/city/delhi', '/listings/city/delhi/industrial-area']);
 });
 
 const market = { name: 'Kompally', slug: 'kompally', parentCity: 'Hyderabad', citySlug: 'hyderabad',

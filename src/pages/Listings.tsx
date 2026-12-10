@@ -11,6 +11,7 @@ import ListingFilterChips from '@/components/ListingFilterChips';
 import ListingFilters from '@/components/ListingFilters';
 import ListingsHeader from '@/components/ListingsHeader';
 import ListingPageBreak, { ListingBreaksProvider } from '@/components/ListingPageBreak';
+import PageNumberLinks, { type PageLinkDirection } from '@/components/PageNumberLinks';
 import { listingBreakPositions, useListingColumns } from '@/lib/listingBreaks';
 import { useListingsPrefetch } from '@/hooks/useListingsPrefetch';
 import { useInfiniteListings } from '@/hooks/useInfiniteListings';
@@ -37,12 +38,19 @@ const analyticsFilters = (filters: WarehouseFilters) => {
     max_sqft: api.maxSpace as number | undefined, filter_count: Object.keys(api).filter(key => key !== 'locationMatch').length };
 };
 
-export function ListingsView({ initialData, preset = DEFAULT_FILTERS, header, head, content, listId = 'all_warehouses' }: {
+/** Whether this document or navigation began on page one: editorial copy belongs there only. */
+export type ListingViewState = { firstPage: boolean };
+type ListingSlot = ReactNode | ((view: ListingViewState) => ReactNode);
+
+export function ListingsView({ initialData, preset = DEFAULT_FILTERS, header, head, content, afterResults, listId = 'all_warehouses' }: {
   initialData: ListingsLoaderData | null;
   preset?: WarehouseFilters;
-  header?: ReactNode;
-  content?: ReactNode;
-  head?: ReactNode | ((results: Pick<ListingsLoaderData, 'warehouses' | 'pagination'> & { search: string }) => ReactNode);
+  header?: ListingSlot;
+  /** Pass a function to render per page, e.g. page-one-only editorial copy. */
+  content?: ListingSlot;
+  /** Directly below the results and their page links. */
+  afterResults?: ListingSlot;
+  head?: ReactNode | ((results: Pick<ListingsLoaderData, 'warehouses' | 'pagination'> & { search: string } & ListingViewState) => ReactNode);
   listId?: string;
 }) {
   const { searchParams, setSearchParams, hrefFor, hydrated } = useListingSearch(preset, initialData?.seedSearch);
@@ -136,6 +144,10 @@ export function ListingsView({ initialData, preset = DEFAULT_FILTERS, header, he
     pageSize,
   };
   const tailPage = lastPage?.pagination.currentPage ?? currentPage;
+  // The page this feed started from, not the one scrolled to: scrolling page
+  // one's feed into page three must not remove page one's editorial content.
+  const view: ListingViewState = { firstPage: startPage === 1 };
+  const slot = (value: ListingSlot | undefined) => typeof value === 'function' ? value(view) : value;
   const pagerRef = useListingsPrefetch({
     page: tailPage, activePage: isFetchingNextPage ? tailPage + 1 : tailPage,
     pageSize, filters: apiFilters, totalPages: pagination.totalPages,
@@ -180,6 +192,13 @@ export function ListingsView({ initialData, preset = DEFAULT_FILTERS, header, he
     action.current = { search: normalizedSearch, trigger: resultTrigger };
     setSearchParams(new URLSearchParams(normalizedSearch), { replace: true });
   }, [hydrated, normalizedSearch, searchParams, setSearchParams, resultTrigger, hrefFor, location]);
+
+  const openPage = (page: number, direction: PageLinkDirection) => {
+    scrollAfterPaging.current = { page, pageSize };
+    trackEvent('listings_paginate', { list_id: listId, page_size: pageSize,
+      from_page: tailPage, to_page: page, direction, trigger: 'page_link' });
+    changeSearch(writeListingSearch(searchParams, { ...state, page }), 'page_link');
+  };
 
   const handleFilterChange = <K extends keyof WarehouseFilters,>(key: K, value: WarehouseFilters[K]) => {
     setDraft({ key: filterKey, filters: changeListingFilter(filters, key, value) });
@@ -239,7 +258,7 @@ export function ListingsView({ initialData, preset = DEFAULT_FILTERS, header, he
         {firstPhoto && <link rel="preload" as="image" href={firstPhoto} fetchPriority="high" />}
       </Head>
       {(typeof head === 'function' ? head({ warehouses: loadingResults || isLoadingError ? [] : visiblePage?.warehouses ?? [],
-        pagination, search: searchParams.toString() }) : head) ?? <PageHead
+        pagination, search: searchParams.toString(), ...view }) : head) ?? <PageHead
         title="Warehouse & Godown for Rent in India | Verified Listings | WareOnGo"
         description={`Find warehouse & godown space for rent across India, ${verifiedWarehousesLabel} verified listings with transparent pricing. Get custom options, expert guidance & site visit within 48 hours.`}
         path="/listings"
@@ -249,7 +268,7 @@ export function ListingsView({ initialData, preset = DEFAULT_FILTERS, header, he
       <main className="flex-grow bg-wareongo-ivory">
         <div className="section-container page-content">
           <ListingsHeader
-            heading={header}
+            heading={slot(header)}
             showFilters={showFilters}
             active={hasActiveFilters()}
             filterButtonRef={filterButtonRef}
@@ -392,12 +411,16 @@ export function ListingsView({ initialData, preset = DEFAULT_FILTERS, header, he
                       {isFetchNextPageError ? 'Retry loading warehouses' : 'Load more warehouses'}
                     </Link>
                   )}
+                  {/* Real links to every back page, in the HTML: "Load more" stays a script action. */}
+                  {!loadingResults && <PageNumberLinks currentPage={tailPage} totalPages={pagination.totalPages}
+                    hrefForPage={page => hrefFor(writeListingSearch(searchParams, { ...state, page }))} onNavigate={openPage} />}
                 </div>
                 {isFetchingNextPage && <WarehouseGridSkeleton count={Math.min(pageSize, Math.max(1, pagination.totalItems - tailPage * pageSize))} />}
               </div>
             )}
           </section>
-          {content}
+          {slot(afterResults)}
+          {slot(content)}
         </div>
       </main>
 

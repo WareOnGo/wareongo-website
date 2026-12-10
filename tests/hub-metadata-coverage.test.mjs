@@ -22,6 +22,18 @@ test('expected coverage includes thin cities, states, construction variants and 
     '/listings/city/bengaluru/industrial-area', '/listings/city/hyderabad/industrial-area'].sort());
 });
 
+test('merged hubs and their type pages are not expected to be built', () => {
+  const geography = {
+    CITIES: [{ slug: 'goa' }, { slug: 'delhi' }], STATES: [{ slug: 'goa' }, { slug: 'delhi' }],
+    CITIES_BY_TYPE: { PEB: [{ slug: 'goa' }, { slug: 'delhi' }], RCC: [] }, STATES_BY_TYPE: { PEB: [{ slug: 'delhi' }], RCC: [] },
+    MICROMARKETS: [{ citySlug: 'delhi', slug: 'bamnoli' }],
+  };
+  const redirects = { '/listings/city/goa': '/listings/state/goa', '/listings/city/goa/peb': '/listings/state/goa',
+    '/listings/state/delhi': '/listings/city/delhi', '/listings/state/delhi/peb': '/listings/city/delhi/peb' };
+  assert.deepEqual(hubPathsFromGeography(geography, redirects), ['/listings/city/delhi', '/listings/city/delhi/bamnoli',
+    '/listings/city/delhi/peb', '/listings/state/goa']);
+});
+
 test('complete hub coverage accepts unrelated non-hub routes without depending on order', () => {
   const report = { pages: [...pages].reverse().concat({ path: '/overview/delhi', totalPages: 4 }) };
   assert.deepEqual(assertHubCoverage(routes, { ...manifest, '/': 'home.json' }, report), [...pages].reverse());
@@ -62,7 +74,8 @@ test('the actual audit command rejects empty and truncated coverage before repor
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   for (const name of ['scripts/lib', 'src/data', 'src/lib', 'dist']) await fs.mkdir(path.join(directory, name), { recursive: true });
   await fs.symlink(path.join(repo, 'node_modules'), path.join(directory, 'node_modules'), 'dir');
-  for (const name of ['scripts/check-hub-metadata.mjs', 'scripts/lib/hub-metadata-coverage.mjs']) await fs.copyFile(path.join(repo, name), path.join(directory, name));
+  for (const name of ['scripts/check-hub-metadata.mjs', 'scripts/lib/hub-metadata-coverage.mjs', 'src/lib/listingRoutes.mjs']) await fs.copyFile(path.join(repo, name), path.join(directory, name));
+  await fs.writeFile(path.join(directory, 'src/data/listingHubRedirects.json'), '{}');
   await fs.writeFile(path.join(directory, 'src/data/locationPages.ts'), 'export const getLocationPageContent = () => undefined;');
   await fs.writeFile(path.join(directory, 'src/data/micromarkets.ts'), 'export const getMicromarketContent = () => undefined;');
   await fs.writeFile(path.join(directory, 'src/data/listingHubs.ts'), 'export const getListingHubCopy = () => undefined; export const fillListingCount = text => text;');

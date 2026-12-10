@@ -9,6 +9,8 @@ interface PageHeadProps {
   title: string;
   description: string;
   path: string;
+  /** A different page's path for rel=canonical (no pagination is appended). */
+  canonical?: string | null;
   image?: string;
   noindex?: boolean;
   /** OG type — defaults to "website". Use "article" for case studies / blog-style pages. */
@@ -18,12 +20,12 @@ interface PageHeadProps {
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-const PageHead = ({ title, description, path, image, noindex, ogType = 'website', children }: PageHeadProps) => {
+const PageHead = ({ title, description, path, canonical, image, noindex, ogType = 'website', children }: PageHeadProps) => {
   const location = useLocation();
   useBrowserLayoutEffect(() => { recordAnalyticsPage(title); }, [title, location.pathname, location.search]);
   const catalogue = /^(\/listings(?:\/|$)|\/overview\/)/.test(path)
     ? catalogueSeo(path, location.search) : { path, noindex: false };
-  const url = `${SITE_URL}${catalogue.path}`;
+  const url = `${SITE_URL}${canonical ?? catalogue.path}`;
   const ogImage = image ?? `${SITE_URL}/og-image.jpg`;
   return (
     <Head>

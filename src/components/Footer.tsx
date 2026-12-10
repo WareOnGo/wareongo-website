@@ -7,12 +7,11 @@ import { getServiceBySlug } from '@/data/servicePages';
 import {
   CITIES,
   STATES,
-  CITIES_BY_TYPE,
-  STATES_BY_TYPE,
   MICROMARKETS,
   CITY_MIN_LISTINGS,
   type LocationSummary,
 } from '@/data/locations.generated';
+import { isRetiredListingHub } from '@/lib/listingHubRedirect';
 
 // Footer link curation — concentrate link equity on (a) cities already surfacing
 // in Search Console impressions and (b) deepest-inventory markets, instead of
@@ -22,7 +21,8 @@ const FOOTER_CITY_SLUGS = new Set([
   'bengaluru', 'gurugram', 'hyderabad', 'hosur', 'kolkata', 'ghaziabad',
   'ahmedabad', 'patna', 'noida', 'greater-noida', 'delhi',
   // Surfacing in Search Console impressions (as of June 2026).
-  'mumbai', 'pune', 'chennai', 'goa', 'indore', 'okhla', 'kanpur',
+  // Goa is covered by its state page: /listings/city/goa redirects there.
+  'mumbai', 'pune', 'chennai', 'indore', 'okhla', 'kanpur',
   'jaipur', 'surat', 'aurangabad', 'guwahati', 'raipur', 'varanasi', 'kochi',
 ]);
 
@@ -34,8 +34,6 @@ const FOOTER_CITY_SLUGS = new Set([
 const listedCitySlugs = new Set(
   CITIES.filter((c) => c.count >= CITY_MIN_LISTINGS).map((c) => c.slug),
 );
-// Gated on the city's total inventory, not the per-type count in CITIES_BY_TYPE
-// — a listed city's PEB split stays linked even if only one listing is PEB.
 const curateCities = (items: LocationSummary[]) =>
   items.filter((c) => FOOTER_CITY_SLUGS.has(c.slug) && listedCitySlugs.has(c.slug));
 
@@ -45,7 +43,7 @@ interface LocationLinkGridProps<T extends LocationSummary = LocationSummary> {
   items: T[];
   /** Appended to each link's href (e.g. "/peb"). Leading slash required. */
   pathSuffix?: string;
-  /** Prepended to each visible label (e.g. "PEB "). Trailing space if needed. */
+  /** Prepended to each visible label. Trailing space if needed. */
   labelPrefix?: string;
   /** Overrides the basePath/pathSuffix href, for items that don't share one base. */
   hrefFor?: (loc: T) => string;
@@ -59,21 +57,24 @@ const LocationLinkGrid = <T extends LocationSummary>({
   labelPrefix = '',
   hrefFor,
 }: LocationLinkGridProps<T>) => {
-  if (items.length === 0) return null;
+  const href = (loc: T) => hrefFor ? hrefFor(loc) : `${basePath}/${loc.slug}${pathSuffix}`;
+  // A merged hub only redirects; its surviving page has its own entry.
+  const live = items.filter((loc) => !isRetiredListingHub(href(loc)));
+  if (live.length === 0) return null;
   return (
     <div>
       <h3 className="ui-eyebrow text-ui-line mb-3">{heading}</h3>
       <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-2 text-sm">
-        {items.map((loc) => {
-          const href = hrefFor ? hrefFor(loc) : `${basePath}/${loc.slug}${pathSuffix}`;
+        {live.map((loc) => {
+          const path = href(loc);
           const label = `${labelPrefix}Spaces in ${loc.canonical}`;
           return (
             <li key={`${loc.slug}${pathSuffix}`} className="min-w-0">
               <Link
-                to={href}
+                to={path}
                 title={label}
                 onClick={() =>
-                  trackEvent('nav_click', { label, destination: href, position: 'footer' })
+                  trackEvent('nav_click', { label, destination: path, position: 'footer' })
                 }
                 className="block truncate text-ui-line hover:text-ui-surface transition-colors"
               >
@@ -117,34 +118,8 @@ const ExploreSpacesSection = () => {
           hrefFor={(m) => `/listings/city/${m.citySlug}/${m.slug}`}
         />
         <LocationLinkGrid heading="By State" basePath="/listings/state" items={STATES} />
-        <LocationLinkGrid
-          heading="PEB · By City"
-          basePath="/listings/city"
-          items={curateCities(CITIES_BY_TYPE.PEB)}
-          pathSuffix="/peb"
-          labelPrefix="PEB "
-        />
-        <LocationLinkGrid
-          heading="RCC · By City"
-          basePath="/listings/city"
-          items={curateCities(CITIES_BY_TYPE.RCC)}
-          pathSuffix="/rcc"
-          labelPrefix="RCC "
-        />
-        <LocationLinkGrid
-          heading="PEB · By State"
-          basePath="/listings/state"
-          items={STATES_BY_TYPE.PEB}
-          pathSuffix="/peb"
-          labelPrefix="PEB "
-        />
-        <LocationLinkGrid
-          heading="RCC · By State"
-          basePath="/listings/state"
-          items={STATES_BY_TYPE.RCC}
-          pathSuffix="/rcc"
-          labelPrefix="RCC "
-        />
+        {/* No PEB/RCC groups: those pages name their place page as canonical,
+            so linking them from every page would send Google the opposite signal. */}
       </div>
     </div>
   );

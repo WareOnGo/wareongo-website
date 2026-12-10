@@ -23,5 +23,13 @@
   "/listings/city/hyderabad/ramoji-film-city": "/listings/city/hyderabad/pedda-ambarpet",
   "/listings/city/patna/sampatchek": "/listings/city/patna/mehdiganj",
   "/listings/city/hyderabad/sikandarabad": "/listings/city/hyderabad/secunderabad",
-  "/listings/city/chhatrapati-sambhajinagar--aurangabad": "/listings/city/aurangabad"
+  "/listings/city/chhatrapati-sambhajinagar--aurangabad": "/listings/city/aurangabad",
+  "/listings/city/goa": "/listings/state/goa",
+  "/listings/city/goa/peb": "/listings/state/goa",
+  "/listings/city/goa/rcc": "/listings/state/goa",
+  "/listings/state/chandigarh": "/listings/city/chandigarh",
+  "/listings/state/chandigarh/rcc": "/listings/city/chandigarh",
+  "/listings/state/delhi": "/listings/city/delhi",
+  "/listings/state/delhi/peb": "/listings/city/delhi/peb",
+  "/listings/state/delhi/rcc": "/listings/city/delhi/rcc"
 }

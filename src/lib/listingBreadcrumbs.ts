@@ -6,12 +6,21 @@ type Place = Pick<LocationStats, 'name' | 'slug' | 'stateSlug' | 'listingIds'>;
 type Market = Pick<Micromarket, 'name' | 'slug' | 'citySlug' | 'stateSlug' | 'listingIds' | 'listings' | 'hasPage'>;
 type Route = { canonical: string; slug: string; count: number };
 
-/** Only link inventory routes enumerated by the listing loaders. */
+/**
+ * Only link inventory routes enumerated by the listing loaders. `finalPath`
+ * maps a merged hub to the page it redirects to, so a crumb never links
+ * through a redirect; a crumb that lands on another crumb's page, or on the
+ * page itself, is dropped (Delhi state into Delhi city, Goa city into Goa state).
+ */
 export function createListingBreadcrumbs(
   locations: { cities: Place[]; states: Place[] },
   markets: Market[],
   routes: { cities: Route[]; states: Route[] },
+  finalPath: (path: string) => string = path => path,
 ) {
+  const settle = (items: BreadcrumbItem[], self?: string): BreadcrumbItem[] => items
+    .map(item => item.path ? { ...item, path: finalPath(item.path) } : item)
+    .filter((item, index, all) => item.path !== self && all.findIndex(other => other.path === item.path) === index);
   const cities = new Map(routes.cities.filter(p => p.count > 0).map(p => [p.slug, p]));
   const states = new Map(routes.states.filter(p => p.count > 0).map(p => [p.slug, p]));
   // The API validates the outer arrays, but a partial/older response can still
@@ -57,14 +66,14 @@ export function createListingBreadcrumbs(
 
   return {
     city(slug: string): BreadcrumbItem[] {
-      return stateItem(cityMetadata.get(slug)?.stateSlug);
+      return settle(stateItem(cityMetadata.get(slug)?.stateSlug), finalPath(`/listings/city/${slug}`));
     },
     micromarket(citySlug: string, slug: string, name: string): BreadcrumbItem[] {
       const market = validMarkets.find(m => m.citySlug === citySlug && m.slug === slug);
-      return [
+      return settle([
         ...stateItem(market?.stateSlug ?? cityMetadata.get(citySlug)?.stateSlug),
         ...(cities.get(citySlug)?.canonical === name ? [] : cityItem(citySlug)),
-      ];
+      ], finalPath(`/listings/city/${citySlug}/${slug}`));
     },
     warehouse(id: number): BreadcrumbItem[] {
       const state = stateByListing.get(id);
@@ -75,12 +84,31 @@ export function createListingBreadcrumbs(
       const market = matchingCity ? (marketsByListing.get(id) ?? [])
         .filter(m => m.citySlug === matchingCity.slug && (!state || !m.stateSlug || m.stateSlug === state.slug))
         .sort((a, b) => b.listings - a.listings || a.slug.localeCompare(b.slug))[0] : undefined;
-      return [
+      return settle([
         ...stateItem(state?.slug ?? matchingCity?.stateSlug),
         ...(matchingCity ? cityItem(matchingCity.slug) : []),
         ...(market && market.name !== cities.get(matchingCity!.slug)?.canonical
           ? [{ label: market.name, path: `/listings/city/${market.citySlug}/${market.slug}` }] : []),
-      ];
+      ]);
     },
   };
+}
+
+const MICROMARKET_PATH = /^\/listings\/city\/[^/]+\/[^/]+$/;
+const CITY_PATH = /^\/listings\/city\/[^/]+$/;
+const STATE_PATH = /^\/listings\/state\/[^/]+$/;
+
+/**
+ * The warehouse page's links into its listing hubs, from its verified crumbs:
+ * its micromarket, then its city (its state when the city has no page of its
+ * own, e.g. Goa). Text names the destination; crumbs already skip redirects.
+ */
+export function warehouseHubLinks(ancestors: BreadcrumbItem[] = []): { label: string; path: string }[] {
+  const find = (pattern: RegExp) => ancestors.find(item => item.path && pattern.test(item.path));
+  const market = find(MICROMARKET_PATH);
+  const place = find(CITY_PATH) ?? find(STATE_PATH);
+  return [
+    ...(market ? [{ label: `More warehouses in ${market.label} →`, path: market.path! }] : []),
+    ...(place ? [{ label: `All warehouses in ${place.label} →`, path: place.path! }] : []),
+  ];
 }

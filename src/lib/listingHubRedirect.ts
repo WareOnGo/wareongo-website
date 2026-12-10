@@ -1,10 +1,14 @@
 import redirects from '@/data/listingHubRedirects.json';
+import { hubRedirectTarget } from '@/lib/listingRoutes.mjs';
 
 const targets: Record<string, string> = redirects;
 
 export function listingHubRedirect(path: string, search = ''): string | undefined {
-  const target = targets[path];
-  if (target) return target + search;
-  const cityPath = path.split('/').slice(0, 4).join('/');
-  return targets[cityPath] ? targets[cityPath] + path.slice(cityPath.length) + search : undefined;
+  return hubRedirectTarget(targets, path, search);
 }
+
+/** A merged hub permanently redirects; nothing should build, list or link it. */
+export const isRetiredListingHub = (path: string) => listingHubRedirect(path) !== undefined;
+
+/** Link straight to the page a retired hub now redirects to. */
+export const finalListingPath = (path: string) => listingHubRedirect(path) ?? path;

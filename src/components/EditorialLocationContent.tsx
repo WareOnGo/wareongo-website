@@ -14,6 +14,7 @@ import { CHIP, EYEBROW, PANEL, PROSE, SECTION_GAP, SECTION_RULE } from '@/compon
 import { blogSummaries as blogs } from '@/data/blogSummaries';
 import { specRowsFor } from '@/lib/micromarketStats';
 import type { EditorialLocationContentData } from '@/loaders/locationLoader';
+import { finalListingPath } from '@/lib/listingHubRedirect';
 
 /** Published editorial body, shared by overview pages and the listing footer. */
 export default function EditorialLocationContent({ data, inventory, embedded = false }: {
@@ -22,7 +23,8 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
   embedded?: boolean;
 }) {
   const { content, stats, editorial } = data;
-  const peers = data.peers ?? [];
+  // Backend comparison links can name a merged hub; link its surviving page instead.
+  const peers = (data.peers ?? []).map((p) => p.path ? { ...p, path: finalListingPath(p.path) } : p);
   const { name, place, scope } = editorial;
   const isCity = scope === 'city';
   const isState = scope === 'state';
@@ -62,9 +64,11 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
   ];
   const indexOf = (id: string) => numbered.indexOf(id) + 1;
 
-  const siblings = city?.nearbyCities ?? state?.nearbyStates ?? peers.filter((p) => !p.isSelf);
-  // The state's list in order, less the cities outside our listings.
-  const cityLinks = stateCities.flatMap(({ name, path }) => path ? [{ name, path }] : []);
+  const siblings = (city?.nearbyCities ?? state?.nearbyStates ?? peers.filter((p) => !p.isSelf))
+    .map((s) => ({ ...s, path: finalListingPath(s.path) }))
+    .filter((s, i, all) => s.path !== editorial.listingPath && all.findIndex((o) => o.path === s.path) === i);
+  // Every city with a listing page, linked to that page; the cards above keep their overview links.
+  const cityLinks = state?.listingCities ?? [];
   const relatedBlogs = content.relatedBlogs
     .map((s) => blogs.find((b) => b.slug === s))
     .filter((b): b is NonNullable<typeof b> => Boolean(b));
@@ -226,11 +230,11 @@ export default function EditorialLocationContent({ data, inventory, embedded = f
             )}
             {cityLinks.length > 0 && (
               <div className="sm:flex sm:gap-6">
-                <dt className={`mb-2 min-w-[9rem] ${EYEBROW} text-wareongo-slate sm:mb-0`}>Cities</dt>
+                <dt className={`mb-2 min-w-[9rem] ${EYEBROW} text-wareongo-slate sm:mb-0`}>Warehouses by city</dt>
                 <dd className="flex flex-wrap gap-2">
                   {cityLinks.map((c) => (
                     <Link key={c.path} to={c.path} className={`inline-flex items-center gap-1.5 ${CHIP} px-3 py-1.5 text-wareongo-blue hover:bg-ui-tint`}>
-                      {c.name}
+                      {c.name}<span className="text-xs tabular-nums text-wareongo-slate">{c.listings}</span>
                     </Link>
                   ))}
                 </dd>

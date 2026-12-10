@@ -13,6 +13,7 @@ import {
   CITY_MIN_LISTINGS,
 } from './lib/locations.mjs';
 import { fetchBlogs } from './lib/api.mjs';
+import { HELD_TYPE_PAGES, hubRedirectTarget } from '../src/lib/listingRoutes.mjs';
 
 const SITE_URL = 'https://wareongo.com';
 const today = new Date().toISOString().slice(0, 10);
@@ -96,6 +97,23 @@ export function warehouseUrlEntry(loc, photos, updatedAt) {
   </url>`;
 }
 
+/**
+ * Listing hub URLs to advertise, with their priorities. Merged hubs only
+ * redirect, so they are left out. PEB/RCC pages name their place page as
+ * canonical, so only the held ones (their own canonical) are listed.
+ */
+export function listingSitemapPaths({ cities, micromarkets, states, cityTypeCombos, stateTypeCombos }, redirects) {
+  const typePath = (kind) => (c) => `/listings/${kind}/${c.location.slug}/${c.warehouseType.toLowerCase()}`;
+  const entries = [
+    ...cities.map((c) => [`/listings/city/${c.slug}`, '0.8']),
+    ...micromarkets.map((m) => [micromarketPath(m), '0.8']),
+    ...states.map((s) => [`/listings/state/${s.slug}`, '0.7']),
+    ...cityTypeCombos.map(typePath('city')).filter((path) => HELD_TYPE_PAGES.includes(path)).map((path) => [path, '0.7']),
+    ...stateTypeCombos.map(typePath('state')).filter((path) => HELD_TYPE_PAGES.includes(path)).map((path) => [path, '0.6']),
+  ];
+  return entries.filter(([path]) => !hubRedirectTarget(redirects, path)).map(([path, priority]) => ({ path, priority }));
+}
+
 async function flatten404() {
   // Vercel auto-serves dist/404.html with HTTP 404 for unmatched paths.
   // vite-react-ssg writes nested dist/404/index.html — copy to a flat file too.
@@ -135,6 +153,9 @@ async function main() {
   // Micromarkets are unaffected: PARENT_CITY_MIN_LISTINGS (6) already exceeds
   // the city threshold, so every parent city here is a listed one.
   const micromarkets = await summarizeMicromarkets();
+  const hubRedirects = JSON.parse(await fs.readFile(new URL('../src/data/listingHubRedirects.json', import.meta.url), 'utf8'));
+  const listingPaths = listingSitemapPaths({ cities, micromarkets, states, cityTypeCombos, stateTypeCombos }, hubRedirects);
+  const heldTypePages = listingPaths.filter(({ path: listing }) => /\/(peb|rcc)$/.test(listing)).length;
   // Overview pages are noindex and excluded from the sitemap. Still validate
   // their emitted HTML so a loader error cannot silently reach production.
   let overviewCount = 0;
@@ -185,15 +206,7 @@ async function main() {
     urlEntry('/blogs', 'monthly', '0.6'),
     ...blogSlugs.map((slug) => urlEntry(`/blogs/${slug}`, 'monthly', '0.6')),
     ...servicePaths.sort().map(service => urlEntry(service, 'monthly', '0.7')),
-    ...cities.map((c) => urlEntry(`/listings/city/${c.slug}`, 'weekly', '0.8')),
-    ...micromarkets.map((m) => urlEntry(micromarketPath(m), 'weekly', '0.8')),
-    ...states.map((s) => urlEntry(`/listings/state/${s.slug}`, 'weekly', '0.7')),
-    ...cityTypeCombos.map((c) =>
-      urlEntry(`/listings/city/${c.location.slug}/${c.warehouseType.toLowerCase()}`, 'weekly', '0.7'),
-    ),
-    ...stateTypeCombos.map((c) =>
-      urlEntry(`/listings/state/${c.location.slug}/${c.warehouseType.toLowerCase()}`, 'weekly', '0.6'),
-    ),
+    ...listingPaths.map(({ path: listing, priority }) => urlEntry(listing, 'weekly', priority)),
     ...warehouseEntries,
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -204,7 +217,7 @@ ${entries.join('\n')}
   const outPath = path.join('dist', 'sitemap.xml');
   await fs.writeFile(outPath, xml, 'utf8');
   console.log(
-    `[sitemap] wrote ${outPath} — ${entries.length} URLs (${warehouseEntries.length} warehouses w/ ${totalImages} images, ${cities.length} cities, ${states.length} states, ${cityTypeCombos.length} city×type, ${stateTypeCombos.length} state×type, ${micromarkets.length} micromarkets); excluded ${overviewCount} noindex overviews and ${warehouses.length - indexedWarehouses.length} noindex warehouses`,
+    `[sitemap] wrote ${outPath} — ${entries.length} URLs (${warehouseEntries.length} warehouses w/ ${totalImages} images, ${listingPaths.length} listing hubs incl. ${heldTypePages} held PEB/RCC pages); excluded ${overviewCount} noindex overviews, ${warehouses.length - indexedWarehouses.length} noindex warehouses, ${cityTypeCombos.length + stateTypeCombos.length - heldTypePages} PEB/RCC pages that name their place page as canonical, and merged hubs`,
   );
   console.log(
     `[sitemap] delisted ${allCities.length - cities.length} of ${allCities.length} cities with <${CITY_MIN_LISTINGS} listings (pages still build and return 200): ${allCities

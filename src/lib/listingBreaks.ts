@@ -44,3 +44,54 @@ export function listingBreakMarkets(markets: Micromarket[], filters: WarehouseFi
 export function listingEnquiryLocation(filters: WarehouseFilters) {
   return [filters.micromarket?.replace(/-/g, ' '), filters.city, filters.state].filter(Boolean).join(', ');
 }
+
+/** One chip in the "Warehouses near {micromarket}" block. */
+export interface NearbyPlace { name: string; path: string; listings: number }
+export interface NearbyMicromarkets { name: string; markets: NearbyPlace[]; city: NearbyPlace | null }
+
+type Point = { latitude?: number | null; longitude?: number | null };
+const inIndia = ({ latitude, longitude }: Point) => typeof latitude === 'number' && typeof longitude === 'number'
+  && latitude > 6 && latitude < 38 && longitude > 68 && longitude < 98;
+
+/** Mean pin of a market's listings with a usable map pin, or null without any. */
+export function listingCentroid(ids: number[], pins: Map<number, Point>): { latitude: number; longitude: number } | null {
+  const points = ids.flatMap(id => { const pin = pins.get(id); return pin && inIndia(pin) ? [pin as Required<Point>] : []; });
+  if (!points.length) return null;
+  return { latitude: points.reduce((sum, p) => sum + p.latitude, 0) / points.length,
+    longitude: points.reduce((sum, p) => sum + p.longitude, 0) / points.length };
+}
+
+const distanceKm = (a: { latitude: number; longitude: number }, b: { latitude: number; longitude: number }) => {
+  const rad = Math.PI / 180;
+  const h = Math.sin((b.latitude - a.latitude) * rad / 2) ** 2
+    + Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin((b.longitude - a.longitude) * rad / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+
+/** Chips before the closing "All of {City}" one: four, so every chip shows at the widest grid. */
+export const NEARBY_MARKET_LIMIT = 4;
+
+/**
+ * Other micromarket pages in the same city, nearest first by the mean pin of
+ * their listings; markets without pins follow, by listing count. `isLive`
+ * rejects merged or unbuilt pages.
+ */
+export function nearbyMicromarkets(
+  self: Pick<Micromarket, 'slug' | 'citySlug' | 'listingIds'>,
+  markets: Pick<Micromarket, 'name' | 'slug' | 'citySlug' | 'listingIds' | 'listings' | 'hasPage'>[],
+  pins: Map<number, Point>,
+  isLive: (path: string) => boolean = () => true,
+): NearbyPlace[] {
+  const origin = listingCentroid(self.listingIds ?? [], pins);
+  return markets
+    .filter(m => m.hasPage && m.citySlug === self.citySlug && m.slug !== self.slug && m.listings > 0
+      && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(m.slug) && !['peb', 'rcc'].includes(m.slug)
+      && isLive(`/listings/city/${m.citySlug}/${m.slug}`))
+    .map(m => {
+      const centre = origin && listingCentroid(m.listingIds ?? [], pins);
+      return { market: m, distance: origin && centre ? distanceKm(origin, centre) : Infinity };
+    })
+    .sort((a, b) => a.distance - b.distance || b.market.listings - a.market.listings || a.market.name.localeCompare(b.market.name))
+    .slice(0, NEARBY_MARKET_LIMIT)
+    .map(({ market }) => ({ name: market.name, path: `/listings/city/${market.citySlug}/${market.slug}`, listings: market.listings }));
+}

@@ -1,5 +1,5 @@
 import { redirect, type LoaderFunctionArgs } from 'react-router-dom';
-import { listingHubRedirect } from '@/lib/listingHubRedirect';
+import { finalListingPath, isRetiredListingHub, listingHubRedirect } from '@/lib/listingHubRedirect';
 import { warehouseAPI, transformWarehouseData, type Warehouse, type WarehouseInventory } from '@/services/warehouseAPI';
 import { getMicromarketContent, type MicromarketContent } from '@/data/micromarkets';
 import type { CmsPreviewContent } from '@/lib/cmsPreviewContent';
@@ -18,7 +18,8 @@ import { getLocationPageContent, locationPages, type LocationPageContent } from 
 import { getLocations, locationStats, locationOverviewPath, locationPath, type LocationKind, type LocationStats } from '@/services/locationsAPI';
 import { orderForDisplay } from '@/lib/warehouseCardData';
 import { bestTierOnePhoto, reportsQualityTiers } from '@/lib/warehouseImages';
-import { resolveStateCities } from '@/lib/stateCities';
+import { resolveStateCities, stateListingCities, type StateListingCity } from '@/lib/stateCities';
+import { nearbyMicromarkets, type NearbyMicromarkets } from '@/lib/listingBreaks';
 import {
   buildableMicromarkets,
   micromarketPath,
@@ -133,6 +134,8 @@ export interface LocationListingsLoaderData {
   overviewPath?: string;
   /** Kept for older page bundles and construction-type listing FAQs. */
   overviewFaqs?: EditorialContent['faqs'];
+  /** Micromarket pages: the "Warehouses near …" chips, resolved at build time. */
+  nearby?: NearbyMicromarkets;
 }
 
 /**
@@ -160,6 +163,8 @@ export interface StateOverviewData {
   cities: StateCity[];
   /** Names of the state's other cities with listing pages, busiest first. */
   otherCities: string[];
+  /** Every city with a live listing page, busiest first; absent in older loader data. */
+  listingCities?: StateListingCity[];
   /** Published neighbouring state overviews; null when the backend predates them. */
   nearbyStates: { name: string; slug: string; path: string }[] | null;
   /** The market figure when no image was uploaded: a listing photo not already on a city card. */
@@ -283,6 +288,7 @@ export function getListingBreadcrumbs(inventory: WarehouseInventory = 'published
           cities: cities.status === 'fulfilled' ? cities.value : [],
           states: states.status === 'fulfilled' ? states.value : [],
         },
+        finalListingPath,
       );
     })();
     breadcrumbCache.set(inventory, cached);
@@ -335,7 +341,7 @@ async function publishedLocationPath(kind: LocationKind, slug: string): Promise<
 }
 
 async function ancestor(kind: LocationKind, name: string, slug: string) {
-  return { label: name, path: await publishedLocationPath(kind, slug) ?? locationPath({ kind, slug }) };
+  return { label: name, path: await publishedLocationPath(kind, slug) ?? finalListingPath(locationPath({ kind, slug })) };
 }
 
 async function locationOverviewFor(kind: LocationKind, stateSlug: string, citySlug?: string, draft?: LocationPageContent): Promise<EditorialPageData | null> {
@@ -383,8 +389,10 @@ async function locationOverviewFor(kind: LocationKind, stateSlug: string, citySl
  * uploads or real listing photos from that place, and never one twice a page.
  */
 async function stateOverviewFor(state: LocationStats, content: LocationPageContent, all: Warehouse[]): Promise<StateOverviewData> {
-  const { cities, states } = await getLocations();
-  const { list, others } = resolveStateCities(content.stateCities, cities.filter(c => c.stateSlug === state.slug));
+  const [{ cities, states }, routes] = await Promise.all([getLocations(), summariesFor('city')]);
+  // A merged city (Goa) is not one of its state's cities any more: its page redirects to the state.
+  const inState = cities.filter(c => c.stateSlug === state.slug && !isRetiredListingHub(locationPath(c)));
+  const { list, others } = resolveStateCities(content.stateCities, inState);
   const used = new Set<string>();
   const rows = list.map(({ name, image, city }): StateCity => {
     if (image) used.add(image.url);
@@ -409,7 +417,8 @@ async function stateOverviewFor(state: LocationStats, content: LocationPageConte
     const path = target && getLocationPageContent('STATE', slug) ? locationOverviewPath(target) : null;
     return path ? [{ name, slug, path }] : [];
   }) ?? null;
-  return { cities: rows, otherCities: others.map(c => c.name), nearbyStates, marketImage };
+  return { cities: rows, otherCities: others.map(c => c.name), nearbyStates, marketImage,
+    listingCities: stateListingCities(inState, routes, finalListingPath) };
 }
 
 /** Listings by id: raw for their graded gallery, as cards for the grid's own order and size. */
@@ -474,7 +483,9 @@ export async function cityListingsLoader({ params, request }: LoaderFunctionArgs
   return loaderFor('city', params.city ?? '');
 }
 
-export async function stateListingsLoader({ params }: LoaderFunctionArgs) {
+export async function stateListingsLoader({ params, request }: LoaderFunctionArgs) {
+  const destination = listingHubRedirect(`/listings/state/${params.state}`, request ? new URL(request.url).search : '');
+  if (destination) return redirect(destination, 301);
   return loaderFor('state', params.state ?? '');
 }
 
@@ -492,18 +503,23 @@ export async function cityTypeListingsLoader({ params, request }: LoaderFunction
   return data ? seedLocationListings(data) : null;
 }
 
-export async function stateTypeListingsLoader({ params }: LoaderFunctionArgs) {
+export async function stateTypeListingsLoader({ params, request }: LoaderFunctionArgs) {
+  const destination = listingHubRedirect(`/listings/state/${params.state}/${params.type}`, request ? new URL(request.url).search : '');
+  if (destination) return redirect(destination, 301);
   return loaderFor('state', params.state ?? '', params.type ?? '');
 }
 
+// Merged hubs only redirect (vercel.json and the middleware); never build them.
+const published = (paths: string[]) => paths.filter((path) => !isRetiredListingHub(path));
+
 export async function cityStaticPaths(): Promise<string[]> {
   const cities = await summariesFor('city');
-  return cities.map((c) => `/listings/city/${c.slug}`);
+  return published(cities.map((c) => `/listings/city/${c.slug}`));
 }
 
 export async function stateStaticPaths(): Promise<string[]> {
   const states = await summariesFor('state');
-  return states.map((s) => `/listings/state/${s.slug}`);
+  return published(states.map((s) => `/listings/state/${s.slug}`));
 }
 
 // Generates only the city×type combos that actually have listings — skips empty pages.
@@ -521,7 +537,7 @@ async function locationTypeStaticPaths(type: 'city' | 'state'): Promise<string[]
       if (count > 0) paths.push(`/listings/${type}/${loc.slug}/${t.toLowerCase()}`);
     }
   }
-  return paths;
+  return published(paths);
 }
 
 // The city :sub slot serves both, so its static paths are the union.
@@ -566,6 +582,7 @@ async function micromarketLoader(
   const ids = new Set(match.listingIds);
   const all = await getAllWarehouses(inventory);
   const scoped = all.filter((w) => ids.has(w.id));
+  const cityRoute = (await summariesFor('city', inventory)).find((c) => c.slug === citySlug);
 
   const base: LocationListingsLoaderData = {
     type: 'micromarket',
@@ -575,6 +592,11 @@ async function micromarketLoader(
     typeCounts: countTypes(scoped),
     warehouses: scoped.map(transformWarehouseData),
     breadcrumbAncestors: (await getListingBreadcrumbs(inventory)).micromarket(citySlug, match.slug, match.name),
+    nearby: {
+      name: match.name,
+      markets: nearbyMicromarkets(match, micromarkets, new Map(all.map((w) => [w.id, w])), (path) => !isRetiredListingHub(path)),
+      city: cityRoute ? { name: cityRoute.canonical, path: finalListingPath(`/listings/city/${citySlug}`), listings: cityRoute.count } : null,
+    },
   };
 
   const content = getMicromarketContent(citySlug, match.slug);
@@ -651,5 +673,5 @@ export async function micromarketOverviewStaticPaths(): Promise<string[]> {
 
 export async function micromarketStaticPaths(): Promise<string[]> {
   const micromarkets = await buildableMicromarkets();
-  return micromarkets.map(micromarketPath);
+  return published(micromarkets.map(micromarketPath));
 }

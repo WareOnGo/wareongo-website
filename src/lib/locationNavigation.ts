@@ -1,5 +1,6 @@
 import hubNames from '@/data/listingHubNames.generated.json';
 import retiredHubs from '@/data/listingHubRedirects.json';
+import { typePageParent } from '@/lib/listingRoutes.mjs';
 
 /** Shared by browsing today and a possible header search later. No UI or API dependency. */
 export type LocationCategory = 'states' | 'cities' | 'micromarkets';
@@ -36,7 +37,10 @@ export const LOCATION_CATEGORIES: { key: LocationCategory; label: string; singul
 const namesByPath: Record<string, string[]> = hubNames;
 const mergedNames: Record<string, string[]> = {};
 for (const [oldPath, target] of Object.entries(retiredHubs)) {
-  (mergedNames[target] ??= []).push(oldPath.split('/').pop()!.replace(/-+/g, ' '));
+  // A retired place's own names (and its CMS aliases, e.g. "New Delhi") now
+  // find the page it redirects to. PEB/RCC paths name a type, not a place.
+  if (typePageParent(oldPath)) continue;
+  (mergedNames[target] ??= []).push(oldPath.split('/').pop()!.replace(/-+/g, ' '), ...(namesByPath[oldPath] ?? []));
 }
 
 // Existing listing slugs can contain consecutive hyphens. Do not rewrite URLs.

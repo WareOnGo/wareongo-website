@@ -168,12 +168,38 @@ test('overview FAQ answers and crawlable page links are in the initial HTML belo
   dom.window.close();
 });
 
-test('complete editorial content is in initial listing HTML below the grid on all scopes and pagination pages', async () => {
+test('complete editorial content is in initial listing HTML below the grid on page one, and only there', async () => {
   for (const scope of ['state', 'city', 'micromarket']) {
     for (const search of ['', 'page=2']) {
       const { html, head, path } = await compiled.exports.renderEditorialListing(scope, search);
       const dom = new JSDOM('<!doctype html><html><head>' + head + '</head><body>' + html + '</body></html>');
       const doc = dom.window.document;
+      if (search) {
+        // Back pages: heading, breadcrumb, filters, listings and page links only (listing hub brief, part 1).
+        assert.equal(doc.querySelector('#listing-overview'), null, scope);
+        assert.equal(doc.querySelector('#listing-summary'), null, scope);
+        assert.equal(doc.querySelector('[aria-label="Related pages"]'), null, scope);
+        // Visible text only: the router's hydration JSON still carries the overview for client navigation to page one.
+        const visible = doc.body.cloneNode(true);
+        visible.querySelectorAll('script').forEach(node => node.remove());
+        for (const copy of ['Authored eyebrow', 'Authored introduction', 'Authored market explanation.', 'Authored rental explanation.',
+          'Authored FAQ question?', 'Authored FAQ answer.', 'Comparison market', 'Frequently Asked Questions', 'verified warehouses available']) {
+          assert.ok(!visible.textContent.includes(copy), scope + ': ' + copy);
+        }
+        assert.equal(doc.querySelector('#location-title').textContent, 'Authored location introduction');
+        assert.equal(doc.querySelectorAll('[data-warehouse-card]').length, 21);
+        assert.ok(doc.querySelector('nav[aria-label="Breadcrumb"], nav[aria-label="breadcrumb"], [data-analytics-section="breadcrumbs"], ol'));
+        const schema = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent));
+        assert.equal(schema.filter(data => data['@type'] === 'FAQPage').length, 0, scope);
+        assert.equal(schema.filter(data => data['@type'] === 'CollectionPage').length, 1, scope);
+        assert.equal(doc.querySelector('link[rel="canonical"]').href, 'https://wareongo.com' + path + '?page=2');
+        assert.equal(doc.querySelectorAll('meta[name="robots"][content*="noindex"]').length, 0);
+        const pages = doc.querySelector('nav[data-listing-pages]');
+        assert.ok(pages.querySelector(`a[href="${path}"]`), 'page one is the clean URL');
+        assert.equal(pages.querySelector('[aria-current="page"]').textContent, '2');
+        dom.window.close();
+        continue;
+      }
       const footer = doc.querySelector('#listing-overview');
       assert.ok(footer, scope);
       for (const copy of ['Authored location introduction', 'Authored eyebrow', 'Authored introduction with emphasis.',
@@ -379,9 +405,11 @@ test('CMS metadata precedence, fallbacks, escaping and indexing survive 70 adver
       assert.equal(doc.querySelector('#cms-breakout'), null);
       const filtered = search.includes('fire=');
       assert.equal(!!doc.querySelector('meta[name="robots"][content*="noindex"]'), filtered);
-      const canonical = 'https://wareongo.com' + result.path + (!filtered && search ? '?' + search : '');
+      const self = 'https://wareongo.com' + result.path + (!filtered && search ? '?' + search : '');
+      // PEB/RCC pages and their back pages name the parent's page one; the schema still describes this page.
+      const canonical = type ? 'https://wareongo.com' + result.path.replace(/\/(peb|rcc)$/, '') : self;
       assert.equal(doc.querySelector('link[rel="canonical"]').href, canonical);
-      assert.equal(schema.url, canonical);
+      assert.equal(schema.url, self);
       cases++;
     } finally { dom.window.close(); }
   }
@@ -431,7 +459,8 @@ test('PEB and RCC variants keep type-specific metadata even when base CMS copy i
     assert.equal(doc.title, `${warehouseType} Warehouses for Rent in Fixture market | WareOnGo`);
     assert.equal(doc.querySelector('#location-title').textContent, `${warehouseType} Warehouses for Rent in Fixture market`);
     assert.ok(doc.querySelector('meta[name="description"]').content.startsWith(`100 verified ${warehouseType} warehouses for rent in Fixture market`));
-    assert.ok(doc.querySelector('link[rel="canonical"]').href.endsWith('/' + warehouseType.toLowerCase()));
+    assert.equal(doc.querySelector('link[rel="canonical"]').href,
+      'https://wareongo.com' + (scope === 'city' ? '/listings/city/bengaluru' : '/listings/state/karnataka'));
     dom.window.close();
   }
 });

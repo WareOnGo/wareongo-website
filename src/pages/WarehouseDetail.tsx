@@ -19,6 +19,7 @@ import { trackEvent } from '@/lib/analytics';
 import { useListingResults } from '@/hooks/useListingAnalytics';
 import { warehousePath } from '@/lib/warehouseSlug';
 import { resolveWarehouseCopy, warehouseAboutParagraphs } from '@/lib/warehouseCopy';
+import { warehouseHubLinks } from '@/lib/listingBreadcrumbs';
 import type { WarehouseLoaderData } from '@/loaders/warehouseLoader';
 
 // Leaflet touches `window` at module import time — lazy-load behind ClientOnly so SSG never resolves it.
@@ -157,6 +158,7 @@ const WarehouseDetail = () => {
     warehouseType: infra.type,
     city: loc.city,
   });
+  const hubLinks = warehouseHubLinks(warehouseData.breadcrumbAncestors);
 
   const sizeLabel = space.totalSpace ? `${space.totalSpace.toLocaleString()} sqft` : '';
   const typeLabel = infra.type && infra.type !== 'Standard' ? infra.type : '';
@@ -449,6 +451,12 @@ const WarehouseDetail = () => {
                 <span id="request-callback-desc" className="sr-only">
                   Opens a form to request a callback from our team about this warehouse
                 </span>
+                {/* Plain anchors in the static HTML: the page's links into its micromarket and city hubs. */}
+                {hubLinks.length > 0 && (
+                  <p className="mt-3 flex flex-col items-start text-sm [&_a]:py-1 [&_a]:text-wareongo-blue [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:text-wareongo-slate">
+                    {hubLinks.map(link => <Link key={link.path} to={link.path}>{link.label}</Link>)}
+                  </p>
+                )}
               </section>
             </div>
 

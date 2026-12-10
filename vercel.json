@@ -33,7 +33,15 @@
     {"source":"/listings/city/patna/sampatchek","destination":"/listings/city/patna/mehdiganj","statusCode":301},
     {"source":"/listings/city/hyderabad/sikandarabad","destination":"/listings/city/hyderabad/secunderabad","statusCode":301},
     {"source":"/listings/city/chhatrapati-sambhajinagar--aurangabad","destination":"/listings/city/aurangabad","statusCode":301},
-    {"source":"/listings/city/chhatrapati-sambhajinagar--aurangabad/:path+","destination":"/listings/city/aurangabad/:path+","statusCode":301}
+    {"source":"/listings/city/chhatrapati-sambhajinagar--aurangabad/:path+","destination":"/listings/city/aurangabad/:path+","statusCode":301},
+    {"source":"/listings/city/goa","destination":"/listings/state/goa","statusCode":301},
+    {"source":"/listings/city/goa/peb","destination":"/listings/state/goa","statusCode":301},
+    {"source":"/listings/city/goa/rcc","destination":"/listings/state/goa","statusCode":301},
+    {"source":"/listings/state/chandigarh","destination":"/listings/city/chandigarh","statusCode":301},
+    {"source":"/listings/state/chandigarh/rcc","destination":"/listings/city/chandigarh","statusCode":301},
+    {"source":"/listings/state/delhi","destination":"/listings/city/delhi","statusCode":301},
+    {"source":"/listings/state/delhi/peb","destination":"/listings/city/delhi/peb","statusCode":301},
+    {"source":"/listings/state/delhi/rcc","destination":"/listings/city/delhi/rcc","statusCode":301}
   ],
   "rewrites": [
     {"source":"/static-loader-data-manifest-(.*).json","destination":"/static-loader-data-manifest-stable.json"},

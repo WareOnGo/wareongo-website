@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { hubPathsFromGeography, assertHubCoverage, assertHubPagination } from './lib/hub-metadata-coverage.mjs';
+import { listingCanonicalPath, pageLinkItems } from '../src/lib/listingRoutes.mjs';
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const repoRequire = createRequire(path.join(repo, 'package.json'));
 const { JSDOM } = repoRequire('jsdom');
@@ -27,7 +28,8 @@ async function main() {
   new Function('require', 'module', 'exports', bundled.outputFiles[0].text)(repoRequire, published, published.exports);
   const manifest = await json('static-loader-data-manifest-stable.json');
   const report = await json('catalogue-build-report.json');
-  const expectedPaths = hubPathsFromGeography(published.exports);
+  const redirects = JSON.parse(await fs.readFile(path.join(repo, 'src/data/listingHubRedirects.json'), 'utf8'));
+  const expectedPaths = hubPathsFromGeography(published.exports, redirects);
   const entries = assertHubCoverage(expectedPaths, manifest, report);
   const checks = [];
   let pages = 0;
@@ -85,10 +87,31 @@ async function main() {
         assert.ok(collection, `${entry.path}: missing CollectionPage`);
         assert.equal(collection.name, expected.heading, `${entry.path}: schema name`);
         assert.equal(collection.description, description, `${entry.path}: schema description`);
-        const canonical = 'https://wareongo.com' + entry.path + (page > 1 ? '?page=' + page : '');
-        assert.equal(doc.querySelector('link[rel="canonical"]')?.href, canonical);
-        assert.equal(collection.url, canonical);
+        const self = 'https://wareongo.com' + entry.path + (page > 1 ? '?page=' + page : '');
+        // PEB/RCC pages (and their back pages) name their place page; the rest are their own canonical.
+        const parent = listingCanonicalPath(entry.path);
+        assert.equal(doc.querySelector('link[rel="canonical"]')?.href, parent ? 'https://wareongo.com' + parent : self, `${entry.path}: canonical`);
+        assert.equal(collection.url, self, `${entry.path}: schema url`);
         assert.ok(!doc.querySelector('meta[name="robots"]')?.content.includes('noindex'), `${entry.path}: noindex regression`);
+        // Every back page is reachable through real anchors, page one by its clean URL.
+        const links = doc.querySelector('nav[data-listing-pages]');
+        assert.equal(!!links, entry.totalPages > 1, `${entry.path}: page links`);
+        if (links) {
+          const expectedItems = pageLinkItems(page, entry.totalPages).filter(item => item !== 'gap' && item !== page);
+          const hrefs = [...links.querySelectorAll('a')].map(a => a.getAttribute('href'));
+          for (const target of expectedItems) {
+            assert.ok(hrefs.includes(target === 1 ? entry.path : `${entry.path}?page=${target}`), `${entry.path}?page=${page}: link to page ${target}`);
+          }
+          assert.equal(links.querySelector('[aria-current="page"]')?.textContent, String(page), `${entry.path}?page=${page}: current page`);
+          assert.ok(!hrefs.some(href => /[?&]page=1(?:&|$)/.test(href)), `${entry.path}: ?page=1 link`);
+        }
+        const schemaTypes = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(script => JSON.parse(script.textContent)['@type']);
+        if (page > 1) {
+          assert.ok(!schemaTypes.includes('FAQPage'), `${entry.path}?page=${page}: FAQ schema on a back page`);
+          for (const selector of ['#listing-overview', '#listing-summary', '[data-listing-content-line]', '#listing-faq-title']) {
+            assert.equal(doc.querySelector(selector), null, `${entry.path}?page=${page}: ${selector} on a back page`);
+          }
+        }
         pages++;
         if (pages % 100 === 0) console.log(`Validated ${pages} built hub pages`);
       } finally { dom.window.close(); }

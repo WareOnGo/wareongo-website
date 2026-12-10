@@ -1,16 +1,20 @@
 import assert from 'node:assert/strict';
+import { hubRedirectTarget } from '../../src/lib/listingRoutes.mjs';
 
 const isHubPath = value => typeof value === 'string' && /^\/listings\/(?:city|state)\//.test(value);
 
-/** The inventory snapshot is independent of the SSG manifest and render report. */
-export function hubPathsFromGeography({ CITIES, STATES, CITIES_BY_TYPE, STATES_BY_TYPE, MICROMARKETS }) {
+/**
+ * The inventory snapshot is independent of the SSG manifest and render report.
+ * Merged hubs (`redirects`, src/data/listingHubRedirects.json) are not built.
+ */
+export function hubPathsFromGeography({ CITIES, STATES, CITIES_BY_TYPE, STATES_BY_TYPE, MICROMARKETS }, redirects = {}) {
   const paths = [
     ...CITIES.map(row => `/listings/city/${row.slug}`),
     ...STATES.map(row => `/listings/state/${row.slug}`),
     ...Object.entries(CITIES_BY_TYPE).flatMap(([type, rows]) => rows.map(row => `/listings/city/${row.slug}/${type.toLowerCase()}`)),
     ...Object.entries(STATES_BY_TYPE).flatMap(([type, rows]) => rows.map(row => `/listings/state/${row.slug}/${type.toLowerCase()}`)),
     ...MICROMARKETS.map(row => `/listings/city/${row.citySlug}/${row.slug}`),
-  ];
+  ].filter(route => !hubRedirectTarget(redirects, route));
   assert.equal(new Set(paths).size, paths.length, 'Duplicate hub routes in the inventory snapshot');
   return paths.sort();
 }

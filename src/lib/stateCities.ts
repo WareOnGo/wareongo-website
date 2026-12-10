@@ -24,3 +24,27 @@ export function resolveStateCities<C extends StateCityCandidate>(entries: StateC
   const listed = new Set(list.flatMap(entry => entry.city ? [entry.city.slug] : []));
   return { list, others: sorted.filter(c => c.hasPage && !listed.has(c.slug)) };
 }
+
+/** One chip in a state page's "Warehouses by city" row. */
+export interface StateListingCity { name: string; path: string; listings: number }
+
+/**
+ * Every city in the state with a live listing page, busiest first, each
+ * linking to that listing page (never the city overview). `routes` are the
+ * built city listing pages with their counts; `finalPath` drops merged hubs.
+ */
+export function stateListingCities(
+  cities: { slug: string }[],
+  routes: { canonical: string; slug: string; count: number }[],
+  finalPath: (path: string) => string = path => path,
+): StateListingCity[] {
+  const bySlug = new Map(routes.map(route => [route.slug, route]));
+  const seen = new Set<string>();
+  return cities.flatMap(({ slug }) => {
+    const route = bySlug.get(slug);
+    const path = `/listings/city/${slug}`;
+    if (!route || !(route.count > 0) || finalPath(path) !== path || seen.has(path)) return [];
+    seen.add(path);
+    return [{ name: route.canonical, path, listings: route.count }];
+  }).sort((a, b) => b.listings - a.listings || a.name.localeCompare(b.name));
+}

@@ -63,6 +63,17 @@
   .listing-break__markets { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .listing-break__markets li:nth-child(5) { display: block; }
 }
+/* Nearby block: the closing "All of {City}" chip stays visible at every grid width. */
+@media (min-width: 768px) {
+  .listing-break--nearby .listing-break__markets li:nth-child(n+3):not(:last-child) { display: none; }
+  .listing-break--nearby .listing-break__markets li:last-child { display: block; }
+}
+@media (min-width: 1024px) {
+  .listing-break--nearby .listing-break__markets li:nth-child(3):not(:last-child) { display: block; }
+}
+@media (min-width: 1280px) {
+  .listing-break--nearby .listing-break__markets li:nth-child(4):not(:last-child) { display: block; }
+}
 @media (max-width: 1199px) {
   .listing-break--shortlist { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .listing-break--shortlist .listing-break__heading p { margin-top: 4px; }

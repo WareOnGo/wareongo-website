@@ -13,6 +13,8 @@ import { readLocationListingSeed } from '@/lib/locationListingSeed';
 import { ListingsView } from './Listings';
 import { catalogueSeo } from '@/lib/catalogueSeo';
 import { getListingHubCopy, fillListingCount, listingHubFaqs } from '@/data/listingHubs';
+import { listingCanonicalPath } from '@/lib/listingRoutes.mjs';
+import { NearbyMicromarketsBlock } from '@/components/ListingPageBreak';
 
 export default function LocationListings() {
   const loaded = useLoaderData() as LocationListingSeed | null;
@@ -27,6 +29,9 @@ export default function LocationListings() {
       ? `/listings/city/${parentCity.slug}/${slug}`
       : `/listings/${type}/${slug}`;
   const path = warehouseType ? `${basePath}/${warehouseType.toLowerCase()}` : basePath;
+  // PEB/RCC pages and their back pages name the place page as canonical,
+  // except the few held pages that outrank their parent (listingRoutes.mjs).
+  const canonicalPath = listingCanonicalPath(path);
   const typeLabel = warehouseType === 'PEB' ? 'PEB' : warehouseType === 'RCC' ? 'RCC' : '';
   const headingPrefix = warehouseType ? `${typeLabel} Warehouses` : 'Warehouses';
   // A bare locality name is ambiguous on its own ("Ernakulam" is also a city
@@ -135,9 +140,12 @@ export default function LocationListings() {
   const faqs = listingHubFaqs(data.overview?.content.faqs ?? data.overviewFaqs, hub);
   const overview = data.overview && { ...data.overview, content: { ...data.overview.content, faqs } };
 
+  // Page two onwards renders only the heading, breadcrumb, filters, listings
+  // and page links: the editorial copy, FAQ and its schema live on page one.
   return <ListingsView key={path} initialData={data} preset={data.filters}
     listId={`location:${type}:${slug}:${warehouseType || 'all'}`}
-    content={<div className="mt-12 sm:mt-20 border-t border-ui-line pt-8 sm:pt-12">
+    afterResults={data.nearby ? <NearbyMicromarketsBlock nearby={data.nearby} /> : undefined}
+    content={({ firstPage }) => firstPage && <div className="mt-12 sm:mt-20 border-t border-ui-line pt-8 sm:pt-12">
       <p id="listing-summary" className="max-w-3xl text-sm leading-normal text-wareongo-slate">
         {showStats ? (
           <>
@@ -170,11 +178,11 @@ export default function LocationListings() {
         </section>
       ) : null}
     </div>}
-    head={results => <PageHead title={seoTitle} description={descriptionFor(results.pagination.totalItems)} path={path}>
+    head={results => <PageHead title={seoTitle} description={descriptionFor(results.pagination.totalItems)} path={path} canonical={canonicalPath}>
       <script type="application/ld+json">{serializeEditorialLd(collectionLd(results))}</script>
-      {faqs && faqs.length > 0 && <script type="application/ld+json">{serializeEditorialLd(editorialFaqLd(faqs))}</script>}
+      {results.firstPage && faqs && faqs.length > 0 && <script type="application/ld+json">{serializeEditorialLd(editorialFaqLd(faqs))}</script>}
     </PageHead>}
-    header={<>
+    header={({ firstPage }) => <>
           <Breadcrumbs
             className="mb-3 md:mb-6"
             items={
@@ -205,7 +213,7 @@ export default function LocationListings() {
                 <span className="md:block">in {titlePlace}</span>
               </> : heading}
             </h1>
-            {hub?.contentLine && <p className="mt-4 text-base leading-relaxed text-wareongo-slate" data-listing-content-line>{hub.contentLine}</p>}
+            {firstPage && hub?.contentLine && <p className="mt-4 text-base leading-relaxed text-wareongo-slate" data-listing-content-line>{hub.contentLine}</p>}
 
             {/* Micromarkets have no PEB/RCC variants — they link up to their city instead. */}
             {isMicromarket && parentCity && parentCity.canonical !== canonical && (

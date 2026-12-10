@@ -41,6 +41,9 @@ export interface Warehouse {
   updatedAt?: string | null;
   /** false: render robots noindex and leave out of the sitemap. Absent means indexed. */
   indexed?: boolean;
+  /** Map pin, when recorded. Build-time only: orders nearby micromarkets by distance. */
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
 // Extended interface for warehouse detail page with additional fields

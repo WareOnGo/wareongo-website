@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, CheckCircle2, Loader2, Phone } from 'lucide-react';
 import { SHORTLIST_HOURS } from '@/data/companyStats';
 import { useLeadAnalytics } from '@/hooks/useLeadAnalytics';
-import { listingBreakMarkets, type ListingBreakKind } from '@/lib/listingBreaks';
+import { listingBreakMarkets, type ListingBreakKind, type NearbyMicromarkets } from '@/lib/listingBreaks';
 import { DEFAULT_FILTERS, writeListingSearch, type WarehouseFilters, type PAGE_SIZES } from '@/lib/listingSearch';
 import { fetchMicromarkets, micromarketPath } from '@/services/micromarketsAPI';
 import { submitListingEnquiry, type ListingEnquiryKind } from '@/services/listingEnquiry';
@@ -159,10 +159,14 @@ function MicromarketBreak({ filters, search, pageSize }: { filters: WarehouseFil
   });
   const markets = listingBreakMarkets(data || [], filters);
   const place = filters.city || filters.state;
+  // On a micromarket page the chips are its neighbours; name the page so they can stay short.
+  const marketName = filters.micromarket && ((data || []).find(m => m.slug === filters.micromarket
+    && (m.parentCity || '').toLowerCase() === filters.city.toLowerCase())?.name
+    ?? filters.micromarket.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '));
 
   return <section className="listing-break listing-break--markets" aria-labelledby="listing-markets-title" data-analytics-section="listing_break_micromarkets">
     <div className="listing-break__market-heading">
-      <h2 id="listing-markets-title" className="ui-card-title">{place ? 'Explore Nearby' : 'Explore Micromarkets'}</h2>
+      <h2 id="listing-markets-title" className="ui-card-title">{marketName ? `Warehouses near ${marketName}` : place ? 'Explore Nearby' : 'Explore Micromarkets'}</h2>
       <p>{place ? `All listings in ${place}` : 'All listings by location'}</p>
     </div>
     {isPending ? <div className="listing-break__market-loading" role="status"><Loader2 size={18} aria-hidden="true" className="animate-spin motion-reduce:animate-none" />Finding warehouse locations…</div>
@@ -191,6 +195,32 @@ function MicromarketBreak({ filters, search, pageSize }: { filters: WarehouseFil
           </li>;
         })}
       </ul> : <p className="listing-break__market-loading">No other micromarkets are available for this location yet.</p>}
+  </section>;
+}
+
+/**
+ * The same chips, after a micromarket page's listings and in its static HTML:
+ * neighbouring micromarkets, then the whole city. Resolved at build time, so
+ * crawlers see it on pages too short to reach the mid-grid break.
+ */
+export function NearbyMicromarketsBlock({ nearby }: { nearby: NearbyMicromarkets }) {
+  const chips = [...nearby.markets, ...(nearby.city ? [{ ...nearby.city, name: `All of ${nearby.city.name}` }] : [])];
+  if (!nearby.markets.length) return null;
+  return <section className="listing-break listing-break--markets listing-break--nearby mt-8 sm:mt-12" aria-labelledby="listing-nearby-title"
+    data-analytics-section="listing_nearby_micromarkets">
+    <div className="listing-break__market-heading">
+      <h2 id="listing-nearby-title" className="ui-card-title">{`Warehouses near ${nearby.name}`}</h2>
+      {nearby.city && <p>{`All listings in ${nearby.city.name}`}</p>}
+    </div>
+    <ul className="listing-break__markets" aria-label={`Warehouse locations near ${nearby.name}`}>
+      {chips.map(chip => <li key={chip.path}>
+        <Link to={chip.path} data-analytics-placement="listing_nearby_micromarkets"
+          title={`${chip.listings.toLocaleString('en-IN')} total listings in ${chip.name.replace(/^All of /, '')}`}>
+          <span>{chip.name}</span>
+          <span className="listing-break__count">{chip.listings.toLocaleString('en-IN')}<span className="sr-only"> listings</span></span>
+        </Link>
+      </li>)}
+    </ul>
   </section>;
 }
 
