@@ -102,7 +102,7 @@ const BlogDetail = ({ content }: { content?: Blog } = {}) => {
                   <p className="ui-label">In Short</p>
                   <p><InlineText text={blog.summary} /></p>
                 </div>
-                {blog.blocks.map((block, index) => index === 0 && openingImages ? null : <Block key={index} block={block} headingId={headingIds.get(index)} />)}
+                {blog.blocks.map((block, index) => index === 0 && openingImages ? null : <Block key={index} block={block} headingId={headingIds.get(index)} links />)}
                 <div className="blog-article__end" data-analytics-section="article_end">
                   <p>Written by {author}{date && <> · Updated <time dateTime={blog.updated}>{date}</time></>}</p>
                   <a href="#blog-title" className="underline underline-offset-4">Back to top</a>

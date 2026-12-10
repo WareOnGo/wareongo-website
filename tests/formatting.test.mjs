@@ -77,6 +77,27 @@ test('legal copy keeps safe links and formats their labels and surrounding words
   }
 });
 
+test('blog paragraphs, lists and tables render safe internal links when enabled', () => {
+  const text = '[**Warehouse guide**](/blogs/grade-a-warehouse-india)';
+  for (const block of [
+    { kind: 'p', text },
+    { kind: 'ul', items: [text] },
+    { kind: 'ol', items: [text] },
+    { kind: 'table', table: { headers: [text], rows: [[text]] } },
+  ]) {
+    const html = renderToStaticMarkup(createElement(ContentBlock, { block, links: true }));
+    assert.match(html, /href="\/blogs\/grade-a-warehouse-india"/);
+    assert.match(html, /<strong>Warehouse guide<\/strong><\/a>/);
+    assert.doesNotMatch(html, /\]\(/);
+    const withoutLinks = renderToStaticMarkup(createElement(ContentBlock, { block }));
+    assert.doesNotMatch(withoutLinks, /<a /);
+  }
+  for (const href of ['javascript:alert', '//evil.example', '/\\evil.example', 'data:text/html,evil']) {
+    const html = renderToStaticMarkup(createElement(ContentBlock, { block: { kind: 'p', text: `[link](${href})` }, links: true }));
+    assert.doesNotMatch(html, /<a /);
+  }
+});
+
 
 test('blog index metadata stays identical to normalized article metadata', () => {
   const { blogs } = load('src/data/blogs.ts');

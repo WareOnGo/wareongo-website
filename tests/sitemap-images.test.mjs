@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { warehousePhotos, warehouseUrlEntry } from '../scripts/generate-sitemap.mjs';
+import { blogUrlEntry, warehousePhotos, warehouseUrlEntry } from '../scripts/generate-sitemap.mjs';
 
 const original = (id) => `https://fixture.test/images/${id}.jpg`;
 const webp = (id) => `https://fixture.test/webp/hash-${id}.webp`;
+
+test('blog sitemap dates come from CMS edits, including newly added blogs', () => {
+  assert.match(blogUrlEntry({ slug: 'new-blog', updated: '2026-12-10' }), /<loc>https:\/\/wareongo.com\/blogs\/new-blog<\/loc>/);
+  assert.match(blogUrlEntry({ slug: 'unchanged-blog', updated: '2026-06-04' }), /<lastmod>2026-06-04<\/lastmod>/);
+  for (const updated of [null, undefined, '', 'invalid']) {
+    assert.doesNotMatch(blogUrlEntry({ slug: 'missing-date', updated }), /lastmod/);
+  }
+});
 
 test('warehouse sitemap uses the API content date and never substitutes the build date', () => {
   assert.match(warehouseUrlEntry('/warehouse/test-1', [], '2026-12-02T10:00:00Z'), /<lastmod>2026-12-02<\/lastmod>/);

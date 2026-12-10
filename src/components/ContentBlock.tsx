@@ -102,7 +102,7 @@ const ImagesBlock = ({ images, caption }: { images: BlogImage[]; caption?: strin
 
 // Simple prose renderer for the structured blog blocks. Deliberately plain —
 // these pages exist to be read (by people and by AI engines), not to dazzle.
-export const ContentBlock = ({ block, headingId }: { block: BlogBlock; headingId?: string }) => {
+export const ContentBlock = ({ block, headingId, links = false }: { block: BlogBlock; headingId?: string; links?: boolean }) => {
   switch (block.kind) {
     case 'h2':
       return (
@@ -113,12 +113,12 @@ export const ContentBlock = ({ block, headingId }: { block: BlogBlock; headingId
         <h3 id={headingId} tabIndex={headingId ? -1 : undefined} className="ui-card-title text-wareongo-charcoal mt-6 mb-2"><InlineText text={block.text} /></h3>
       );
     case 'p':
-      return <p className="text-base text-wareongo-slate leading-relaxed mb-4"><InlineText text={block.text} /></p>;
+      return <p className="text-base text-wareongo-slate leading-relaxed mb-4"><InlineText text={block.text} links={links} /></p>;
     case 'ul':
       return (
         <ul className="list-disc pl-5 mb-4 space-y-2">
           {block.items.map((item, i) => (
-            <li key={i} className="text-base text-wareongo-slate leading-relaxed"><InlineText text={item} /></li>
+            <li key={i} className="text-base text-wareongo-slate leading-relaxed"><InlineText text={item} links={links} /></li>
           ))}
         </ul>
       );
@@ -126,7 +126,7 @@ export const ContentBlock = ({ block, headingId }: { block: BlogBlock; headingId
       return (
         <ol className="list-decimal pl-5 mb-4 space-y-2">
           {block.items.map((item, i) => (
-            <li key={i} className="text-base text-wareongo-slate leading-relaxed"><InlineText text={item} /></li>
+            <li key={i} className="text-base text-wareongo-slate leading-relaxed"><InlineText text={item} links={links} /></li>
           ))}
         </ol>
       );
@@ -139,7 +139,7 @@ export const ContentBlock = ({ block, headingId }: { block: BlogBlock; headingId
               <thead>
                 <tr className="border-b border-ui-line">
                   {block.table.headers.map((h, i) => (
-                    <th key={i} className="px-4 py-3 font-medium text-ui-muted text-xs"><InlineText text={h} /></th>
+                    <th key={i} className="px-4 py-3 font-medium text-ui-muted text-xs"><InlineText text={h} links={links} /></th>
                   ))}
                 </tr>
               </thead>
@@ -150,7 +150,7 @@ export const ContentBlock = ({ block, headingId }: { block: BlogBlock; headingId
                     className={`transition-colors hover:bg-ui-tint ${ri < block.table.rows.length - 1 ? 'border-b border-ui-line' : ''}`}
                   >
                     {row.map((cell, ci) => (
-                      <td key={ci} className={`px-4 py-3 align-top ${ci === 0 ? 'font-medium text-wareongo-charcoal' : 'text-wareongo-slate'}`}><InlineText text={cell} /></td>
+                      <td key={ci} className={`px-4 py-3 align-top ${ci === 0 ? 'font-medium text-wareongo-charcoal' : 'text-wareongo-slate'}`}><InlineText text={cell} links={links} /></td>
                     ))}
                   </tr>
                 ))}

@@ -47,13 +47,20 @@ const xmlEscape = (s) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 
-function urlEntry(loc, changefreq, priority) {
+function urlEntry(loc, changefreq, priority, lastmod = today) {
   return `  <url>
-    <loc>${SITE_URL}${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${SITE_URL}${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
+}
+
+// Blog edits carry an editorial date from the CMS. Rebuilding the site alone
+// must not make an unchanged article look newly updated to search engines.
+export function blogUrlEntry(blog) {
+  const timestamp = typeof blog.updated === 'string' ? Date.parse(blog.updated) : NaN;
+  const lastmod = Number.isFinite(timestamp) ? new Date(timestamp).toISOString().slice(0, 10) : null;
+  return urlEntry(`/blogs/${blog.slug}`, 'monthly', '0.6', lastmod);
 }
 
 // The approved gallery is authoritative, including an explicitly empty one.
@@ -131,7 +138,7 @@ async function main() {
   await flatten404();
   // Straight from the CMS, so a newly published blog reaches the sitemap
   // without anyone remembering to edit a hardcoded list here.
-  const blogSlugs = (await fetchBlogs()).map((g) => g.slug);
+  const blogs = await fetchBlogs();
   const warehouses = await fetchAllWarehouses(await readWarehouseBuildMaxId());
   // Warehouse.indexed = false: the page still builds and renders noindex, so
   // it stays out of the sitemap (and IndexNow, which reads this file). Location
@@ -204,7 +211,7 @@ async function main() {
     ...STATIC_PATHS.map((p) => urlEntry(p.path, p.changefreq, p.priority)),
     ...CASE_STUDY_SLUGS.map((slug) => urlEntry(`/casestudies/${slug}`, 'monthly', '0.7')),
     urlEntry('/blogs', 'monthly', '0.6'),
-    ...blogSlugs.map((slug) => urlEntry(`/blogs/${slug}`, 'monthly', '0.6')),
+    ...blogs.map(blogUrlEntry),
     ...servicePaths.sort().map(service => urlEntry(service, 'monthly', '0.7')),
     ...listingPaths.map(({ path: listing, priority }) => urlEntry(listing, 'weekly', priority)),
     ...warehouseEntries,
