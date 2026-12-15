@@ -87,6 +87,27 @@ for (const [type, original] of [
   }
 });
 
+test('blog article and CMS preview parse links in paragraphs, lists and tables', () => {
+  const value = app.readCmsPreview({ type: 'blog', content: {
+    ...app.blogs[0], dateModified: '2026-12-10', datePublished: null, faqs: [],
+    blocks: [
+      { kind: 'p', text: 'See [**warehouse guidance**](/blogs/grade-a-warehouse-india).' },
+      { kind: 'ul', items: ['[Hoskote](/listings/city/bengaluru/hoskote)'] },
+      { kind: 'ol', items: ['[Rent guide](/blogs/warehouse-rent-india-guide)'] },
+      { kind: 'table', table: { headers: ['Resource'], rows: [['[Inspection checklist](/blogs/warehouse-inspection-checklist)']] } },
+    ],
+  } });
+  for (const preview of [false, true]) {
+    const body = document(app.render(value, undefined, preview)).querySelector('.blog-article__body');
+    assert.deepEqual([...body.querySelectorAll('a[href^="/"]')].map(link => link.getAttribute('href')), [
+      '/blogs/grade-a-warehouse-india', '/listings/city/bengaluru/hoskote',
+      '/blogs/warehouse-rent-india-guide', '/blogs/warehouse-inspection-checklist',
+    ]);
+    assert.equal(body.querySelector('a strong').textContent, 'warehouse guidance');
+    assert.doesNotMatch(body.textContent, /\]\(/);
+  }
+});
+
 const stats = { listings: 50, measured: 50, rent: null, size: null, clearHeight: null, docksMedian: null,
   construction: [], flooring: [], fireNoc: 0, commercialClu: 0, peers: [], listingIds: Array.from({ length: 50 }, (_, i) => i + 1) };
 const rows = stats.listingIds.map(id => ({ id, warehouseName: `Warehouse ${id}`, city: 'Bengaluru', state: 'Karnataka',
